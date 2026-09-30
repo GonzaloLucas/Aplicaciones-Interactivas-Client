@@ -4,6 +4,8 @@ import { BotonCategorias } from "./Categorias"
 import { BotonProductos } from "./BotonProductos"
 import { BotonFiltros } from "./BotonFiltros"
 import { BarraBusqueda } from "./BarraBusqueda"
+import { BotonCarrito } from "./BotonCarrito"
+import { BotonLoginSignup } from "./BotonLoginSignup"
 
 export const Navbar = ()=>{
     return(
@@ -15,6 +17,8 @@ export const Navbar = ()=>{
             <BotonProductos />
             <BotonFiltros />
             <BarraBusqueda />
+            <BotonCarrito />
+            <BotonLoginSignup />
         </header>
         </>
     )

@@ -1,0 +1,18 @@
+.BotonCarrito {
+  width: 2.5em;
+  height: 2.5em;
+  padding: 0.5em;
+  border: none;
+  border-radius: 50%;
+  background-color: #EBF5D5;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.BotonCarrito img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
