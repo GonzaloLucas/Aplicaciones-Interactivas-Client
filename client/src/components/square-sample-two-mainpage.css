@@ -1,0 +1,26 @@
+.square-sample-two-mainpage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5em;
+  padding: 0.75em;
+  border: none;
+  border-radius: 1em;
+  background-color: #ffffff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.square-sample-two-mainpage-nombre {
+  font-size: 1em;
+  font-weight: 600;
+  color: #2f4f2f;
+  text-align: center;
+}
+
+.square-sample-two-mainpage-precio {
+  font-size: 1.1em;
+  font-weight: 700;
+  color: #4b7a4b;
+}

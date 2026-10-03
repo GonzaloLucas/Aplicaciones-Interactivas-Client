@@ -1,13 +1,8 @@
-import { Navbar } from "./components/Navbar";
-import './App.css'
+import { MainPageView } from "./views/main-page-view";
+import "./App.css";
 
 function App() {
-
-  return (
-    <>
-    <Navbar />
-    </>
-  )
+  return <MainPageView />;
 }
 
-export default App
+export default App;

@@ -1,0 +1,21 @@
+.product-explorer-mainpage {
+  width: 100%;
+  box-sizing: border-box;
+  background-color: #EBF5D5;
+  padding: 1.5em;
+  border-radius: 1em;
+}
+
+.product-explorer-mainpage-titulo {
+  margin: 0 0 1em 0;
+  text-align: left;
+  font-size: 1.75em;
+  font-weight: 700;
+  color: #2f4f2f;
+}
+
+.product-explorer-mainpage-lista {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(12em, 1fr));
+  gap: 1em;
+}
