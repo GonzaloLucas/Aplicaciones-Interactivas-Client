@@ -10,7 +10,7 @@ import { BotonLoginSignup } from "./BotonLoginSignup"
 export const Navbar = ()=>{
     return(
         <>
-        <header className="Navbar">
+        <nav className="Navbar">
             <BotonInicio />
             <span className="Navbar-titulo">Bambú Market</span>
             <BotonCategorias />
@@ -19,7 +19,7 @@ export const Navbar = ()=>{
             <BarraBusqueda />
             <BotonCarrito />
             <BotonLoginSignup />
-        </header>
+        </nav>
         </>
     )
 }
