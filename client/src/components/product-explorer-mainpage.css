@@ -1,21 +1,24 @@
 .product-explorer-mainpage {
   width: 100%;
   box-sizing: border-box;
-  background-color: #EBF5D5;
-  padding: 1.5em;
+  background-color: #a9d18e; /* mismo verde medio que el explorer de categorías */
+  border: 0.15em solid #7fb069;
+  box-shadow: 0 0.25em 0.75em rgba(31, 77, 43, 0.25);
+  padding: 1em;
   border-radius: 1em;
+  scroll-margin-top: 5em; /* deja lugar al navbar cuando se baja hasta esta sección */
 }
 
-.product-explorer-mainpage-titulo {
-  margin: 0 0 1em 0;
-  text-align: left;
-  font-size: 1.75em;
-  font-weight: 700;
-  color: #2f4f2f;
-}
-
+/* Tantas columnas como entren (mínimo 16em cada una), todas del mismo ancho.
+   min(16em, 100%) evita que se desborde en pantallas muy angostas. */
 .product-explorer-mainpage-lista {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(12em, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(16em, 100%), 1fr));
   gap: 1em;
+}
+
+.product-explorer-mainpage-mensaje {
+  margin: 0;
+  color: #1f4d2b;
+  font-weight: 600;
 }

@@ -1,33 +1,80 @@
+import { useEffect, useState } from "react";
+import { SectionHeaderMainpage } from "./section-header-mainpage";
 import { SquareSampleTwoMainpage } from "./square-sample-two-mainpage";
+import { getJson } from "../utils/api";
+import { URL_PRODUCTS } from "../utils/endpoints";
+import { base64ToImageSrc } from "../utils/imagen";
+import { ID_SECCION_PRODUCTOS } from "../utils/navegacion";
 import "./product-explorer-mainpage.css";
 
-// Datos de prueba. Más adelante van a venir del backend.
-const productosDePrueba = [
-  { id: 1, nombre: "Producto 1", precio: 0, imagen: null },
-  { id: 2, nombre: "Producto 2", precio: 0, imagen: null },
-  { id: 3, nombre: "Producto 3", precio: 0, imagen: null },
-  { id: 4, nombre: "Producto 4", precio: 0, imagen: null },
-  { id: 5, nombre: "Producto 5", precio: 0, imagen: null },
-  { id: 6, nombre: "Producto 6", precio: 0, imagen: null },
-  { id: 7, nombre: "Producto 7", precio: 0, imagen: null },
-  { id: 8, nombre: "Producto 8", precio: 0, imagen: null },
-];
-
 export const ProductExplorerMainpage = () => {
-  return (
-    <section className="product-explorer-mainpage">
-      <h2 className="product-explorer-mainpage-titulo">Vea nuestros productos</h2>
+  const [productos, setProductos] = useState([]);
+  const [estado, setEstado] = useState("cargando"); // "cargando" | "listo" | "error"
 
-      <div className="product-explorer-mainpage-lista">
-        {productosDePrueba.map((producto) => (
-          <SquareSampleTwoMainpage
-            key={producto.id}
-            nombre={producto.nombre}
-            precio={producto.precio}
-            imagen={producto.imagen}
-          />
-        ))}
-      </div>
+  useEffect(() => {
+    const controller = new AbortController();
+
+    const cargar = async () => {
+      try {
+        // Sin page/size el backend devuelve TODOS los productos:
+        // Page { content: [{ id, name, price, discountPercentage, finalPrice, portadaBase64 }] }
+        const data = await getJson(URL_PRODUCTS, { signal: controller.signal });
+
+        setProductos(
+          (data.content ?? []).map((producto) => ({
+            id: producto.id,
+            nombre: producto.name,
+            precio: producto.price,
+            precioFinal: producto.finalPrice,
+            descuento: producto.discountPercentage,
+            imagen: base64ToImageSrc(producto.portadaBase64),
+          }))
+        );
+        setEstado("listo");
+      } catch (error) {
+        if (error.name !== "AbortError") {
+          console.error("No se pudieron cargar los productos:", error);
+          setEstado("error");
+        }
+      }
+    };
+
+    cargar();
+    return () => controller.abort();
+  }, []);
+
+  return (
+    <section id={ID_SECCION_PRODUCTOS} className="product-explorer-mainpage">
+      <SectionHeaderMainpage titulo="Vea nuestros productos" />
+
+      {estado === "cargando" && (
+        <p className="product-explorer-mainpage-mensaje">Cargando productos...</p>
+      )}
+
+      {estado === "error" && (
+        <p className="product-explorer-mainpage-mensaje">
+          No se pudieron cargar los productos. Verificá que el servidor esté activo.
+        </p>
+      )}
+
+      {estado === "listo" && productos.length === 0 && (
+        <p className="product-explorer-mainpage-mensaje">Todavía no hay productos.</p>
+      )}
+
+      {productos.length > 0 && (
+        <div className="product-explorer-mainpage-lista">
+          {productos.map((producto) => (
+            <SquareSampleTwoMainpage
+              key={producto.id}
+              nombre={producto.nombre}
+              precio={producto.precio}
+              precioFinal={producto.precioFinal}
+              descuento={producto.descuento}
+              imagen={producto.imagen}
+            />
+          ))}
+        </div>
+      )}
     </section>
   );
 };

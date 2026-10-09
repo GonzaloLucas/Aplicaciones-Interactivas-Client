@@ -1,16 +1,15 @@
+import { useIrAlInicio } from "../utils/navegacion";
 import "./BotonInicio.css";
 import logo from "../assets/logobambu.png";
 
 export const BotonInicio = () => {
-  const volverArriba = () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  };
+  const irAlInicio = useIrAlInicio();
 
   return (
     <button
       className="BotonInicio"
-      onClick={volverArriba}
-      aria-label="Volver al inicio de la página"
+      onClick={irAlInicio}
+      aria-label="Ir a la página principal"
     >
       <img src={logo} alt="" />
     </button>

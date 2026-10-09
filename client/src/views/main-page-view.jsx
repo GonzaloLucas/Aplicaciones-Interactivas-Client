@@ -1,13 +1,16 @@
-
 import { BannerMainpage } from "../components/banner-mainpage";
 import { CategoryExplorerMainpage } from "../components/category-explorer-mainpage";
 import { ProductExplorerMainpage } from "../components/product-explorer-mainpage";
+import { useScrollPendiente } from "../utils/navegacion";
 import "./main-page-view.css";
 
+// El Navbar ya no se renderiza acá: está en App.jsx para que se vea en todas las vistas.
 export const MainPageView = () => {
+  // Si se llegó desde otra vista tocando "Categorías" o "Productos", se desplaza hasta esa sección.
+  useScrollPendiente();
+
   return (
     <div className="main-page-view">
-      
       <main className="main-page-view-content">
         <BannerMainpage />
         <CategoryExplorerMainpage />

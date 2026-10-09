@@ -1,26 +1,78 @@
 .square-sample-two-mainpage {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.5em;
-  padding: 0.75em;
+  position: relative;
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.5em;
   border: none;
-  border-radius: 1em;
-  background-color: #ffffff;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+  border-radius: 0;
+  background-color: #fae4af;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.15);
   cursor: pointer;
   font-family: inherit;
-}
-
-.square-sample-two-mainpage-nombre {
-  font-size: 1em;
-  font-weight: 600;
-  color: #2f4f2f;
+  overflow: hidden;
   text-align: center;
 }
 
-.square-sample-two-mainpage-precio {
-  font-size: 1.1em;
+/* El nombre se dibuja encima de la imagen, arriba (máximo 2 líneas) */
+.square-sample-two-mainpage-nombre {
+  position: absolute;
+  top: 0.8em;
+  left: 0.75em;
+  right: 0.75em;
+  z-index: 2;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  line-height: 1.15;
+  font-family: "Fredoka", "Trebuchet MS", sans-serif;
+  font-size: clamp(1em, 1.3vw, 1.3em);
   font-weight: 700;
-  color: #4b7a4b;
+  color: #fae4af;
+  -webkit-text-stroke: 0.06em #14341a;
+  paint-order: stroke fill;
+  text-shadow: 0 0.08em 0.25em rgba(0, 0, 0, 0.55);
+  pointer-events: none;
+}
+
+/* Precio debajo de la imagen, sobre el fondo crema */
+.square-sample-two-mainpage-precios {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0.2em 0.6em;
+  padding: 0.6em 0.25em 0.2em;
+  font-family: "Fredoka", "Trebuchet MS", sans-serif;
+  color: #1f4d2b;
+}
+
+.square-sample-two-mainpage-precio {
+  font-size: 1.4em;
+  font-weight: 700;
+}
+
+.square-sample-two-mainpage-precio-original {
+  font-size: 1em;
+  font-weight: 600;
+  color: #8a7547;
+  text-decoration: line-through;
+}
+
+.square-sample-two-mainpage-descuento {
+  padding: 0.1em 0.5em;
+  font-size: 0.85em;
+  font-weight: 700;
+  color: #fae4af;
+  background-color: #1f4d2b;
+}
+
+.square-sample-two-mainpage:focus-visible {
+  outline: 3px solid #14341a;
+  outline-offset: 2px;
 }
