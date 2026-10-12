@@ -9,6 +9,7 @@ import StockDisponible from "./StockDisponible";
 import BotonAgregarCarrito from "./BotonAgregarCarrito";
 import BreadCrumb from "./BreadCrumb";
 import Beneficios from "./Beneficios";
+import Cantidad from "./Cantidad";
 
 export default function TarjetaDetalleProducto() {
   const { id } = useParams();
@@ -36,10 +37,11 @@ export default function TarjetaDetalleProducto() {
         productName={productoSeleccionado.name}
       />
       <h1>{productoSeleccionado.name}</h1>
-      <GaleriaDetalle productName={productoSeleccionado.name} />
+      <GaleriaDetalle listaImagenes={productoSeleccionado.images} />
       <DescripcionProducto descripcion={productoSeleccionado.description} />
       <PrecioProducto precio={productoSeleccionado.price} />
       <StockDisponible stock={productoSeleccionado.stock} />
+      <Cantidad stockDisponible={productoSeleccionado.stock} />
       <Beneficios />
       <BotonAgregarCarrito
         productId={productoSeleccionado.id}

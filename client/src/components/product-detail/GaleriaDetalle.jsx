@@ -1,12 +1,12 @@
 import React from 'react'
 import ImagenGrande from './ImagenGrande'
-import ImagenChica from './ImagenChica'
+import ListaImagenesChicas from './ListaImagenesChicas'
 
-export default function GaleriaDetalle() {
+export default function GaleriaDetalle({listaImagenes}) {
   return (
     <>
-      <ImagenGrande />
-      <ImagenChica />
+      <ImagenGrande/>
+      <ListaImagenesChicas imagenes={listaImagenes} />
     </>
   )
 }
