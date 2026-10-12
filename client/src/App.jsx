@@ -1,26 +1,71 @@
-import { Routes, Route, Navigate } from "react-router-dom";
-import { Navbar } from "./components/Navbar";
-import { Footer } from "./components/Footer";
-import { MainPageView } from "./views/main-page-view";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import { Toaster } from "sonner";
+import useAuth from "./hooks/useAuth";
+import AdminLayout from "./layouts/AdminLayout/AdminLayout";
+import Home from "./pages/Home/Home";
+import Dashboard from "./pages/admin/Dashboard/Dashboard";
+import Products from "./pages/admin/Products/Products";
+import Categories from "./pages/admin/Categories/Categories";
+import Orders from "./pages/admin/Orders/Orders";
+import Login from "./pages/Login/Login";
+import Register from "./pages/Register/Register";
+import ProtectedRoute from "./components/auth/ProtectedRoute/ProtectedRoute";
 import ProductDetailView from "./views/ProductDetailView";
-import "./App.css";
 
-function App() {
+export default function App() {
+  const { user, authenticated, login, register, logout } = useAuth();
+
   return (
-    <>
-      {/* El navbar vive acá para que aparezca en TODAS las vistas */}
-      <Navbar />
-
+    <BrowserRouter>
+      <Toaster position="top-right" duration={3000} richColors closeButton />
       <Routes>
-        <Route path="/" element={<MainPageView />} />
-        {/* Cada vista nueva (login, carrito, etc.) es una <Route> más */}
+        <Route
+          path="/"
+          element={<Home user={user} onLogout={logout} />}
+        />
         <Route path="/product-detail/:id" element={<ProductDetailView />} />
+        <Route
+          path="/login"
+          element={
+            authenticated ? (
+              <Navigate
+                to={user.role === "ADMIN" ? "/admin" : "/"}
+                replace
+              />
+            ) : (
+              <Login onLogin={login} />
+            )
+          }
+        />
+        <Route
+          path="/register"
+          element={
+            authenticated ? (
+              <Navigate
+                to={user.role === "ADMIN" ? "/admin" : "/"}
+                replace
+              />
+            ) : (
+              <Register onRegister={register} />
+            )
+          }
+        />
+        <Route
+          path="/admin"
+          element={
+            <ProtectedRoute user={user}>
+              <AdminLayout user={user} onLogout={logout} />
+            </ProtectedRoute>
+          }
+        >
+          <Route index element={<Dashboard />} />
+          <Route path="productos" element={<Products />} />
+          <Route path="categorias" element={<Categories />} />
+          <Route path="pedidos" element={<Orders />} />
+          <Route path="*" element={<Navigate to="/admin" replace />} />
+        </Route>
+        <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
-
-      {/* El footer también vive acá para que aparezca abajo de todo en TODAS las vistas */}
-      <Footer />
-    </>
+    </BrowserRouter>
   );
 }
-
-export default App;

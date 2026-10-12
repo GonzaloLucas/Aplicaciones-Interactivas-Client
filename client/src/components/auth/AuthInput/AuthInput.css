@@ -1,0 +1,53 @@
+.auth-input {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  gap: 10px;
+  border: 1px solid #e1e9db;
+  border-radius: 8px;
+  background: white;
+  padding: 0 12px;
+}
+.auth-input:focus-within {
+  border-color: #91a88a;
+  background: #f7faf5;
+}
+.auth-input .input {
+  background: transparent;
+  border: 0;
+  padding: 13px 0;
+  font-size: 14px;
+  flex: 1;
+}
+.auth-input .input:focus {
+  outline: none;
+}
+.auth-input .input::placeholder {
+  color: #a0a59d;
+}
+.auth-input__icon {
+  flex-shrink: 0;
+  color: #4e594a;
+}
+.auth-input__toggle {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  min-height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #4e594a;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+@media (max-width: 700px) {
+  .auth-input .input {
+    font-size: 16px;
+  }
+  .auth-input__toggle {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}

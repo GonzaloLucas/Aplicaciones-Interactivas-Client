@@ -1,0 +1,23 @@
+.delete-confirmation {
+  padding: 28px;
+}
+.delete-confirmation h2 {
+  margin: 0 32px 18px 0;
+  font-size: 22px;
+}
+.delete-confirmation p {
+  color: #6d7467;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.delete-confirmation__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 24px;
+}
+@media (max-width: 700px) {
+  .delete-confirmation {
+    padding: 24px 18px;
+  }
+}
