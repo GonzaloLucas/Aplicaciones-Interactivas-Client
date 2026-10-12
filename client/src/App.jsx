@@ -10,6 +10,7 @@ import Orders from "./pages/admin/Orders/Orders";
 import Login from "./pages/Login/Login";
 import Register from "./pages/Register/Register";
 import ProtectedRoute from "./components/auth/ProtectedRoute/ProtectedRoute";
+import ProductDetailView from "./views/ProductDetailView";
 
 export default function App() {
   const { user, authenticated, login, register, logout } = useAuth();
@@ -22,6 +23,7 @@ export default function App() {
           path="/"
           element={<Home user={user} onLogout={logout} />}
         />
+        <Route path="/product-detail/:id" element={<ProductDetailView />} />
         <Route
           path="/login"
           element={
