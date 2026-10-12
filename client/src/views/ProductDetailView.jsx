@@ -1,9 +1,11 @@
-import { useParams } from "react-router-dom";
+import { ProductExplorerMainpage } from "../components/ProductExplorerMainpage";
+import TarjetaDetalleProducto from "../components/product-detail/TarjetaDetalleProducto";
 
 export default function ProductDetailView() {
-  const { id } = useParams();
-
   return (
-    <h1>Detalle del producto {id}</h1>
+    <>
+      <TarjetaDetalleProducto />
+      <ProductExplorerMainpage />
+    </>
   );
 }
