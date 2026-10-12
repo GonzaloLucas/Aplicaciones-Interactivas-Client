@@ -1,22 +1,18 @@
-import { useState, useRef, useEffect } from "react";
+import { useIrASeccion, ID_SECCION_PRODUCTOS } from "../utils/navegacion";
 import "./BotonProductos.css";
 
 export const BotonProductos = () => {
-  const [abierto, setAbierto] = useState(false);
-  const contenedorRef = useRef(null);
+  const irASeccion = useIrASeccion();
 
   return (
-    <div className="Productos" ref={contenedorRef}>
+    <div className="Productos">
       <button
         className="Productos-boton"
-        onClick={() => setAbierto(!abierto)}
-        aria-expanded={abierto}
-        aria-haspopup="true"
+        type="button"
+        onClick={() => irASeccion(ID_SECCION_PRODUCTOS)}
       >
         Productos
       </button>
-
-      {abierto && <div></div>}
     </div>
   );
 };
