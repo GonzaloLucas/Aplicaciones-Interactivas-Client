@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
-import { getJson } from "../../utils/api";
 import { URL_PRODUCT_BY_ID } from "../../utils/endpoints";
 import GaleriaDetalle from "./GaleriaDetalle";
 import DescripcionProducto from "./DescripcionProducto";

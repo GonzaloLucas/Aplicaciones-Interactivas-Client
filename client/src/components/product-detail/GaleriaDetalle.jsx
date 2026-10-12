@@ -1,12 +1,46 @@
-import React from 'react'
-import ImagenGrande from './ImagenGrande'
-import ListaImagenesChicas from './ListaImagenesChicas'
+import { useEffect, useState } from "react";
+import ImagenGrande from "./ImagenGrande";
+import ListaImagenesChicas from "./ListaImagenesChicas";
 
-export default function GaleriaDetalle({listaImagenes}) {
+/**
+ * Obtiene la primera imagen de la lista o devuelve null si no existe ninguna imagen.
+ */
+function obtenerArchivoPrimeraImagen(listaImagenes) {
+  if (listaImagenes.length === 0) {
+    return null;
+  }
+
+  const primeraImagen = listaImagenes[0];
+
+  if (!primeraImagen || !primeraImagen.file) {
+    return null;
+  }
+
+  return primeraImagen.file;
+}
+
+
+
+export default function GaleriaDetalle({ listaImagenes }) {
+  const [imagenActiva, setImagenActiva] = useState(() =>
+    obtenerArchivoPrimeraImagen(listaImagenes)
+  );
+
+  useEffect(() => {
+    setImagenActiva(obtenerArchivoPrimeraImagen(listaImagenes));
+  }, [listaImagenes]);
+
+  if (listaImagenes.length === 0) {
+    return <p>El producto no tiene imagenes</p>;
+  }
+
   return (
     <>
-      <ImagenGrande/>
-      <ListaImagenesChicas imagenes={listaImagenes} />
+      <ImagenGrande imagenActiva={imagenActiva} />
+      <ListaImagenesChicas
+        imagenes={listaImagenes}
+        onClick={setImagenActiva}
+      />
     </>
-  )
+  );
 }

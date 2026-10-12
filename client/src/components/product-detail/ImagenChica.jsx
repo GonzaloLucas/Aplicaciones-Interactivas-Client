@@ -1,13 +1,9 @@
-import React from 'react'
-import { base64ToImageSrc } from '../../utils/imagen.js';
+import { base64ToImageSrc } from "../../utils/imagen.js";
 
-export default function ImagenChica({ file }) {
-
-    const imagen = base64ToImageSrc(file);
+export default function ImagenChica({ file, onClick }) {
+  const imagen = base64ToImageSrc(file);
 
   return (
-    <button>
-      <img src={imagen} alt="ImagenChica" />
-    </button>
-  )
+    <img src={imagen} alt="Vista previa del producto" onClick={() => onClick(file)}/>
+  );
 }
