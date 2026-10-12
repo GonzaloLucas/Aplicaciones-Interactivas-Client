@@ -1,0 +1,15 @@
+.auth-layout__content .register-form {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 20px 14px;
+}
+.register-form > .form-field:nth-of-type(n + 3),
+.register-form > .button {
+  grid-column: 1 / -1;
+}
+@media (max-width: 700px) {
+  .auth-layout__content .register-form {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+}

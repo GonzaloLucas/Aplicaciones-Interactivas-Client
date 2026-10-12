@@ -18,6 +18,8 @@ La API debe estar funcionando en `http://localhost:4002`, con su base de datos c
 ## Vistas
 
 - `/`: vista principal de la tienda.
+- `/login`: inicio de sesión para clientes y administradores.
+- `/register`: creación de cuentas de cliente.
 - `/admin`: cantidad de productos e importe acumulado de pedidos pagados.
 - `/admin/productos`: búsqueda, creación y edición de productos.
 - `/admin/categorias`: búsqueda, creación y edición de categorías.
@@ -59,11 +61,20 @@ Los imports van juntos, en este orden: CSS, dependencias y archivos locales.
 
 ## Sesión
 
-El inicio de sesión lo gestiona otra parte del proyecto. El cliente lee el token de `localStorage` usando la clave definida en `config/constants.js` y lo envía a la API.
+El formulario de `/login` envía el correo y la contraseña a `/api/v1/auth/authenticate`. No guarda la contraseña.
 
-El backend exige permisos ADMIN para guardar productos o categorías y consultar pedidos. Tener un token guardado no garantiza esos permisos.
+- Una cuenta ADMIN entra al panel.
+- Una cuenta USER entra a la tienda.
+- Sin sesión, entrar a `/admin` lleva al login.
+- Cerrar sesión elimina los datos guardados y vuelve a la tienda.
 
-Pendiente: corregir la condición de acceso en `App.jsx`, que actualmente está invertida.
+El token y los datos de la sesión se guardan en `localStorage`. Sus claves están en `config/constants.js`. La API sigue validando el token y los permisos en cada operación.
+
+La API actual devuelve el token sin el rol. Por eso, después del login se hace una consulta a `/users?page=0&size=1`: si permite el acceso, la cuenta es ADMIN; si responde 403, es USER. Cuando el backend devuelva el rol en el login, esta comprobación puede eliminarse.
+
+El registro usa `/api/v1/auth/register` con nombre, apellido, correo y contraseña. La API crea cuentas USER y devuelve un token para iniciar la sesión automáticamente. El formulario comprueba que la contraseña tenga al menos 8 caracteres y coincida con su confirmación.
+
+Las cuentas ADMIN deben estar configuradas en el backend; el registro público no permite elegir ese rol. La recuperación de contraseña todavía no está implementada.
 
 ## Comprobar el proyecto
 

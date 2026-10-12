@@ -34,6 +34,11 @@
 .sidebar__brand b {
   color: #b39137;
 }
+.sidebar__brand img {
+  width: 25px;
+  height: 30px;
+  flex-shrink: 0;
+}
 .sidebar__nav-caption {
   font-size: 10px;
   letter-spacing: 1.8px;
@@ -83,6 +88,10 @@
   text-decoration: none;
   font-size: 12px;
 }
+.sidebar__profile > span:nth-child(2) {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
 .sidebar__profile small {
   display: block;
   font-size: 10px;
@@ -125,6 +134,7 @@
   margin-bottom: 4px;
 }
 .sidebar__account-caption strong {
+  overflow-wrap: anywhere;
   display: block;
   color: #35482d;
   font-size: 12px;

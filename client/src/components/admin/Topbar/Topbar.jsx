@@ -5,7 +5,7 @@ import { Link, useLocation } from "react-router-dom";
 import { PanelLeft } from "lucide-react";
 import { adminNavigation } from "../../../config/adminNavigation";
 
-export default function Topbar({ onLogout, onToggleSidebar }) {
+export default function Topbar({ user, onLogout, onToggleSidebar }) {
   const { pathname } = useLocation();
   const [menuOpen, setMenuOpen] = useState(false);
   const title =
@@ -37,7 +37,9 @@ export default function Topbar({ onLogout, onToggleSidebar }) {
           })}
           onClick={() => setMenuOpen(!menuOpen)}
         >
-          <span className="topbar__avatar">BM</span>
+          <span className="topbar__avatar">
+            {user.email.slice(0, 2).toUpperCase()}
+          </span>
         </button>
         {menuOpen && (
           <button
@@ -50,7 +52,7 @@ export default function Topbar({ onLogout, onToggleSidebar }) {
         {menuOpen && (
           <div className="topbar__account-options">
             <div className="topbar__account-caption">
-              <strong>Gestor Bambú</strong>
+              <strong>{user.email}</strong>
               <small>Administrador</small>
             </div>
             <button

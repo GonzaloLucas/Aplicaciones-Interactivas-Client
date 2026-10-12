@@ -4,8 +4,9 @@ import { useState } from "react";
 import { NavLink } from "react-router-dom";
 import { Store } from "lucide-react";
 import { adminNavigation } from "../../../config/adminNavigation";
+import bambooMark from "../../../assets/bamboo-mark.svg";
 
-export default function Sidebar({ onLogout, onClose }) {
+export default function Sidebar({ user, onLogout, onClose }) {
   const [accountOpen, setAccountOpen] = useState(false);
 
   return (
@@ -16,6 +17,7 @@ export default function Sidebar({ onLogout, onClose }) {
         </button>
       )}
       <NavLink to="/admin" className="sidebar__brand">
+        <img src={bambooMark} alt="" />
         <span>
           Bambú <b>Market</b>
         </span>
@@ -59,9 +61,11 @@ export default function Sidebar({ onLogout, onClose }) {
           type="button"
           onClick={() => setAccountOpen(!accountOpen)}
         >
-          <span className="sidebar__avatar">BM</span>
+          <span className="sidebar__avatar">
+            {user.email.slice(0, 2).toUpperCase()}
+          </span>
           <span>
-            Gestor Bambú
+            {user.email}
             <small>Administrador</small>
           </span>
           <span className="sidebar__profile-chevron">⌃</span>
@@ -77,7 +81,7 @@ export default function Sidebar({ onLogout, onClose }) {
         {accountOpen && (
           <div className="sidebar__account-options">
             <div className="sidebar__account-caption">
-              <strong>Gestor Bambú</strong>
+              <strong>{user.email}</strong>
               <small>Administrador</small>
             </div>
             <button

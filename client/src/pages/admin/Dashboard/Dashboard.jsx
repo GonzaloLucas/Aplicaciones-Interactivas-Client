@@ -4,6 +4,7 @@ import Alert from "../../../components/common/Alert/Alert";
 import Loader from "../../../components/common/Loader/Loader";
 import useFetch from "../../../hooks/useFetch";
 import { getProducts } from "../../../services/productsService";
+import { getCategories } from "../../../services/categoriesService";
 import { getOrders } from "../../../services/ordersService";
 import Stats from "../../../components/admin/Stats/Stats";
 import { adminNavigation } from "../../../config/adminNavigation";
@@ -21,14 +22,22 @@ export default function Dashboard() {
     error: ordersError,
     reload: reloadOrders,
   } = useFetch(getOrders);
-  const loading = productsLoading || ordersLoading;
-  const error = productsError || ordersError;
+  const {
+    data: categoriesData,
+    loading: categoriesLoading,
+    error: categoriesError,
+    reload: reloadCategories,
+  } = useFetch(getCategories);
+  const loading = productsLoading || ordersLoading || categoriesLoading;
+  const error = productsError || ordersError || categoriesError;
 
   function reload() {
     reloadProducts();
     reloadOrders();
+    reloadCategories();
   }
   const products = productsData || [];
+  const categories = categoriesData || [];
   const sales = orders
     ? orders
         .filter((order) => order.status === "PAID")
@@ -49,7 +58,7 @@ export default function Dashboard() {
       {loading ? (
         <Loader text="Cargando resumen…" />
       ) : (
-        <Stats products={products} sales={sales} />
+        !error && <Stats products={products} categories={categories} sales={sales} />
       )}
       <section className="admin-summary__links">
         {adminNavigation

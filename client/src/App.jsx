@@ -1,4 +1,5 @@
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import { Toaster } from "sonner";
 import useAuth from "./hooks/useAuth";
 import AdminLayout from "./layouts/AdminLayout/AdminLayout";
 import Home from "./pages/Home/Home";
@@ -6,22 +7,53 @@ import Dashboard from "./pages/admin/Dashboard/Dashboard";
 import Products from "./pages/admin/Products/Products";
 import Categories from "./pages/admin/Categories/Categories";
 import Orders from "./pages/admin/Orders/Orders";
+import Login from "./pages/Login/Login";
+import Register from "./pages/Register/Register";
+import ProtectedRoute from "./components/auth/ProtectedRoute/ProtectedRoute";
 
 export default function App() {
-  const { authenticated, logout } = useAuth();
+  const { user, authenticated, login, register, logout } = useAuth();
 
   return (
     <BrowserRouter>
+      <Toaster position="top-right" duration={3000} richColors closeButton />
       <Routes>
-        <Route path="/" element={<Home />} />
+        <Route
+          path="/"
+          element={<Home user={user} onLogout={logout} />}
+        />
+        <Route
+          path="/login"
+          element={
+            authenticated ? (
+              <Navigate
+                to={user.role === "ADMIN" ? "/admin" : "/"}
+                replace
+              />
+            ) : (
+              <Login onLogin={login} />
+            )
+          }
+        />
+        <Route
+          path="/register"
+          element={
+            authenticated ? (
+              <Navigate
+                to={user.role === "ADMIN" ? "/admin" : "/"}
+                replace
+              />
+            ) : (
+              <Register onRegister={register} />
+            )
+          }
+        />
         <Route
           path="/admin"
           element={
-            !authenticated ? (
-              <AdminLayout onLogout={logout} />
-            ) : (
-              <Navigate to="/" replace />
-            )
+            <ProtectedRoute user={user}>
+              <AdminLayout user={user} onLogout={logout} />
+            </ProtectedRoute>
           }
         >
           <Route index element={<Dashboard />} />

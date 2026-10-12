@@ -27,6 +27,8 @@ export async function request(path, options = {}) {
     throw new Error("La sesión no es válida o venció. Volvé a iniciar sesión.");
   }
   if (!response.ok) {
+    if (response.status === 403)
+      throw new Error("No tenés permiso para realizar esta operación.");
     throw new Error("No se pudo completar la operación. Intentá nuevamente.");
   }
   if (response.status === 204) {

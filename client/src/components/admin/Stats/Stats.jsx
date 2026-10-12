@@ -1,15 +1,22 @@
 import "./Stats.css";
 import clsx from "clsx";
-import { Package, Store } from "lucide-react";
+import { Package, Leaf, Store } from "lucide-react";
 import { money } from "../../../utils/formatters";
 
-export default function Stats({ products, sales }) {
+export default function Stats({ products, categories, sales }) {
   const stats = [
     {
-      title: "TOTAL CATÁLOGO",
+      title: "TOTAL PRODUCTOS",
       value: products.length,
       description: "Productos en tu inventario",
       icon: Package,
+      className: "",
+    },
+    {
+      title: "TOTAL CATEGORÍAS",
+      value: categories.length,
+      description: "Categorías de tu catálogo",
+      icon: Leaf,
       className: "",
     },
     {

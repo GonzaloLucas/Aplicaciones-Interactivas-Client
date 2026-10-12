@@ -1,13 +1,30 @@
 import { useState } from "react";
-import { hasSession, logout as clearSession } from "../services/authService";
+import {
+  getUser,
+  login as authenticate,
+  register as createAccount,
+  logout as clearSession,
+} from "../services/authService";
 
 export default function useAuth() {
-  const [authenticated, setAuthenticated] = useState(hasSession);
+  const [user, setUser] = useState(getUser);
+
+  async function login(email, password) {
+    const authenticatedUser = await authenticate(email, password);
+    setUser(authenticatedUser);
+    return authenticatedUser;
+  }
 
   function logout() {
     clearSession();
-    setAuthenticated(false);
+    setUser(null);
   }
 
-  return { authenticated, logout };
+  async function register(form) {
+    const registeredUser = await createAccount(form);
+    setUser(registeredUser);
+    return registeredUser;
+  }
+
+  return { user, authenticated: user !== null, login, register, logout };
 }
