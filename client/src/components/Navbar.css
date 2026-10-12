@@ -1,4 +1,12 @@
 .Navbar {
+  /* sticky = se queda pegada arriba al hacer scroll, pero SIGUE ocupando
+     su lugar en el layout (no tapa el contenido de abajo como fixed) */
+  position: sticky;
+  top: 0;
+  /* z-index alto: asegura que quede POR ENCIMA del contenido del carrito
+     y de los paneles desplegables (que tienen z-index: 10) */
+  z-index: 100;
+
   width: 100%;
   height: 4em;
   display: flex;
