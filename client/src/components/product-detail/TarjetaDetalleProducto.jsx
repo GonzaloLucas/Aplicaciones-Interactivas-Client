@@ -12,13 +12,15 @@ import Cantidad from "./Cantidad";
 
 export default function TarjetaDetalleProducto() {
   const { id } = useParams();
-  const [productoSeleccionado, setProductoSeleccionado] = useState();
+  const [productoSeleccionado, setProductoSeleccionado] = useState(null);
+  const [cantidad, setCantidad] = useState(1);
 
     useEffect(() => {
     fetch(URL_PRODUCT_BY_ID(id))
         .then((response) => response.json())
         .then((data) => {
         setProductoSeleccionado(data);
+        setCantidad(data.stock > 0 ? 1 : 0);
         })
         .catch((error) => {
         console.error("Error al cargar el producto:", error);
@@ -40,11 +42,15 @@ export default function TarjetaDetalleProducto() {
       <DescripcionProducto descripcion={productoSeleccionado.description} />
       <PrecioProducto precio={productoSeleccionado.price} />
       <StockDisponible stock={productoSeleccionado.stock} />
-      <Cantidad stockDisponible={productoSeleccionado.stock} />
+      <Cantidad
+        cantidad={cantidad}
+        setCantidad={setCantidad}
+        stockDisponible={productoSeleccionado.stock}
+      />
       <Beneficios />
       <BotonAgregarCarrito
         productId={productoSeleccionado.id}
-        stock={productoSeleccionado.stock}
+        quantity={cantidad}
       />
     </>
   );

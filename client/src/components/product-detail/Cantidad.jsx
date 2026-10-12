@@ -1,14 +1,10 @@
-import React from "react";
-import { useState } from "react";
-
-export default function Cantidad({ stockDisponible }) {
-  const [cantidad, setCantidad] = useState(1);
-
+export default function Cantidad({ cantidad, setCantidad, stockDisponible }) {
   return (
     <>
       <button
+        type="button"
         onClick={() => setCantidad(cantidad - 1)}
-        disabled={cantidad === 1}
+        disabled={cantidad <= 1}
         aria-label="Disminuir cantidad"
       >
         -
@@ -17,8 +13,9 @@ export default function Cantidad({ stockDisponible }) {
       <span>{cantidad}</span>
       
       <button
+        type="button"
         onClick={() => setCantidad(cantidad + 1)}
-        disabled={cantidad === stockDisponible}
+        disabled={cantidad >= stockDisponible}
         aria-label="Aumentar cantidad"
       >
         +
