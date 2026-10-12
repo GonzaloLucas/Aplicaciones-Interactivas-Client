@@ -2,7 +2,6 @@ import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { Toaster } from "sonner";
 import useAuth from "./hooks/useAuth";
 import AdminLayout from "./layouts/AdminLayout/AdminLayout";
-import Home from "./pages/Home/Home";
 import Dashboard from "./pages/admin/Dashboard/Dashboard";
 import Products from "./pages/admin/Products/Products";
 import Categories from "./pages/admin/Categories/Categories";
@@ -10,18 +9,22 @@ import Orders from "./pages/admin/Orders/Orders";
 import Login from "./pages/Login/Login";
 import Register from "./pages/Register/Register";
 import ProtectedRoute from "./components/auth/ProtectedRoute/ProtectedRoute";
-import ProductDetailView from "./views/ProductDetailView";
+import ProductDetailView from "./pages/ProductDetail/ProductDetailView";
+import { MainPageView } from "./pages/Home/Home";
+import {Footer} from "./components/Footer";
+import { Navbar } from "./components/store/Navbar/Navbar";
 
 export default function App() {
   const { user, authenticated, login, register, logout } = useAuth();
 
   return (
     <BrowserRouter>
+    <Navbar user={user} onLogout={logout} />
       <Toaster position="top-right" duration={3000} richColors closeButton />
       <Routes>
         <Route
           path="/"
-          element={<Home user={user} onLogout={logout} />}
+          element={<MainPageView user={user} onLogout={logout} />}
         />
         <Route path="/product-detail/:id" element={<ProductDetailView />} />
         <Route
@@ -66,6 +69,7 @@ export default function App() {
         </Route>
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
+      <Footer />
     </BrowserRouter>
   );
 }

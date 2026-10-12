@@ -10,8 +10,10 @@ import { BarraBusqueda } from "../BarraBusqueda/BarraBusqueda";
 export const Navbar = ({ user, onLogout }) => {
   return (
     <header className="store-navbar">
-      <BotonInicio />
-      <span className="store-navbar__navbar-titulo">Bambú Market</span>
+      <Link to="/">
+        <BotonInicio/>
+      </Link>
+      <span className="store-navbar__navbar-titulo" Link>Bambú Market</span>
       <BotonCategorias />
       <BotonProductos />
       <BotonFiltros />
