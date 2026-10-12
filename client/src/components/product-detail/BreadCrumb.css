@@ -1,0 +1,13 @@
+.product-detail-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin: 0 0 1.5rem;
+  color: #657065;
+  font: 400 0.875rem/1.25rem "Plus Jakarta Sans", Arial, sans-serif;
+}
+
+.product-detail-breadcrumb strong {
+  color: #151e16;
+  font-weight: 700;
+}

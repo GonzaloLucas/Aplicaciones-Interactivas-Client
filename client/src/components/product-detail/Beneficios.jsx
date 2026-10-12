@@ -1,12 +1,12 @@
-import React from 'react'
-import Beneficio from './Beneficio'
+import Beneficio from "./Beneficio";
+import "./Beneficios.css";
 
 export default function Beneficios() {
   return (
-    <>
-    <Beneficio title="Envío gratis" description="Descripción del beneficio 1" icono="🚚" />
-    <Beneficio title="1 año de garantía" description="Descripción del beneficio 2" icono="🛡️" />
-    <Beneficio title="30 días para devolver" description="Descripción del beneficio 3" icono="🔄" />
-    </>
-  )
+    <section className="product-detail-benefits" aria-label="Beneficios de compra">
+      <Beneficio title="Envío Carbono Neutro" icono="♧" />
+      <Beneficio title="Garantía de 1 Año" icono="✧" />
+      <Beneficio title="30 Días de Prueba" icono="↻" />
+    </section>
+  );
 }

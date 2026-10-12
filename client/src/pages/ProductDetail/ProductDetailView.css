@@ -1,0 +1,12 @@
+.product-detail-view {
+  min-height: 100vh;
+  background: #f2fcef;
+  color: #151e16;
+}
+
+
+@media (max-width: 48rem) {
+  .product-detail-view > .product-explorer-mainpage {
+    margin: 0 1rem;
+  }
+}

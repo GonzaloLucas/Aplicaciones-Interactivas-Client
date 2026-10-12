@@ -1,0 +1,14 @@
+.product-detail-benefits {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+  padding: 1.25rem 0.75rem;
+  border-radius: 0.75rem;
+  background: #eaf6e6;
+}
+
+@media (max-width: 32rem) {
+  .product-detail-benefits {
+    grid-template-columns: 1fr;
+  }
+}

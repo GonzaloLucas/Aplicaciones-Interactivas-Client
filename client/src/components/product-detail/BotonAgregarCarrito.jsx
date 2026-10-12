@@ -1,6 +1,7 @@
 import { useNavigate, useLocation } from "react-router-dom";
 import { URL_CART_ITEMS } from "../../utils/endpoints";
 import { TOKEN_KEY } from "../../config/constants";
+import "./BotonAgregarCarrito.css";
 
 export default function BotonAgregarCarrito({ productId, quantity }) {
   const navigate = useNavigate();
@@ -40,8 +41,14 @@ export default function BotonAgregarCarrito({ productId, quantity }) {
   };
 
   return (
-    <button type="button" onClick={handleClick} disabled={quantity <= 0}>
-      Agregar al Carrito
+    <button
+      className="product-detail-add-to-cart"
+      type="button"
+      onClick={handleClick}
+      disabled={quantity <= 0}
+    >
+      <span aria-hidden="true">🛒</span>
+      Agregar al carrito
     </button>
   );
 }

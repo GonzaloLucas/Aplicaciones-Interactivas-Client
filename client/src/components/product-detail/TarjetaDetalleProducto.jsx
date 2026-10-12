@@ -9,6 +9,7 @@ import BotonAgregarCarrito from "./BotonAgregarCarrito";
 import BreadCrumb from "./BreadCrumb";
 import Beneficios from "./Beneficios";
 import Cantidad from "./Cantidad";
+import "./TarjetaDetalleProducto.css";
 
 export default function TarjetaDetalleProducto() {
   const { id } = useParams();
@@ -28,30 +29,40 @@ export default function TarjetaDetalleProducto() {
     }, [id]);
 
     if (!productoSeleccionado) {
-    return <p>Cargando producto...</p>;
+    return <p className="product-detail-card-message">Cargando producto...</p>;
     }
 
   return (
-    <>
+    <section className="product-detail-card">
       <BreadCrumb
         category={productoSeleccionado.category?.name ?? "Sin categoría"}
         productName={productoSeleccionado.name}
       />
-      <h1>{productoSeleccionado.name}</h1>
-      <GaleriaDetalle listaImagenes={productoSeleccionado.images} />
-      <DescripcionProducto descripcion={productoSeleccionado.description} />
-      <PrecioProducto precio={productoSeleccionado.price} />
-      <StockDisponible stock={productoSeleccionado.stock} />
-      <Cantidad
-        cantidad={cantidad}
-        setCantidad={setCantidad}
-        stockDisponible={productoSeleccionado.stock}
-      />
-      <Beneficios />
-      <BotonAgregarCarrito
-        productId={productoSeleccionado.id}
-        quantity={cantidad}
-      />
-    </>
+      <div className="product-detail-card-content">
+        <GaleriaDetalle listaImagenes={productoSeleccionado.images ?? []} />
+        <div className="product-detail-card-info">
+          <h1>{productoSeleccionado.name}</h1>
+          <PrecioProducto
+            precio={productoSeleccionado.price}
+            descuento={productoSeleccionado.discountPercentage}
+            precioFinal={productoSeleccionado.finalPrice}
+          />
+          <StockDisponible stock={productoSeleccionado.stock} />
+          <DescripcionProducto descripcion={productoSeleccionado.description} />
+          <div className="product-detail-card-purchase">
+            <Cantidad
+              cantidad={cantidad}
+              setCantidad={setCantidad}
+              stockDisponible={productoSeleccionado.stock}
+            />
+            <BotonAgregarCarrito
+              productId={productoSeleccionado.id}
+              quantity={cantidad}
+            />
+          </div>
+          <Beneficios />
+        </div>
+      </div>
+    </section>
   );
 }
