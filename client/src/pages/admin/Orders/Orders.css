@@ -1,0 +1,91 @@
+.admin-orders__page-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.admin-orders h1 {
+  font-family: Georgia, serif;
+  font-size: 32px;
+  font-weight: 400;
+  color: #254825;
+  margin: 0;
+  letter-spacing: -0.7px;
+}
+.admin-orders__page-heading p {
+  font-size: 11px;
+  color: #849078;
+  margin: 10px 0 0;
+}
+.admin-orders__heading-actions {
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0;
+}
+.admin-orders__filters {
+  background: white;
+  border: 1px solid #eaf0e3;
+  border-radius: 13px;
+  overflow: hidden;
+
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 15px;
+  margin-top: 22px;
+  margin-bottom: 22px;
+  flex-wrap: wrap;
+}
+.admin-orders__filters > .search-input {
+  flex: 1 1 320px;
+  min-width: min(100%, 280px);
+}
+.admin-orders__filters .select {
+  flex: 0 1 190px;
+  width: 190px;
+}
+.admin-orders__filter-count {
+  padding: 0 8px;
+  color: #7c866f;
+  font-size: 10px;
+  white-space: nowrap;
+}
+.admin-orders__filters > .date-input {
+  width: 160px;
+}
+.admin-orders__page-heading > div:first-child {
+  min-width: 0;
+}
+@media (max-width: 700px) {
+  .admin-orders__page-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .admin-orders h1 {
+    font-size: 28px;
+  }
+  .admin-orders__filters .select {
+    flex: 1 1 150px;
+    width: auto;
+  }
+  .admin-orders__filter-count {
+    display: none;
+  }
+  .admin-orders__heading-actions {
+    flex-wrap: wrap;
+  }
+  .admin-orders__filters > .date-input {
+    flex: 1;
+    min-width: 140px;
+  }
+  .admin-orders__filters > .search-input {
+    flex-basis: 100%;
+    min-width: 0;
+  }
+}
+@media (max-width: 480px) {
+  .admin-orders__filters .select {
+    flex-basis: 100%;
+    width: 100%;
+  }
+}
