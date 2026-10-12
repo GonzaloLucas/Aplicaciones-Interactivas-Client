@@ -1,6 +1,6 @@
 import { BannerMainpage } from "../components/banner-mainpage";
-import { CategoryExplorerMainpage } from "../components/category-explorer-mainpage";
-import { ProductExplorerMainpage } from "../components/product-explorer-mainpage";
+import { CategoryExplorerMainpage } from "../components/CategoryExplorerMainpage";
+import { ProductExplorerMainpage } from "../components/ProductExplorerMainpage";
 import { useScrollPendiente } from "../utils/navegacion";
 import "./main-page-view.css";
 

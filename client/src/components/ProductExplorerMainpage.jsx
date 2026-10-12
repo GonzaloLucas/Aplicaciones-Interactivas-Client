@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { SectionHeaderMainpage } from "./section-header-mainpage";
-import { SquareSampleTwoMainpage } from "./square-sample-two-mainpage";
+import { ProductSquare } from "./ProductSquare";
 import { getJson } from "../utils/api";
 import { URL_PRODUCTS } from "../utils/endpoints";
 import { base64ToImageSrc } from "../utils/imagen";
@@ -64,8 +64,9 @@ export const ProductExplorerMainpage = () => {
       {productos.length > 0 && (
         <div className="product-explorer-mainpage-lista">
           {productos.map((producto) => (
-            <SquareSampleTwoMainpage
+            <ProductSquare
               key={producto.id}
+              id={producto.id}
               nombre={producto.nombre}
               precio={producto.precio}
               precioFinal={producto.precioFinal}

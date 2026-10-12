@@ -1,14 +1,28 @@
+import { useNavigate } from "react-router-dom";
 import { ImageSampleTwoMainpage } from "./image-sample-two-mainpage";
 import { formatearPrecio } from "../utils/precio";
-import "./square-sample-two-mainpage.css";
+import "./ProductSquare.css";
 
-export const SquareSampleTwoMainpage = ({ nombre, precio, precioFinal, descuento, imagen }) => {
+export const ProductSquare = ({
+  id,
+  nombre,
+  precio,
+  precioFinal,
+  descuento,
+  imagen,
+}) => {
+  const navigate = useNavigate();
+
   // Si el producto tiene descuento se muestra el precio original tachado y el porcentaje.
   const tieneDescuento =
     descuento > 0 && typeof precioFinal === "number" && precioFinal < precio;
 
+  const handleClick = () => {
+    navigate(`/product-detail/${id}`);
+  };
+
   return (
-    <button className="square-sample-two-mainpage" type="button">
+    <button className="square-sample-two-mainpage" type="button" onClick={handleClick}>
       <ImageSampleTwoMainpage src={imagen} alt={nombre} />
       <span className="square-sample-two-mainpage-nombre">{nombre}</span>
 

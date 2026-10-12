@@ -1,7 +1,7 @@
 import { ImageSampleOneMainpage } from "./image-sample-one-mainpage";
-import "./square-sample-one-mainpage.css";
+import "./CategorySquare.css";
 
-export const SquareSampleOneMainpage = ({ nombre, imagen }) => {
+export const CategorySquare = ({ nombre, imagen }) => {
   return (
     <button className="square-sample-one-mainpage" type="button">
       <ImageSampleOneMainpage src={imagen} alt={nombre} />

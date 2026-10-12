@@ -14,7 +14,7 @@ function App() {
       <Routes>
         <Route path="/" element={<MainPageView />} />
         {/* Cada vista nueva (login, carrito, etc.) es una <Route> más */}
-        <Route path="/product-detail" element={<ProductDetailView />} />
+        <Route path="/product-detail/:id" element={<ProductDetailView />} />
       </Routes>
 
       {/* El footer también vive acá para que aparezca abajo de todo en TODAS las vistas */}

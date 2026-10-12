@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { SectionHeaderMainpage } from "./section-header-mainpage";
-import { SquareSampleOneMainpage } from "./square-sample-one-mainpage";
+import { CategorySquare } from "./CategorySquare";
 import { getJson } from "../utils/api";
 import { URL_CATEGORIES, URL_PRODUCTS_BY_CATEGORY } from "../utils/endpoints";
 import { base64ToImageSrc } from "../utils/imagen";
@@ -94,7 +94,7 @@ export const CategoryExplorerMainpage = () => {
       {categorias.length > 0 && (
         <div className="category-explorer-mainpage-lista">
           {categorias.map((categoria) => (
-            <SquareSampleOneMainpage
+            <CategorySquare
               key={categoria.id}
               nombre={categoria.nombre}
               imagen={categoria.imagen}
