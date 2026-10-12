@@ -1,0 +1,39 @@
+.FooterPagos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1em;
+  padding: 1em 1.25em;
+  border-radius: 1em;
+  background-color: rgba(255, 255, 255, 0.4);
+  font-size: 0.95em;
+}
+
+.FooterPagos-medios {
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+}
+
+.FooterPagos-etiqueta {
+  margin-right: 0.4em;
+  font-size: 0.85em;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+.FooterPagos-icono {
+  font-size: 1.4em;
+}
+
+.FooterPagos-seguridad {
+  font-weight: 600;
+}
+
+@media (max-width: 40em) {
+  .FooterPagos {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
