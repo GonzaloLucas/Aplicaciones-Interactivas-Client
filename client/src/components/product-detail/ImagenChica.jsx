@@ -1,9 +1,16 @@
 import { base64ToImageSrc } from "../../utils/imagen.js";
+import "./ImagenChica.css";
 
 export default function ImagenChica({ file, onClick }) {
   const imagen = base64ToImageSrc(file);
 
   return (
-    <img src={imagen} alt="Vista previa del producto" onClick={() => onClick(file)}/>
+    <button
+      className="product-detail-image-thumbnail"
+      type="button"
+      onClick={() => onClick(file)}
+    >
+      <img src={imagen} alt="Vista previa del producto" />
+    </button>
   );
 }
