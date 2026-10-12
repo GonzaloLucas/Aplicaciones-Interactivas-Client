@@ -7,16 +7,3 @@
   color: #6d7467;
   overflow-wrap: anywhere;
 }
-.category-table__actions {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  white-space: nowrap;
-}
-.category-table__actions a {
-  font-size: 11px;
-  text-decoration: none;
-}
-.category-table__actions a:hover {
-  text-decoration: underline;
-}

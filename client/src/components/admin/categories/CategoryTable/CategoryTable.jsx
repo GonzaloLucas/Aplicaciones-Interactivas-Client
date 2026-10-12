@@ -1,10 +1,17 @@
 import "./CategoryTable.css";
-import { Pencil, Leaf } from "lucide-react";
+import { Pencil, Trash2, Leaf } from "lucide-react";
+import Button from "../../../common/Button/Button";
 import Table from "../../../common/Table/Table";
 import Pagination from "../../../common/Pagination/Pagination";
 import { PAGE_SIZE } from "../../../../config/constants";
 
-export default function CategoryTable({ categories, page, onPage, onEdit }) {
+export default function CategoryTable({
+  categories,
+  page,
+  onPage,
+  onEdit,
+  onDelete,
+}) {
   const rows = categories.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
 
   return (
@@ -52,13 +59,17 @@ export default function CategoryTable({ categories, page, onPage, onEdit }) {
               {category.description || "Sin descripción"}
             </td>
             <td>
-              <div className="category-table__actions">
-                <button
-                  className="table__icon-button"
-                  onClick={() => onEdit(category)}
-                >
+              <div className="table__actions">
+                <Button variant="ghost" onClick={() => onEdit(category)}>
                   <Pencil size={16} />
-                </button>
+                </Button>
+                <Button
+                  variant="ghost-danger"
+                  title={`Eliminar ${category.name}`}
+                  onClick={() => onDelete(category)}
+                >
+                  <Trash2 size={16} />
+                </Button>
               </div>
             </td>
           </tr>

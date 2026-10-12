@@ -10,9 +10,13 @@ import useFilters from "../../../hooks/useFilters";
 import useModal from "../../../hooks/useModal";
 import RefreshButton from "../../../components/common/RefreshButton/RefreshButton";
 import { getPageCount } from "../../../utils/pagination";
-import { getCategories } from "../../../services/categoriesService";
+import {
+  getCategories,
+  deleteCategory,
+} from "../../../services/categoriesService";
 import CategoryTable from "../../../components/admin/categories/CategoryTable/CategoryTable";
 import CategoryForm from "../../../components/admin/categories/CategoryForm/CategoryForm";
+import DeleteConfirmation from "../../../components/common/DeleteConfirmation/DeleteConfirmation";
 import Modal from "../../../components/common/Modal/Modal";
 
 export default function Categories() {
@@ -21,6 +25,7 @@ export default function Categories() {
   });
   const { search } = filters;
   const { isOpen, selected, isSaving, setIsSaving, open, close } = useModal();
+  const deletion = useModal();
   const { data, loading, error, reload } = useFetch(getCategories);
 
   const categories = data || [];
@@ -31,6 +36,21 @@ export default function Categories() {
   );
 
   const currentPage = Math.min(page, getPageCount(filtered.length));
+
+  async function remove() {
+    if (deletion.isSaving) return;
+    deletion.setIsSaving(true);
+    try {
+      await deleteCategory(deletion.selected.id);
+      deletion.close();
+      toast.success("Categoría eliminada correctamente.");
+      reload();
+    } catch (error) {
+      toast.error(error.message);
+    } finally {
+      deletion.setIsSaving(false);
+    }
+  }
 
   function saved(message) {
     close();
@@ -80,6 +100,17 @@ export default function Categories() {
           page={currentPage}
           onPage={setPage}
           onEdit={open}
+          onDelete={deletion.open}
+        />
+      )}
+      {deletion.isOpen && (
+        <DeleteConfirmation
+          title="Eliminar categoría"
+          name={deletion.selected.name}
+          description="Si tiene productos asociados, primero deberás reasignarlos o eliminarlos."
+          isDeleting={deletion.isSaving}
+          onConfirm={remove}
+          onCancel={deletion.close}
         />
       )}
       {isOpen && (

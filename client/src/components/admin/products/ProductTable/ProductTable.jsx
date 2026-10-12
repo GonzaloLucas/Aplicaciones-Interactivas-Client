@@ -1,6 +1,7 @@
 import "./ProductTable.css";
 import clsx from "clsx";
-import { Leaf, Pencil, Package } from "lucide-react";
+import { Leaf, Pencil, Trash2, Package } from "lucide-react";
+import Button from "../../../common/Button/Button";
 import Table from "../../../common/Table/Table";
 import Pagination from "../../../common/Pagination/Pagination";
 import { PAGE_SIZE } from "../../../../config/constants";
@@ -11,6 +12,7 @@ export default function ProductTable({
   page,
   onPage,
   onEdit,
+  onDelete,
   selectedId,
 }) {
   const rows = products.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
@@ -97,12 +99,18 @@ export default function ProductTable({
               {money(product.finalPrice ?? product.price)}
             </td>
             <td>
-              <button
-                className="table__icon-button"
-                onClick={() => onEdit(product)}
-              >
-                <Pencil size={16} />
-              </button>
+              <div className="table__actions">
+                <Button variant="ghost" onClick={() => onEdit(product)}>
+                  <Pencil size={16} />
+                </Button>
+                <Button
+                  variant="ghost-danger"
+                  title={`Eliminar ${product.name}`}
+                  onClick={() => onDelete(product)}
+                >
+                  <Trash2 size={16} />
+                </Button>
+              </div>
             </td>
           </tr>
         ))}

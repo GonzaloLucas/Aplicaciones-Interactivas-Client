@@ -33,3 +33,40 @@
     min-height: 44px;
   }
 }
+
+.button--danger {
+  background: #a32f2f;
+  color: white;
+}
+.button--danger:hover {
+  background: #862626;
+}
+.button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.button--ghost,
+.button--ghost-danger {
+  background: transparent;
+  padding: 6px;
+  border-radius: 5px;
+}
+.button--ghost {
+  color: #7c8e6e;
+}
+.button--ghost:hover {
+  background: #edf5e7;
+}
+.button--ghost-danger {
+  color: #a32f2f;
+}
+.button--ghost-danger:hover {
+  background: #fff0f0;
+}
+@media (max-width: 700px) {
+  .button--ghost,
+  .button--ghost-danger {
+    min-width: 44px;
+  }
+}

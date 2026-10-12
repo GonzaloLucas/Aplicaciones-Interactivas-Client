@@ -27,3 +27,7 @@ export function applyDiscount(productId, percentage) {
     body: JSON.stringify({ discountPercentage: Number(percentage) }),
   });
 }
+
+export function deleteProduct(id) {
+  return request(`/products/${id}`, { method: "DELETE" });
+}

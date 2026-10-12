@@ -11,3 +11,7 @@ export function saveCategory(categoryId, fields) {
     body: JSON.stringify(fields),
   });
 }
+
+export function deleteCategory(id) {
+  return request(`/categories/${id}`, { method: "DELETE" });
+}

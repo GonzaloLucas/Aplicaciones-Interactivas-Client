@@ -90,3 +90,13 @@
 .admin-products__modal-status > .alert {
   margin-bottom: 0;
 }
+
+.admin-products__filters > .select {
+  flex: 0 1 200px;
+  min-width: 0;
+}
+@media (max-width: 700px) {
+  .admin-products__filters > .select {
+    flex: 1 1 100%;
+  }
+}
