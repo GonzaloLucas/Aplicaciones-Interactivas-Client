@@ -38,23 +38,8 @@ const pedir = async (ruta, opciones = {}) => {
   return respuesta.json();
 };
 
-// GET /cart -> el back manda cada item anidado: { id, product: {...}, quantity }
-// la pantalla espera cada item "plano": { productId, name, price, quantity, portadaBase64 }
-export const getCart = async () => {
-  const carrito = await pedir('/cart');
-
-  // .map arma una copia nueva de la lista con el formato que usa la pantalla
-  const items = carrito.items.map((item) => ({
-    productId: item.product.id,
-    name: item.product.name,
-    price: item.product.finalPrice, // precio con descuento (si no hay descuento, es el mismo)
-    quantity: item.quantity,
-    portadaBase64: '', // sin foto por ahora: se muestra el placeholder
-  }));
-
-  // ...carrito copia id, status, etc. y items: items reemplaza la lista por la nueva
-  return { ...carrito, items };
-};
+// GET /cart -> { id, status, items: [...] }
+export const getCart = () => pedir('/cart');
 
 // el back no tiene "sumar uno": hay que mandarle la cantidad FINAL
 export const updateItemQuantity = (productId, quantity) =>

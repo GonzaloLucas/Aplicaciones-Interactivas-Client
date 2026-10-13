@@ -1,7 +1,7 @@
 // src/hooks/useCart.js
 
 import { useState, useEffect } from 'react';
-import { calcularSubtotal } from '../utils/cart';
+import { calcularSubtotal, calcularSubtotalOriginal } from '../utils/cart';
 import { getCart, updateItemQuantity, removeItem, checkout } from '../services/cartService';
 
 export const useCart = () => {
@@ -53,11 +53,19 @@ export const useCart = () => {
 
   const finalizarCompra = () => ejecutar(checkout);
 
+  // lo que se paga (ya con descuentos) y lo que se pagaría sin ellos
+  const subtotal = calcularSubtotal(items);
+  const subtotalOriginal = calcularSubtotalOriginal(items);
+  // diferencia = lo que se ahorra (redondeado a 2 decimales)
+  const ahorro = Math.round((subtotalOriginal - subtotal) * 100) / 100;
+
   return {
     items,
     cargando,
     error,
-    subtotal: calcularSubtotal(items),
+    subtotal,
+    subtotalOriginal,
+    ahorro,
     sumar,
     restar,
     eliminar,
