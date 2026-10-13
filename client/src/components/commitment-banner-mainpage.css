@@ -1,0 +1,109 @@
+/* Playfair Display (serif de alto contraste, con números "old style") y Plus Jakarta Sans */
+@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700&display=swap");
+
+.commitment-banner-mainpage {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2em;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 2.5em;
+  border-radius: 1em; /* poné 0 si lo querés con esquinas rectas */
+  background: linear-gradient(120deg, #0c2619 0%, #12301f 55%, #163824 100%);
+  color: #ffffff;
+}
+
+/* ---------- Texto de la izquierda ---------- */
+
+.commitment-banner-mainpage-texto {
+  flex: 1 1 22em;
+  min-width: 0;
+}
+
+.commitment-banner-mainpage-etiqueta {
+  margin: 0 0 1em 0;
+  font-family: "Plus Jakarta Sans", "Trebuchet MS", sans-serif;
+  font-size: 0.75em;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #f3b784;
+}
+
+.commitment-banner-mainpage-titulo {
+  margin: 0;
+  max-width: 12.5em; /* hace que el título se parta en tres líneas */
+  font-family: "Playfair Display", Georgia, "Times New Roman", serif;
+  font-size: clamp(1.75em, 2.8vw, 2.5em);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: #ffffff;
+}
+
+/* ---------- Tarjetas de la derecha ---------- */
+
+.commitment-banner-mainpage-estadisticas {
+  display: flex;
+  flex: 0 1 auto;
+  gap: 1em;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.commitment-banner-mainpage-estadistica {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+  box-sizing: border-box;
+  flex: 0 0 9em; /* las tres tarjetas del mismo ancho */
+  padding: 1.2em 0.9em;
+  border-radius: 0.6em;
+  background-color: rgba(255, 255, 255, 0.07);
+  text-align: center;
+}
+
+.commitment-banner-mainpage-valor {
+  font-family: "Playfair Display", Georgia, "Times New Roman", serif;
+  font-size: 2.4em;
+  font-weight: 600;
+  line-height: 1;
+  color: #f3b784;
+}
+
+.commitment-banner-mainpage-descripcion {
+  font-family: "Plus Jakarta Sans", "Trebuchet MS", sans-serif;
+  font-size: 0.8em;
+  font-weight: 600;
+  line-height: 1.3;
+  color: #ffffff;
+}
+
+/* ---------- Pantallas angostas: el texto arriba y las tarjetas abajo ---------- */
+
+@media (max-width: 64em) {
+  .commitment-banner-mainpage {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 2em 1.5em;
+  }
+
+  .commitment-banner-mainpage-texto {
+    flex: none;
+  }
+
+  .commitment-banner-mainpage-estadistica {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+}
+
+@media (max-width: 36em) {
+  .commitment-banner-mainpage-estadisticas {
+    flex-direction: column;
+  }
+}

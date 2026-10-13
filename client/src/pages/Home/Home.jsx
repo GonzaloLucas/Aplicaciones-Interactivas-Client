@@ -1,5 +1,6 @@
 import { BannerMainpage } from "../../components/banner-mainpage";
 import { CategoryExplorerMainpage } from "../../components/CategoryExplorerMainpage";
+import { CommitmentBannerMainpage } from "../../components/commitment-banner-mainpage";
 import { ProductExplorerMainpage } from "../../components/ProductExplorerMainpage";
 import { useScrollPendiente } from "../../utils/navegacion";
 import "./Home.css";
@@ -14,6 +15,7 @@ export const MainPageView = () => {
       <main className="main-page-view-content">
         <BannerMainpage />
         <CategoryExplorerMainpage />
+        <CommitmentBannerMainpage />
         <ProductExplorerMainpage />
       </main>
     </div>
