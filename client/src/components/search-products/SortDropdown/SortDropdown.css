@@ -1,0 +1,96 @@
+.sort-dropdown-container {
+    display: flex;
+    align-items: center;
+    gap: 0.9375em;
+    font-family: "Plus Jakarta Sans", Arial, sans-serif;
+    margin-bottom: 1.25em;
+    justify-content: flex-end;
+}
+
+.sort-label {
+    color: #58604f;
+    font-size: 0.95em;
+}
+
+.sort-dropdown {
+    position: relative;
+}
+
+.sort-button {
+    background-color: #ffffff;
+    border: 0.0625em solid #829a69;
+    border-radius: 0.25em;
+    padding: 0.625em 0.9375em;
+    font-family: "Plus Jakarta Sans", Arial, sans-serif;
+    font-size: 0.9em;
+    color: #151e16;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-width: 13.75em;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.sort-button:hover,
+.sort-button.open {
+    border-color: #244727;
+}
+
+.sort-arrow {
+    font-size: 0.7em;
+    color: #244727;
+    margin-left: 0.625em;
+    transition: transform 0.2s ease;
+}
+
+.sort-button.open .sort-arrow {
+    transform: rotate(180deg);
+}
+
+/* El truco de React: Capa invisible fija que atrapa los clics */
+.sort-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 9;
+    /* Debe ser menor que el z-index del menú */
+    cursor: default;
+}
+
+.sort-menu {
+    position: absolute;
+    top: 110%;
+    right: 0;
+    background-color: #ffffff;
+    border: 0.0625em solid #eaf0e3;
+    border-radius: 0.25em;
+    box-shadow: 0 0.25em 0.9375em rgba(0, 0, 0, 0.08);
+    list-style: none;
+    padding: 0.3125em 0;
+    margin: 0;
+    width: 100%;
+    z-index: 10;
+    /* Se renderiza por encima del overlay */
+}
+
+.sort-item {
+    padding: 0.625em 0.9375em;
+    font-size: 0.9em;
+    color: #58604f;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.sort-item:hover {
+    background-color: #f9fbf7;
+    color: #244727;
+}
+
+.sort-item.active {
+    color: #244727;
+    font-weight: 600;
+    background-color: #f3f8ee;
+}
