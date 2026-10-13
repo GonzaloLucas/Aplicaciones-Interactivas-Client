@@ -1,40 +1,66 @@
 // src/hooks/useCart.js
 
-import { useState } from 'react';
-import { carritoMock } from '../data/carritoMock';
-import { calcularSubtotal, calcularEnvio } from '../utils/cart';
+import { useState, useEffect } from 'react';
+import { calcularSubtotal } from '../utils/cart';
+import { getCart, updateItemQuantity, removeItem, checkout } from '../services/cartService';
 
 export const useCart = () => {
-  
-  const [items, setItems] = useState(carritoMock);
 
+  const [items, setItems] = useState([]);
+  const [cargando, setCargando] = useState(true); // esperando al back
+  const [error, setError] = useState(null);       // mensaje de error o null
+
+  // pide el carrito al back y guarda los productos
+  const cargar = async () => {
+    const datos = await getCart();
+    setItems(datos.items);
+  };
+
+  // se ejecuta una sola vez, cuando aparece la pantalla
+  useEffect(() => {
+    cargar()
+      .catch((e) => setError(e.message))
+      .finally(() => setCargando(false));
+  }, []);
+
+  // hace una accion en el back y despues vuelve a pedir el carrito,
+  // asi lo que se ve siempre coincide con la base de datos
+  const ejecutar = async (accion) => {
+    try {
+      setError(null);
+      const resultado = await accion();
+      await cargar();
+      return resultado;
+    } catch (e) {
+      setError(e.message);
+      return null;
+    }
+  };
 
   const sumar = (productId) => {
-    setItems((prev) =>
-      prev.map((p) => (p.productId === productId ? { ...p, quantity: p.quantity + 1 } : p))
-    );
+    const item = items.find((p) => p.productId === productId);
+    if (item) ejecutar(() => updateItemQuantity(productId, item.quantity + 1));
   };
 
   const restar = (productId) => {
-    setItems((prev) =>
-      prev.map((p) =>
-        p.productId === productId && p.quantity > 1 ? { ...p, quantity: p.quantity - 1 } : p
-      )
-    );
+    const item = items.find((p) => p.productId === productId);
+    if (item && item.quantity > 1) ejecutar(() => updateItemQuantity(productId, item.quantity - 1));
   };
 
-  // filter se queda solo con los productos que cumplen la condición.
-  // Acá: todos los que NO tengan ese id (el borrado queda afuera).
   const eliminar = (productId) => {
-    setItems((prev) => prev.filter((p) => p.productId !== productId));
+    ejecutar(() => removeItem(productId));
   };
+
+  const finalizarCompra = () => ejecutar(checkout);
 
   return {
     items,
+    cargando,
+    error,
     subtotal: calcularSubtotal(items),
-    envio: calcularEnvio(items),
     sumar,
     restar,
     eliminar,
+    finalizarCompra,
   };
 };
