@@ -1,0 +1,22 @@
+.product-detail-benefit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  color: #657065;
+  text-align: center;
+  font: 400 0.7rem/1.35 "Plus Jakarta Sans", Arial, sans-serif;
+}
+
+.product-detail-benefit-icon {
+  color: #173d1c;
+  font-size: 1.35rem;
+  line-height: 1;
+}
+
+.product-detail-benefit h3 {
+  margin: 0;
+  color: #293b2a;
+  font-size: 0.75rem;
+  font-weight: 700;
+}

@@ -1,0 +1,6 @@
+.order-table table {
+  min-width: 730px;
+}
+.order-table .table__item-link {
+  min-width: 0;
+}
