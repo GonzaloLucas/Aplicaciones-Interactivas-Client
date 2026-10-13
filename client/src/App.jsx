@@ -11,15 +11,16 @@ import Register from "./pages/Register/Register";
 import ProtectedRoute from "./components/auth/ProtectedRoute/ProtectedRoute";
 import ProductDetailView from "./pages/ProductDetail/ProductDetailView";
 import { MainPageView } from "./pages/Home/Home";
-import {Footer} from "./components/Footer";
+import { Footer } from "./components/Footer";
 import { Navbar } from "./components/store/Navbar/Navbar";
+import { ProductSearchView } from "./pages/ProductSearch/ProductSearchView";
 
 export default function App() {
   const { user, authenticated, login, register, logout } = useAuth();
 
   return (
     <BrowserRouter>
-    <Navbar user={user} onLogout={logout} />
+      <Navbar user={user} onLogout={logout} />
       <Toaster position="top-right" duration={3000} richColors closeButton />
       <Routes>
         <Route
@@ -68,6 +69,7 @@ export default function App() {
           <Route path="*" element={<Navigate to="/admin" replace />} />
         </Route>
         <Route path="*" element={<Navigate to="/" replace />} />
+        <Route path="/search" element={<ProductSearchView />} />
       </Routes>
       <Footer />
     </BrowserRouter>

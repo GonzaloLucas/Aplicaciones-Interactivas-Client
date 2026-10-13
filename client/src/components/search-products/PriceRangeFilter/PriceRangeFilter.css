@@ -1,0 +1,68 @@
+.price-range-form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9375em;
+    /* Antes 15px */
+}
+
+.price-inputs {
+    display: flex;
+    align-items: center;
+    gap: 0.5em;
+    /* Antes 8px */
+}
+
+.price-input {
+    width: 100%;
+    padding: 0.5em 0.625em;
+    /* Antes 8px 10px */
+    border: 0.0625em solid #d9e8b9;
+    /* Antes 1px */
+    border-radius: 0.25em;
+    /* Antes 4px */
+    font-family: "Plus Jakarta Sans", Arial, sans-serif;
+    font-size: 0.9em;
+    /* Antes 0.9rem */
+    outline: none;
+    background-color: #f9fbf7;
+}
+
+.price-input:focus {
+    border-color: #829a69;
+}
+
+.btn-filter {
+    background-color: #244727;
+    color: #ffffff;
+    border: none;
+    border-radius: 0.25em;
+    /* Antes 4px */
+    padding: 0.625em;
+    /* Antes 10px */
+    font-family: "Fredoka", "Trebuchet MS", sans-serif;
+    font-size: 0.9em;
+    /* Antes 0.9rem */
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.btn-filter:hover {
+    background-color: #365b32;
+}
+
+.btn-clear-filter {
+    background: none;
+    border: none;
+    color: #7c8870;
+    cursor: pointer;
+    font-size: 0.85em;
+    margin-top: 0.5em;
+    text-decoration: underline;
+    font-family: "Plus Jakarta Sans", Arial, sans-serif;
+    transition: color 0.2s;
+}
+
+.btn-clear-filter:hover {
+    color: #244727;
+}

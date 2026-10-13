@@ -1,0 +1,108 @@
+.catalog-product-card {
+    background-color: #ffffff;
+    border-radius: 0.5em;
+    /* Antes 8px */
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    border: 0.0625em solid #eaf0e3;
+    /* Antes 1px */
+    height: 100%;
+}
+
+.catalog-product-card:hover {
+    transform: translateY(-0.3125em);
+    /* Antes -5px */
+    box-shadow: 0 0.625em 1.25em rgba(36, 71, 39, 0.08);
+    /* Antes 0 10px 20px */
+}
+
+.card-img-link {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    background-color: #f2fcef;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    overflow: hidden;
+}
+
+.card-img-link img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.card-info {
+    padding: 1.25em;
+    /* Antes 20px */
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.card-title {
+    text-decoration: none;
+    margin-bottom: 0.9375em;
+    /* Antes 15px */
+}
+
+.card-title h3 {
+    font-family: "Plus Jakarta Sans", Arial, sans-serif;
+    font-size: 1.05em;
+    /* Antes 1.05rem */
+    color: #151e16;
+    font-weight: 500;
+    margin: 0;
+    line-height: 1.4;
+}
+
+.card-title:hover h3 {
+    color: #365b32;
+}
+
+.card-prices {
+    display: flex;
+    align-items: baseline;
+    gap: 0.625em;
+    /* Antes 10px */
+    font-family: "Fredoka", "Trebuchet MS", sans-serif;
+    margin-bottom: 1.25em;
+    /* Antes 20px */
+}
+
+.final-price {
+    font-size: 1.25em;
+    /* Antes 1.25rem */
+    color: #151e16;
+}
+
+.old-price {
+    font-size: 0.95em;
+    /* Antes 0.95rem */
+    color: #7c8870;
+    text-decoration: line-through;
+}
+
+.btn-add-cart {
+    margin-top: auto;
+    background-color: #244727;
+    color: #ffffff;
+    border: none;
+    border-radius: 0.25em;
+    /* Antes 4px */
+    padding: 0.75em 0;
+    /* Antes 12px 0 */
+    font-family: "Fredoka", "Trebuchet MS", sans-serif;
+    font-size: 0.9em;
+    /* Antes 0.9rem */
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+    width: 100%;
+}
+
+.btn-add-cart:hover {
+    background-color: #365b32;
+}

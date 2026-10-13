@@ -1,0 +1,19 @@
+.catalog-header {
+    max-width: 100%;
+    /* Tukuy pantallata hapinanpaq */
+    margin: 0 0 2.5em 0;
+    border-bottom: 0.0625em solid #d9e8b9;
+    padding-bottom: 1.25em;
+}
+
+.catalog-title {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 3em;
+    color: #151e16;
+    text-transform: uppercase;
+    font-weight: normal;
+    letter-spacing: 0.125em;
+    margin: 0;
+    text-align: center;
+
+}

@@ -1,0 +1,26 @@
+.product-search-view {
+    background-color: #f3f8ee;
+    min-height: 100vh;
+    padding: 2.5em 3.75em;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.search-layout {
+    display: flex;
+    gap: 3.125em;
+    max-width: 100%;
+    /* Tukuy pantallata hapinanpaq */
+    margin: 0;
+    /* Chawpipi kananpaq margin nisqata chinkachisqa */
+    align-items: flex-start;
+}
+
+@media (max-width: 56.25em) {
+    .search-layout {
+        flex-direction: column;
+    }
+
+    .product-search-view {
+        padding: 1.25em;
+    }
+}

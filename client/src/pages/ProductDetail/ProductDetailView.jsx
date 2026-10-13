@@ -6,7 +6,7 @@ export default function ProductDetailView() {
   return (
     <div className="product-detail-view">
       <TarjetaDetalleProducto />
-      <ProductExplorerMainpage />
+
     </div>
   );
 }

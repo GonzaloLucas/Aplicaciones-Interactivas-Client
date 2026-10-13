@@ -1,0 +1,64 @@
+.search-pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1.25em;
+    /* Antes 20px */
+    font-family: "Plus Jakarta Sans", Arial, sans-serif;
+    margin-top: 1.25em;
+    /* Antes 20px */
+}
+
+.page-numbers {
+    display: flex;
+    gap: 0.625em;
+    /* Antes 10px */
+    align-items: center;
+}
+
+.page-item {
+    font-size: 1em;
+    /* Antes 1rem */
+    color: #58604f;
+    min-width: 1.875em;
+    /* Antes 30px */
+    text-align: center;
+    user-select: none;
+}
+
+.page-item.clickable {
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.page-item.clickable:hover {
+    color: #244727;
+}
+
+.page-item.active {
+    font-weight: bold;
+    color: #244727;
+    font-size: 1.15em;
+    /* Antes 1.15rem */
+}
+
+.search-pagination button {
+    background: none;
+    border: none;
+    color: #244727;
+    font-family: "Plus Jakarta Sans", Arial, sans-serif;
+    font-size: 0.95em;
+    /* Antes 0.95rem */
+    font-weight: 600;
+    cursor: pointer;
+    text-transform: uppercase;
+}
+
+.search-pagination button:disabled {
+    color: #a3af99;
+    cursor: not-allowed;
+}
+
+.search-pagination button:not(:disabled):hover {
+    color: #365b32;
+}
