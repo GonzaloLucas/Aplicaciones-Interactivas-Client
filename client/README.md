@@ -1,16 +1,71 @@
-# React + Vite
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+ 
+ 
+ Crear un usuario
 
-Currently, two official plugins are available:
+El front todavía no tiene pantalla de login, así que el usuario se crea con la API (Thunder Client o Postman). En todos los requests con body, usá Body → JSON.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Registrar usuario
 
-## React Compiler
+POST http://localhost:4002/api/v1/auth/register
+json
+{
+  "firstname": "Test",
+  "lastname": "User",
+  "email": "usuario@ejemplo.com",
+  "password": "1234",
+  "role": "USER"
+}
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Responde { "access_token": "eyJ..." }. Copiá ese token.
 
-## Expanding the Oxlint configuration
+El campo role es obligatorio (USER o ADMIN). Si falta, da error 500.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+Login (si el usuario ya existe)
+
+POST http://localhost:4002/api/v1/auth/authenticate
+json
+{
+  "email": "usuario@ejemplo.com",
+  "password": "1234"
+}
+
+El token vence a las 24 horas. Después hay que pedir uno nuevo con el login.
+
+ Agregar un producto al carrito (para tener algo que ver)
+
+Estos requests llevan el token en Auth → Bearer.
+
+POST http://localhost:4002/cart/items
+json
+{
+  "productId": 1,
+  "quantity": 2
+}
+GET http://localhost:4002/cart muestra el carrito.
+
+
+Frontend
+
+En la carpeta client:
+
+npm install
+npm run dev
+
+Abrí http://localhost:5173.
+
+Como todavía no hay login en el front, guardá el token a mano: en el navegador abrí la consola (F12 → Console) y ejecutá:
+
+js
+localStorage.setItem('bambu-token', 'PEGAR_EL_TOKEN_ACA')
+
+Recargá la página. Tendría que aparecer el carrito con los productos agregados.
+
+El front le pide los datos al back a través de /api. El proxy de vite.config.js lo redirige a http://localhost:4002. Por eso esto solo funciona con npm run dev y con el backend encendido.
+
+Qué se puede probar en el carrito
++ / − para cambiar la cantidad (el back valida el stock).
+Eliminar para sacar un producto.
+Finalizar compra para crear la orden y pagarla (/orders/checkout y /orders/pay/{id}). Descuenta el stock y vacía el carrito.
+
+cosas que debo agregar el tema de extras en el resumen de compra, como envio y descuentos.
