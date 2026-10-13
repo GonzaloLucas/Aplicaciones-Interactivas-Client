@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import './ProductCard.css';
+import { useNavigate } from 'react-router-dom';
 
 export const ProductCard = ({ product }) => {
     const imgSrc = product.portadaBase64 ? `data:image/jpeg;base64,${product.portadaBase64}` : '';
@@ -9,6 +10,12 @@ export const ProductCard = ({ product }) => {
     const finalPrice = product.finalPrice || product.price || 0;
     const originalPrice = product.price || 0;
     const discount = product.discountPercentage || 0;
+
+    const navigate = useNavigate()
+
+    const handleClick = () => {
+        navigate(`/product-detail/${product.id}`)
+    }
 
     return (
         <div className="catalog-product-card">
@@ -29,7 +36,7 @@ export const ProductCard = ({ product }) => {
                     )}
                 </div>
 
-                <button className="btn-add-cart">AGREGAR AL CARRITO</button>
+                <button onClick={handleClick} className="btn-add-cart">ver más</button>
             </div>
         </div>
     );

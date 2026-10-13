@@ -7,13 +7,11 @@
 }
 
 .catalog-title {
-    font-family: Georgia, "Times New Roman", serif;
+    font-family: "Plus Jakarta Sans", Arial, sans-serif;
     font-size: 3em;
     color: #151e16;
-    text-transform: uppercase;
-    font-weight: normal;
-    letter-spacing: 0.125em;
+    font-weight: 700;
+
     margin: 0;
     text-align: center;
-
 }

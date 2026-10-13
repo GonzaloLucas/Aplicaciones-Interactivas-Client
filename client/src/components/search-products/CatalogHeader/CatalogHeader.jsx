@@ -4,7 +4,7 @@ import './CatalogHeader.css';
 export const CatalogHeader = () => {
     return (
         <header className="catalog-header">
-            <h1 className="catalog-title">CATÁLOGO DE PRODUCTOS</h1>
+            <h1 className="catalog-title">Catálogo de productos</h1>
         </header>
     );
 };
