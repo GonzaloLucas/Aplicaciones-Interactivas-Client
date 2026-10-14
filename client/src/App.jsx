@@ -29,6 +29,7 @@ export default function App() {
           />
           <Route path="/product-detail/:id" element={<ProductDetailView />} />
           <Route path="/cart" element={<ShoppingCartView />} />
+          <Route path="/search" element={<ProductSearchView />} />
         </Route>
         <Route
           path="/login"
@@ -65,7 +66,6 @@ export default function App() {
           <Route path="*" element={<Navigate to="/admin" replace />} />
         </Route>
         <Route path="*" element={<Navigate to="/" replace />} />
-        <Route path="/search" element={<ProductSearchView />} />
       </Routes>
     </BrowserRouter>
   );
