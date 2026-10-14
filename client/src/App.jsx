@@ -28,9 +28,8 @@ export default function App() {
             element={<MainPageView user={user} onLogout={logout} />}
           />
           <Route path="/product-detail/:id" element={<ProductDetailView />} />
+          <Route path="/cart" element={<ShoppingCartView />} />
         </Route>
-        <Route path="/cart" element={<ShoppingCartView />} />
-        <Route path="/product-detail/:id" element={<ProductDetailView />} />
         <Route
           path="/login"
           element={
