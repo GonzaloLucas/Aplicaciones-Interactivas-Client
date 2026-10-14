@@ -1,0 +1,40 @@
+.category-filter-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75em;
+    /* Antes 12px */
+}
+
+.category-item {
+    display: flex;
+    align-items: center;
+    gap: 0.625em;
+    /* Antes 10px */
+    cursor: pointer;
+}
+
+.category-checkbox {
+    accent-color: #244727;
+    width: 1em;
+    /* Antes 16px */
+    height: 1em;
+    /* Antes 16px */
+    cursor: pointer;
+}
+
+.category-name {
+    font-family: "Plus Jakarta Sans", Arial, sans-serif;
+    font-size: 0.95em;
+    /* Antes 0.95rem */
+    color: #58604f;
+    transition: color 0.2s ease;
+}
+
+.category-item:hover .category-name {
+    color: #244727;
+}
+
+input:checked+.category-name {
+    color: #151e16;
+    font-weight: bold;
+}

@@ -13,6 +13,7 @@ import ProductDetailView from "./pages/ProductDetail/ProductDetailView";
 import { MainPageView } from "./pages/Home/Home";
 import { Footer } from "./components/Footer";
 import { Navbar } from "./components/store/Navbar/Navbar";
+import { ProductSearchView } from "./pages/ProductSearch/ProductSearchView";
 import ShoppingCartView from "./views/ShoppingCartView";
 
 export default function App() {
@@ -70,6 +71,7 @@ export default function App() {
           <Route path="*" element={<Navigate to="/admin" replace />} />
         </Route>
         <Route path="*" element={<Navigate to="/" replace />} />
+        <Route path="/search" element={<ProductSearchView />} />
       </Routes>
       <Footer />
     </BrowserRouter>
