@@ -1,24 +1,57 @@
 import "./ProductForm.css";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
-import { Leaf, Save } from "lucide-react";
+import { Leaf, Save, X } from "lucide-react";
 import Input from "../../../common/Input/Input";
 import Textarea from "../../../common/Textarea/Textarea";
 import Button from "../../../common/Button/Button";
 import FormField from "../../../common/FormField/FormField";
 import Select from "../../../common/Select/Select";
 import { MAX_UPLOAD_BYTES } from "../../../../config/constants";
-import { money, productImage } from "../../../../utils/formatters";
+import { money } from "../../../../utils/formatters";
 import {
   saveProduct,
   applyDiscount,
+  deleteProductImage,
 } from "../../../../services/productsService";
 
-function validateProductFiles(files) {
+async function validateProductFiles(files) {
+  const allowedTypes = ["image/png", "image/jpeg", "image/webp"];
   const totalSize = files.reduce((total, file) => total + file.size, 0);
-  return totalSize > MAX_UPLOAD_BYTES
-    ? "El total de imágenes debe ser menor a 50 MB."
-    : "";
+  if (totalSize > MAX_UPLOAD_BYTES)
+    return "El total de imágenes debe ser menor a 50 MB.";
+
+  for (const file of files) {
+    if (!allowedTypes.includes(file.type))
+      return `${file.name}: elegí una imagen PNG, JPG o WEBP.`;
+    if (file.size === 0) return `${file.name}: el archivo está vacío.`;
+
+    const url = URL.createObjectURL(file);
+    try {
+      const image = new Image();
+      image.src = url;
+      await image.decode();
+      if (!image.naturalWidth || !image.naturalHeight)
+        return `${file.name}: la imagen no es válida.`;
+    } catch {
+      return `${file.name}: no se pudo leer la imagen. Puede estar dañada.`;
+    } finally {
+      URL.revokeObjectURL(url);
+    }
+  }
+  return "";
+}
+
+function ImagePreview({ file }) {
+  const imageRef = useRef(null);
+
+  useEffect(() => {
+    const url = URL.createObjectURL(file);
+    imageRef.current.src = url;
+    return () => URL.revokeObjectURL(url);
+  }, [file]);
+
+  return <img ref={imageRef} alt={file.name} />;
 }
 
 function validateProduct(form) {
@@ -63,6 +96,8 @@ export default function ProductForm({
     discount: product?.discountPercentage || 0,
   });
   const [files, setFiles] = useState([]);
+  const [existingImages, setExistingImages] = useState(product?.images || []);
+  const [isValidatingFiles, setIsValidatingFiles] = useState(false);
   const [errors, setErrors] = useState({});
 
   function change(event) {
@@ -70,9 +105,31 @@ export default function ProductForm({
     setErrors((current) => ({ ...current, [event.target.name]: "" }));
   }
 
+  async function chooseFiles(event) {
+    const chosen = Array.from(event.target.files);
+    event.target.value = "";
+    if (!chosen.length) return;
+    const nextFiles = [...files, ...chosen];
+    setIsValidatingFiles(true);
+    try {
+      const fileError = await validateProductFiles(nextFiles);
+      setErrors((current) => ({ ...current, files: fileError }));
+      if (!fileError) setFiles(nextFiles);
+    } finally {
+      setIsValidatingFiles(false);
+    }
+  }
+
+  function removeFile(index) {
+    setFiles((current) =>
+      current.filter((_, fileIndex) => fileIndex !== index),
+    );
+    setErrors((current) => ({ ...current, files: "" }));
+  }
+
   async function save(event) {
     event.preventDefault();
-    if (isSaving) return;
+    if (isSaving || isValidatingFiles) return;
     const fieldErrors = validateProduct(form);
     if (errors.files) fieldErrors.files = errors.files;
     setErrors(fieldErrors);
@@ -87,8 +144,13 @@ export default function ProductForm({
           name: form.name.trim(),
           description: form.description.trim(),
         },
-        files
+        files,
       );
+      for (const image of product?.images || []) {
+        if (!existingImages.some((current) => current.id === image.id)) {
+          await deleteProductImage(product.id, image.id);
+        }
+      }
       if (Number(form.discount) !== Number(product?.discountPercentage || 0)) {
         await applyDiscount(saved.id, form.discount);
       }
@@ -96,8 +158,8 @@ export default function ProductForm({
     } catch (err) {
       if (saved) {
         onSaved(
-          `El producto se guardó, pero no se pudo aplicar el descuento: ${err.message}`,
-          "warning"
+          `El producto se guardó, pero no se pudieron completar todos los cambios: ${err.message}`,
+          "warning",
         );
       } else {
         toast.error(err.message);
@@ -187,41 +249,65 @@ export default function ProductForm({
         <FormField label="Galería multimedia" error={errors.files}>
           <span className="product-form__upload-box">
             <Leaf size={25} />
-            <span>Elegí imágenes del producto</span>
+            <span>
+              {isValidatingFiles
+                ? "Validando imágenes…"
+                : "Elegí o agregá imágenes del producto"}
+            </span>
             <small>PNG, JPG o WEBP · Hasta 50 MB en total</small>
             <input
               type="file"
               accept="image/png,image/jpeg,image/webp"
               multiple
-              onChange={(event) => {
-                const chosen = Array.from(event.target.files);
-                const fileError = validateProductFiles(chosen);
-                if (fileError) {
-                  setErrors((current) => ({
-                    ...current,
-                    files: fileError,
-                  }));
-                  event.target.value = "";
-                  setFiles([]);
-                } else {
-                  setFiles(chosen);
-                  setErrors((current) => ({ ...current, files: "" }));
-                }
-              }}
+              disabled={isSaving || isValidatingFiles}
+              onChange={chooseFiles}
             />
           </span>
         </FormField>
-        {productImage(product || {}) && (
-          <img
-            className="product-form__existing-photo"
-            src={productImage(product)}
-            alt="Imagen actual"
-          />
-        )}
-        {files.length > 0 && (
-          <p className="product-form__file-list">
-            {files.map((file) => file.name).join(", ")}
-          </p>
+        {(existingImages.length > 0 || files.length > 0) && (
+          <div className="product-form__gallery">
+            {existingImages.map((image, index) => (
+              <div className="product-form__thumbnail" key={image.id}>
+                <img
+                  src={
+                    image.file.startsWith("data:")
+                      ? image.file
+                      : `data:image/jpeg;base64,${image.file}`
+                  }
+                  alt={`Imagen actual ${index + 1}`}
+                />
+
+                <Button
+                  variant="ghost-danger"
+                  className="product-form__remove-image"
+                  disabled={isSaving || isValidatingFiles}
+                  onClick={() =>
+                    setExistingImages((current) =>
+                      current.filter((item) => item.id !== image.id),
+                    )
+                  }
+                >
+                  <X size={16} />
+                </Button>
+              </div>
+            ))}
+            {files.map((file, index) => (
+              <div
+                className="product-form__thumbnail"
+                key={`${file.name}-${index}`}
+              >
+                <ImagePreview file={file} />
+                <Button
+                  variant="ghost-danger"
+                  className="product-form__remove-image"
+                  disabled={isSaving || isValidatingFiles}
+                  onClick={() => removeFile(index)}
+                >
+                  <X size={16} />
+                </Button>
+              </div>
+            ))}
+          </div>
         )}
         <FormField label="Descripción del producto" error={errors.description}>
           <Textarea
@@ -242,7 +328,11 @@ export default function ProductForm({
           >
             Cancelar
           </Button>
-          <Button variant="primary" disabled={isSaving} type="submit">
+          <Button
+            variant="primary"
+            disabled={isSaving || isValidatingFiles}
+            type="submit"
+          >
             <Save size={17} />
             {isSaving ? "Guardando…" : "Guardar producto"}
           </Button>
