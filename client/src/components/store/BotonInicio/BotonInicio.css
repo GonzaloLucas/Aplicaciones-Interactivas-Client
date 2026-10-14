@@ -1,0 +1,17 @@
+.store-home-button {
+  width: 2.5em;
+  height: 2.5em;
+  padding: 0.01em;
+  border: none;
+  border-radius: 50%;
+  background-color: #ebf5d5;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+}
+
+.store-home-button img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}

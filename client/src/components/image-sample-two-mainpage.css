@@ -1,0 +1,50 @@
+.image-sample-two-mainpage {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 0;
+  background-color: #000000; /* negro mientras no haya imagen */
+  overflow: hidden;
+}
+
+.image-sample-two-mainpage img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+/* Sombra suave arriba para que el nombre se lea sobre cualquier foto */
+.image-sample-two-mainpage::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 50%;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.5), transparent);
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Difuminado verde oscuro: invisible hasta que el cursor se posa sobre la tarjeta */
+.image-sample-two-mainpage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(20, 52, 26, 0.9), rgba(20, 52, 26, 0.55));
+  backdrop-filter: blur(2px);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.square-sample-two-mainpage:hover .image-sample-two-mainpage::after,
+.square-sample-two-mainpage:focus-visible .image-sample-two-mainpage::after {
+  opacity: 1;
+}
+
+.square-sample-two-mainpage:hover .image-sample-two-mainpage img {
+  transform: scale(1.05);
+}

@@ -1,0 +1,17 @@
+.search-input {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  background: #edf5e7;
+  border-radius: 7px;
+  padding-left: 12px;
+  color: #7a8970;
+}
+.search-input > svg {
+  flex-shrink: 0;
+}
+.search-input .search-input__control {
+  flex: 1;
+  background: transparent;
+}

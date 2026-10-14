@@ -1,0 +1,64 @@
+.product-detail-card {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 1.5rem 3rem 3rem;
+  background: #f2fcef;
+}
+
+.product-detail-card-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(24rem, 0.8fr);
+  gap: 3rem;
+  align-items: start;
+}
+
+.product-detail-card-info {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-width: 0;
+  padding-top: 2rem;
+}
+
+.product-detail-card-info h1 {
+  margin: 0;
+  color: #151e16;
+  font: 400 clamp(2rem, 3.2vw, 3rem)/1.12 Georgia, "Times New Roman", serif;
+}
+
+.product-detail-card-purchase {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.product-detail-card-message {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 3rem;
+  background: #f2fcef;
+  color: #424840;
+  font: 400 1rem/1.5 "Plus Jakarta Sans", Arial, sans-serif;
+}
+
+@media (max-width: 60rem) {
+  .product-detail-card {
+    padding: 1.5rem;
+  }
+
+  .product-detail-card-content {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .product-detail-card-info {
+    padding-top: 0;
+  }
+}
+
+@media (max-width: 30rem) {
+  .product-detail-card {
+    padding: 1rem;
+  }
+}

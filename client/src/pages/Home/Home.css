@@ -1,0 +1,11 @@
+.main-page-view {
+  min-height: 100vh;
+}
+
+.main-page-view-content {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5em;
+  padding: 1.5em;
+  box-sizing: border-box;
+}

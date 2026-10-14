@@ -1,0 +1,83 @@
+.table {
+  overflow-x: auto;
+  max-width: 100%;
+  overscroll-behavior-x: contain;
+}
+.table > table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+.table th {
+  background: #edf5e9;
+  color: #58604f;
+  font-size: 9px;
+  letter-spacing: 0.5px;
+  padding: 18px 12px;
+  font-weight: 600;
+}
+.table td {
+  padding: 24px 12px;
+  border-bottom: 1px solid #ecf0e8;
+  font-size: 11px;
+}
+.table td small {
+  display: block;
+  font-size: 9px;
+  color: #6d7467;
+  margin-top: 5px;
+}
+@media (max-width: 700px) {
+  .table th,
+  .table td {
+    padding: 16px 12px;
+  }
+}
+
+.table__item-link {
+  border: 0;
+  padding: 0;
+  background: none;
+  color: #253321;
+  text-align: left;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.5;
+  min-width: 105px;
+  overflow-wrap: anywhere;
+}
+.table__empty-state {
+  text-align: center;
+  padding: 58px 20px;
+  color: #829176;
+}
+.table__empty-state h3 {
+  font-size: 15px;
+  color: #42573c;
+}
+.table__empty-state p {
+  font-size: 12px;
+}
+.table__amount {
+  font-weight: 700;
+  color: #284e27;
+  white-space: nowrap;
+}
+.table-card {
+  background: white;
+  border: 1px solid #eaf0e3;
+  border-radius: 13px;
+  overflow: hidden;
+}
+@media (max-width: 700px) {
+  .table__item-link {
+    min-height: 44px;
+  }
+}
+
+.table__actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
