@@ -1,5 +1,4 @@
 import "./FooterPagos.css";
-
 // Componente "dumb": barra inferior con medios de pago, seguridad y copyright.
 export const FooterPagos = () => {
   const anio = new Date().getFullYear();
@@ -9,9 +8,15 @@ export const FooterPagos = () => {
       <div className="FooterPagos-medios">
         <span className="FooterPagos-etiqueta">PAGOS SEGUROS:</span>
         {/* Íconos de ejemplo. Podés reemplazarlos por imágenes en /assets */}
-        <span className="FooterPagos-icono" title="Tarjeta">💳</span>
-        <span className="FooterPagos-icono" title="Billetera virtual">👛</span>
-        <span className="FooterPagos-icono" title="Transferencia bancaria">🏦</span>
+        <span className="FooterPagos-icono" title="Tarjeta">
+          💳
+        </span>
+        <span className="FooterPagos-icono" title="Billetera virtual">
+          👛
+        </span>
+        <span className="FooterPagos-icono" title="Transferencia bancaria">
+          🏦
+        </span>
       </div>
 
       <span className="FooterPagos-seguridad">

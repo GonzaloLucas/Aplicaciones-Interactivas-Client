@@ -11,9 +11,11 @@ export const Navbar = ({ user, onLogout }) => {
   return (
     <header className="store-navbar">
       <Link to="/">
-        <BotonInicio/>
+        <BotonInicio />
       </Link>
-      <span className="store-navbar__navbar-titulo" Link>Bambú Market</span>
+      <span className="store-navbar__navbar-titulo" Link>
+        Bambú Market
+      </span>
       <BotonCategorias />
       <BotonProductos />
       <BotonFiltros />

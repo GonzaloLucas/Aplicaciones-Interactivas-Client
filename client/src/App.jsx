@@ -1,6 +1,7 @@
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { Toaster } from "sonner";
 import useAuth from "./hooks/useAuth";
+import StoreLayout from "./layouts/StoreLayout/StoreLayout";
 import AdminLayout from "./layouts/AdminLayout/AdminLayout";
 import Dashboard from "./pages/admin/Dashboard/Dashboard";
 import Products from "./pages/admin/Products/Products";
@@ -11,30 +12,26 @@ import Register from "./pages/Register/Register";
 import ProtectedRoute from "./components/auth/ProtectedRoute/ProtectedRoute";
 import ProductDetailView from "./pages/ProductDetail/ProductDetailView";
 import { MainPageView } from "./pages/Home/Home";
-import {Footer} from "./components/Footer";
-import { Navbar } from "./components/store/Navbar/Navbar";
 
 export default function App() {
   const { user, authenticated, login, register, logout } = useAuth();
 
   return (
     <BrowserRouter>
-    <Navbar user={user} onLogout={logout} />
       <Toaster position="top-right" duration={3000} richColors closeButton />
       <Routes>
-        <Route
-          path="/"
-          element={<MainPageView user={user} onLogout={logout} />}
-        />
-        <Route path="/product-detail/:id" element={<ProductDetailView />} />
+        <Route element={<StoreLayout user={user} onLogout={logout} />}>
+          <Route
+            path="/"
+            element={<MainPageView user={user} onLogout={logout} />}
+          />
+          <Route path="/product-detail/:id" element={<ProductDetailView />} />
+        </Route>
         <Route
           path="/login"
           element={
             authenticated ? (
-              <Navigate
-                to={user.role === "ADMIN" ? "/admin" : "/"}
-                replace
-              />
+              <Navigate to={user.role === "ADMIN" ? "/admin" : "/"} replace />
             ) : (
               <Login onLogin={login} />
             )
@@ -44,10 +41,7 @@ export default function App() {
           path="/register"
           element={
             authenticated ? (
-              <Navigate
-                to={user.role === "ADMIN" ? "/admin" : "/"}
-                replace
-              />
+              <Navigate to={user.role === "ADMIN" ? "/admin" : "/"} replace />
             ) : (
               <Register onRegister={register} />
             )
@@ -69,7 +63,6 @@ export default function App() {
         </Route>
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
-      <Footer />
     </BrowserRouter>
   );
 }

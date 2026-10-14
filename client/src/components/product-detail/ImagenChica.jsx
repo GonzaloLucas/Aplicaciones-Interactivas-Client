@@ -1,6 +1,5 @@
-import { base64ToImageSrc } from "../../utils/imagen.js";
 import "./ImagenChica.css";
-
+import { base64ToImageSrc } from "../../utils/imagen.js";
 export default function ImagenChica({ file, onClick }) {
   const imagen = base64ToImageSrc(file);
 

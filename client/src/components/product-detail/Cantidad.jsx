@@ -1,5 +1,4 @@
 import "./Cantidad.css";
-
 export default function Cantidad({ cantidad, setCantidad, stockDisponible }) {
   return (
     <div className="product-detail-quantity">
@@ -15,7 +14,7 @@ export default function Cantidad({ cantidad, setCantidad, stockDisponible }) {
       </button>
 
       <span>{cantidad}</span>
-      
+
       <button
         className="product-detail-quantity-button"
         type="button"

@@ -1,8 +1,7 @@
+import "./BotonAgregarCarrito.css";
 import { useNavigate, useLocation } from "react-router-dom";
 import { URL_CART_ITEMS } from "../../utils/endpoints";
 import { TOKEN_KEY } from "../../config/constants";
-import "./BotonAgregarCarrito.css";
-
 export default function BotonAgregarCarrito({ productId, quantity }) {
   const navigate = useNavigate();
   const location = useLocation();

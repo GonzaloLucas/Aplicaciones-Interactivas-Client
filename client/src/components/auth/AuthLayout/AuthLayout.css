@@ -3,7 +3,8 @@
   display: grid;
   place-items: center;
   padding: 64px 40px;
-  background: radial-gradient(ellipse at 5% 38%, #dff1d970, transparent 35%),
+  background:
+    radial-gradient(ellipse at 5% 38%, #dff1d970, transparent 35%),
     radial-gradient(ellipse at 95% 73%, #fff0b745, transparent 30%), #f2faee;
 }
 .auth-layout__container {
@@ -25,7 +26,8 @@
   min-width: 0;
   padding: 44px 40px 40px;
   color: #fff;
-  background: radial-gradient(ellipse at 20% 0, #21462780, transparent 75%),
+  background:
+    radial-gradient(ellipse at 20% 0, #21462780, transparent 75%),
     linear-gradient(140deg, #143518, #08270c);
 }
 .auth-layout__story h2 {
@@ -53,18 +55,15 @@
   justify-content: center;
   align-items: center;
   gap: 5px;
-  color: #253927;
+  color: #2f4f2f;
   font-size: 16px;
   font-weight: 700;
   text-decoration: none;
 }
 .auth-layout__brand img {
-  width: 27px;
-  height: 31px;
+  width: 30px;
+  height: 30px;
   margin-right: 5px;
-}
-.auth-layout__brand span {
-  color: #b99739;
 }
 .auth-layout__tabs {
   display: grid;

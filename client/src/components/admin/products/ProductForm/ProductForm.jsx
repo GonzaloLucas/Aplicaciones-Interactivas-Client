@@ -8,6 +8,7 @@ import Button from "../../../common/Button/Button";
 import FormField from "../../../common/FormField/FormField";
 import Select from "../../../common/Select/Select";
 import { MAX_UPLOAD_BYTES } from "../../../../config/constants";
+import { base64ToImageSrc } from "../../../../utils/imagen";
 import { money } from "../../../../utils/formatters";
 import {
   saveProduct,
@@ -122,7 +123,7 @@ export default function ProductForm({
 
   function removeFile(index) {
     setFiles((current) =>
-      current.filter((_, fileIndex) => fileIndex !== index),
+      current.filter((_, fileIndex) => fileIndex !== index)
     );
     setErrors((current) => ({ ...current, files: "" }));
   }
@@ -144,7 +145,7 @@ export default function ProductForm({
           name: form.name.trim(),
           description: form.description.trim(),
         },
-        files,
+        files
       );
       for (const image of product?.images || []) {
         if (!existingImages.some((current) => current.id === image.id)) {
@@ -159,7 +160,7 @@ export default function ProductForm({
       if (saved) {
         onSaved(
           `El producto se guardó, pero no se pudieron completar todos los cambios: ${err.message}`,
-          "warning",
+          "warning"
         );
       } else {
         toast.error(err.message);
@@ -269,11 +270,7 @@ export default function ProductForm({
             {existingImages.map((image, index) => (
               <div className="product-form__thumbnail" key={image.id}>
                 <img
-                  src={
-                    image.file.startsWith("data:")
-                      ? image.file
-                      : `data:image/jpeg;base64,${image.file}`
-                  }
+                  src={base64ToImageSrc(image.file, image.contentType)}
                   alt={`Imagen actual ${index + 1}`}
                 />
 
@@ -283,7 +280,7 @@ export default function ProductForm({
                   disabled={isSaving || isValidatingFiles}
                   onClick={() =>
                     setExistingImages((current) =>
-                      current.filter((item) => item.id !== image.id),
+                      current.filter((item) => item.id !== image.id)
                     )
                   }
                 >

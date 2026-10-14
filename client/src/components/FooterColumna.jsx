@@ -1,5 +1,4 @@
 import "./FooterColumna.css";
-
 // Componente "dumb": recibe un título y una lista de textos.
 export const FooterColumna = ({ titulo, enlaces }) => {
   return (
@@ -9,7 +8,11 @@ export const FooterColumna = ({ titulo, enlaces }) => {
         {enlaces.map((texto) => (
           <li key={texto}>
             {/* De momento sin destino. Más adelante pueden ser <Link to="..."> */}
-            <a className="FooterColumna-enlace" href="#" onClick={(e) => e.preventDefault()}>
+            <a
+              className="FooterColumna-enlace"
+              href="#"
+              onClick={(e) => e.preventDefault()}
+            >
               {texto}
             </a>
           </li>

@@ -1,12 +1,14 @@
+import "./category-explorer-mainpage.css";
 import { useEffect, useState } from "react";
 import { SectionHeaderMainpage } from "./section-header-mainpage";
 import { CategorySquare } from "./CategorySquare";
 import { getJson } from "../utils/api";
-import { URL_CATEGORIES, URL_PRODUCTS_BY_CATEGORY } from "../utils/endpoints";
+import {
+  URL_CATEGORIES,
+  URL_PRODUCTS_BY_CATEGORY,
+} from "../utils/endpoints";
 import { base64ToImageSrc } from "../utils/imagen";
 import { ID_SECCION_CATEGORIAS } from "../utils/navegacion";
-import "./category-explorer-mainpage.css";
-
 const CANTIDAD_CATEGORIAS = 3;
 
 // Trae la portada de UN producto de la categoría (size=1 para no bajar todos los productos).
@@ -55,7 +57,9 @@ export const CategoryExplorerMainpage = () => {
             const imagen = await obtenerPortada(categoria.id, signal);
             if (signal.aborted) return;
             setCategorias((actuales) =>
-              actuales.map((c) => (c.id === categoria.id ? { ...c, imagen } : c))
+              actuales.map((c) =>
+                c.id === categoria.id ? { ...c, imagen } : c
+              )
             );
           } catch {
             // petición cancelada: no hacemos nada
@@ -78,17 +82,22 @@ export const CategoryExplorerMainpage = () => {
       <SectionHeaderMainpage titulo="Explorar por Categoría" />
 
       {estado === "cargando" && (
-        <p className="category-explorer-mainpage-mensaje">Cargando categorías...</p>
+        <p className="category-explorer-mainpage-mensaje">
+          Cargando categorías...
+        </p>
       )}
 
       {estado === "error" && (
         <p className="category-explorer-mainpage-mensaje">
-          No se pudieron cargar las categorías. Verificá que el servidor esté activo.
+          No se pudieron cargar las categorías. Verificá que el servidor esté
+          activo.
         </p>
       )}
 
       {estado === "listo" && categorias.length === 0 && (
-        <p className="category-explorer-mainpage-mensaje">Todavía no hay categorías.</p>
+        <p className="category-explorer-mainpage-mensaje">
+          Todavía no hay categorías.
+        </p>
       )}
 
       {categorias.length > 0 && (

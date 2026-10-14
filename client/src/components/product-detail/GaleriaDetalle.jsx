@@ -1,8 +1,7 @@
+import "./GaleriaDetalle.css";
 import { useEffect, useState } from "react";
 import ImagenGrande from "./ImagenGrande";
 import ListaImagenesChicas from "./ListaImagenesChicas";
-import "./GaleriaDetalle.css";
-
 /**
  * Obtiene la primera imagen de la lista o devuelve null si no existe ninguna imagen.
  */
@@ -20,8 +19,6 @@ function obtenerArchivoPrimeraImagen(listaImagenes) {
   return primeraImagen.file;
 }
 
-
-
 export default function GaleriaDetalle({ listaImagenes = [] }) {
   const [imagenActiva, setImagenActiva] = useState(() =>
     obtenerArchivoPrimeraImagen(listaImagenes)
@@ -32,16 +29,20 @@ export default function GaleriaDetalle({ listaImagenes = [] }) {
   }, [listaImagenes]);
 
   if (listaImagenes.length === 0) {
-    return <p className="product-detail-gallery-empty">El producto no tiene imágenes</p>;
+    return (
+      <p className="product-detail-gallery-empty">
+        El producto no tiene imágenes
+      </p>
+    );
   }
 
   return (
-    <section className="product-detail-gallery" aria-label="Galería del producto">
+    <section
+      className="product-detail-gallery"
+      aria-label="Galería del producto"
+    >
       <ImagenGrande imagenActiva={imagenActiva} />
-      <ListaImagenesChicas
-        imagenes={listaImagenes}
-        onClick={setImagenActiva}
-      />
+      <ListaImagenesChicas imagenes={listaImagenes} onClick={setImagenActiva} />
     </section>
   );
 }

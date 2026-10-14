@@ -1,6 +1,5 @@
-import banner from "../assets/bambumarketbanner.png";
 import "./banner-mainpage.css";
-
+import banner from "../assets/bambumarketbanner.png";
 export const BannerMainpage = () => {
   return (
     <section className="banner-mainpage">
