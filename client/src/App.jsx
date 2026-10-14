@@ -11,21 +11,23 @@ import Register from "./pages/Register/Register";
 import ProtectedRoute from "./components/auth/ProtectedRoute/ProtectedRoute";
 import ProductDetailView from "./pages/ProductDetail/ProductDetailView";
 import { MainPageView } from "./pages/Home/Home";
-import {Footer} from "./components/Footer";
+import { Footer } from "./components/Footer";
 import { Navbar } from "./components/store/Navbar/Navbar";
+import ShoppingCartView from "./views/ShoppingCartView";
 
 export default function App() {
   const { user, authenticated, login, register, logout } = useAuth();
 
   return (
     <BrowserRouter>
-    <Navbar user={user} onLogout={logout} />
+      <Navbar user={user} onLogout={logout} />
       <Toaster position="top-right" duration={3000} richColors closeButton />
       <Routes>
         <Route
           path="/"
           element={<MainPageView user={user} onLogout={logout} />}
         />
+        <Route path="/cart" element={<ShoppingCartView />} />
         <Route path="/product-detail/:id" element={<ProductDetailView />} />
         <Route
           path="/login"

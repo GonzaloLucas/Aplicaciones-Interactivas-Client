@@ -18,6 +18,7 @@ La API debe estar funcionando en `http://localhost:4002`, con su base de datos c
 ## Vistas
 
 - `/`: vista principal de la tienda.
+- `/cart`: carrito de compras del usuario autenticado.
 - `/login`: inicio de sesión para clientes y administradores.
 - `/register`: creación de cuentas de cliente.
 - `/admin`: cantidad de productos e importe acumulado de pedidos pagados.
@@ -75,6 +76,12 @@ La API actual devuelve el token sin el rol. Por eso, después del login se hace 
 El registro usa `/api/v1/auth/register` con nombre, apellido, correo y contraseña. La API crea cuentas USER y devuelve un token para iniciar la sesión automáticamente. El formulario comprueba que la contraseña tenga al menos 8 caracteres y coincida con su confirmación.
 
 Las cuentas ADMIN deben estar configuradas en el backend; el registro público no permite elegir ese rol. La recuperación de contraseña todavía no está implementada.
+
+## Carrito
+
+La vista de carrito consulta `GET /cart`, permite cambiar cantidades con `PUT /cart/items/{productId}`, eliminar productos con `DELETE /cart/items/{productId}` y cerrar la compra con `POST /orders/checkout` y `POST /orders/pay/{id}`.
+
+Si querés probarla sin flujo completo desde el front, podés iniciar sesión por API y guardar manualmente el token en `localStorage` con la clave `bambu-token`, luego abrir `http://localhost:5173/cart`.
 
 ## Comprobar el proyecto
 
