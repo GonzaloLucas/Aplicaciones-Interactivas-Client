@@ -20,19 +20,40 @@
 .store-navbar__account {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 0.6em;
   margin-left: auto;
-  font-size: 12px;
+  min-width: 0;
 }
 .store-navbar__account a {
   text-decoration: none;
 }
 .store-navbar__email {
-  max-width: 180px;
+  max-width: 14em;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+  font-weight: 600;
+  color: #2f5d34;
 }
+
+.store-navbar__logout {
+  padding: 0.5em 1em;
+  border: 0.1em solid #2f5d34;
+  border-radius: 0.5em;
+  background-color: #fae4af;
+  color: #2f5d34;
+  font-size: 1em;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.store-navbar__logout:hover {
+  background-color: #2f5d34;
+  color: #fae4af;
+}
+
 @media (max-width: 1100px) {
   .store-navbar {
     height: auto;
