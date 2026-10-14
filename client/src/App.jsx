@@ -14,6 +14,7 @@ import { MainPageView } from "./pages/Home/Home";
 import { Footer } from "./components/Footer";
 import { Navbar } from "./components/store/Navbar/Navbar";
 import { ProductSearchView } from "./pages/ProductSearch/ProductSearchView";
+import ShoppingCartView from "./views/ShoppingCartView";
 
 export default function App() {
   const { user, authenticated, login, register, logout } = useAuth();
@@ -27,6 +28,7 @@ export default function App() {
           path="/"
           element={<MainPageView user={user} onLogout={logout} />}
         />
+        <Route path="/cart" element={<ShoppingCartView />} />
         <Route path="/product-detail/:id" element={<ProductDetailView />} />
         <Route
           path="/login"
