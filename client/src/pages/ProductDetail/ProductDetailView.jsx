@@ -6,6 +6,7 @@ export default function ProductDetailView() {
     <div>
       <TarjetaDetalleProducto />
       <ProductExplorerMainpage />
+
     </div>
   );
 }
