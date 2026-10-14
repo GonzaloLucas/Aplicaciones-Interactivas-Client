@@ -8,6 +8,11 @@ export const BotonProductos = () => {
   const handleClick = () => {
     navigate(`/search`)
   }
+import { useIrASeccion, ID_SECCION_PRODUCTOS } from "../../../utils/navegacion";
+
+export const BotonProductos = () => {
+  const irASeccion = useIrASeccion();
+
   return (
     <div className="Productos">
       <button
@@ -16,8 +21,6 @@ export const BotonProductos = () => {
       >
         Productos
       </button>
-
-      {abierto && <div></div>}
     </div>
   );
 };

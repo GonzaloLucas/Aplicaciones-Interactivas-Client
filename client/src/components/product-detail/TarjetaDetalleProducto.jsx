@@ -21,7 +21,6 @@ export default function TarjetaDetalleProducto() {
         .then((response) => response.json())
         .then((data) => {
         setProductoSeleccionado(data);
-        setCantidad(data.stock > 0 ? 1 : 0);
         })
         .catch((error) => {
         console.error("Error al cargar el producto:", error);
