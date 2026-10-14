@@ -3,7 +3,7 @@ import { URL_CART_ITEMS } from "../../utils/endpoints";
 import { TOKEN_KEY } from "../../config/constants";
 import "./BotonAgregarCarrito.css";
 
-export default function BotonAgregarCarrito({ productId, quantity }) {
+export default function BotonAgregarCarrito({ productId, quantity, stock }) {
   const navigate = useNavigate();
   const location = useLocation();
 
@@ -45,7 +45,7 @@ export default function BotonAgregarCarrito({ productId, quantity }) {
       className="product-detail-add-to-cart"
       type="button"
       onClick={handleClick}
-      disabled={quantity <= 0}
+      disabled={quantity <= 0 || stock <= 0}
     >
       <span aria-hidden="true">🛒</span>
       Agregar al carrito

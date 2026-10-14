@@ -57,6 +57,7 @@ export default function TarjetaDetalleProducto() {
             <BotonAgregarCarrito
               productId={productoSeleccionado.id}
               quantity={cantidad}
+              stock={productoSeleccionado.stock}
             />
           </div>
           <Beneficios />
