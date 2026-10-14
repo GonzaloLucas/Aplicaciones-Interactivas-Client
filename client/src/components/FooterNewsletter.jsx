@@ -1,6 +1,5 @@
-import { useState } from "react";
 import "./FooterNewsletter.css";
-
+import { useState } from "react";
 export const FooterNewsletter = () => {
   const [correo, setCorreo] = useState("");
 

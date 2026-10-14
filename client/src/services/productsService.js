@@ -31,3 +31,9 @@ export function applyDiscount(productId, percentage) {
 export function deleteProduct(id) {
   return request(`/products/${id}`, { method: "DELETE" });
 }
+
+export function deleteProductImage(productId, imageId) {
+  return request(`/products/${productId}/images/${imageId}`, {
+    method: "DELETE",
+  });
+}

@@ -2,7 +2,7 @@ import "./AuthLayout.css";
 import clsx from "clsx";
 import { Link, NavLink } from "react-router-dom";
 import { Leaf } from "lucide-react";
-import bambooMark from "../../../assets/bamboo-mark.svg";
+import logoBambu from "../../../assets/logobambu.png";
 
 export default function AuthLayout({ title, description, children, footer }) {
   return (
@@ -31,8 +31,8 @@ export default function AuthLayout({ title, description, children, footer }) {
           </aside>
           <div className="auth-layout__content">
             <Link className="auth-layout__brand" to="/">
-              <img src={bambooMark} alt="" />
-              Bambú <span>Market</span>
+              <img src={logoBambu} alt="logo" />
+              Bambú Market
             </Link>
             <nav className="auth-layout__tabs">
               <NavLink

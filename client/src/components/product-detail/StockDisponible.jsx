@@ -1,5 +1,4 @@
 import "./StockDisponible.css";
-
 export default function StockDisponible({ stock }) {
   return (
     <div className="product-detail-stock">

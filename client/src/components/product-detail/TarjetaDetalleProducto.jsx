@@ -1,3 +1,4 @@
+import "./TarjetaDetalleProducto.css";
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import { URL_PRODUCT_BY_ID } from "../../utils/endpoints";
@@ -9,27 +10,25 @@ import BotonAgregarCarrito from "./BotonAgregarCarrito";
 import BreadCrumb from "./BreadCrumb";
 import Beneficios from "./Beneficios";
 import Cantidad from "./Cantidad";
-import "./TarjetaDetalleProducto.css";
-
 export default function TarjetaDetalleProducto() {
   const { id } = useParams();
   const [productoSeleccionado, setProductoSeleccionado] = useState(null);
   const [cantidad, setCantidad] = useState(1);
 
-    useEffect(() => {
+  useEffect(() => {
     fetch(URL_PRODUCT_BY_ID(id))
-        .then((response) => response.json())
-        .then((data) => {
+      .then((response) => response.json())
+      .then((data) => {
         setProductoSeleccionado(data);
-        })
-        .catch((error) => {
+      })
+      .catch((error) => {
         console.error("Error al cargar el producto:", error);
-        });
-    }, [id]);
+      });
+  }, [id]);
 
-    if (!productoSeleccionado) {
+  if (!productoSeleccionado) {
     return <p className="product-detail-card-message">Cargando producto...</p>;
-    }
+  }
 
   return (
     <section className="product-detail-card">
@@ -57,6 +56,7 @@ export default function TarjetaDetalleProducto() {
             <BotonAgregarCarrito
               productId={productoSeleccionado.id}
               quantity={cantidad}
+              stock={productoSeleccionado.stock}
             />
           </div>
           <Beneficios />

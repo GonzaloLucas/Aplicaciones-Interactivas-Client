@@ -1,5 +1,4 @@
 import "./section-header-mainpage.css";
-
 // Ramita de hojas de bambú. Es solo decoración (aria-hidden).
 const HojasBambu = () => (
   <svg
@@ -11,8 +10,18 @@ const HojasBambu = () => (
     <path d="M0 30 C20 25 50 25 78 30 C50 35 20 35 0 30Z" fill="#2f6b3a" />
     <path d="M0 30 C8 6 40 -2 74 8 C62 32 30 40 0 30Z" fill="#3f8a4a" />
     <path d="M0 30 C10 54 42 62 76 52 C62 34 30 26 0 30Z" fill="#5aa65a" />
-    <path d="M2 30 C25 22 48 16 70 10" fill="none" stroke="rgba(255,255,255,0.45)" strokeWidth="1.2" />
-    <path d="M2 30 C28 38 50 46 72 52" fill="none" stroke="rgba(255,255,255,0.45)" strokeWidth="1.2" />
+    <path
+      d="M2 30 C25 22 48 16 70 10"
+      fill="none"
+      stroke="rgba(255,255,255,0.45)"
+      strokeWidth="1.2"
+    />
+    <path
+      d="M2 30 C28 38 50 46 72 52"
+      fill="none"
+      stroke="rgba(255,255,255,0.45)"
+      strokeWidth="1.2"
+    />
   </svg>
 );
 

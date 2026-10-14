@@ -1,5 +1,8 @@
 import "./Categorias.css";
-import { useIrASeccion, ID_SECCION_CATEGORIAS } from "../../../utils/navegacion";
+import {
+  useIrASeccion,
+  ID_SECCION_CATEGORIAS,
+} from "../../../utils/navegacion";
 
 export const BotonCategorias = () => {
   const irASeccion = useIrASeccion();

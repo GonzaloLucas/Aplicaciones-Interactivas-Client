@@ -1,8 +1,7 @@
+import "./ProductSquare.css";
 import { useNavigate } from "react-router-dom";
 import { ImageSampleTwoMainpage } from "./image-sample-two-mainpage";
 import { formatearPrecio } from "../utils/precio";
-import "./ProductSquare.css";
-
 export const ProductSquare = ({
   id,
   nombre,
@@ -22,7 +21,11 @@ export const ProductSquare = ({
   };
 
   return (
-    <button className="square-sample-two-mainpage" type="button" onClick={handleClick}>
+    <button
+      className="square-sample-two-mainpage"
+      type="button"
+      onClick={handleClick}
+    >
       <ImageSampleTwoMainpage src={imagen} alt={nombre} />
       <span className="square-sample-two-mainpage-nombre">{nombre}</span>
 

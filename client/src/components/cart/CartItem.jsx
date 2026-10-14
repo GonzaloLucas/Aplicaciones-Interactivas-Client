@@ -1,7 +1,7 @@
 // src/components/cart/CartItem.jsx
 // Una fila del carrito = un producto.
 // "item" tiene los mismos campos que manda el backend:
-//   productId, name, price, quantity, portadaBase64
+//   productId, name, price (ya con descuento), originalPrice, discountPercentage, quantity, portadaBase64
 import './CartItem.css';
 import { formatearPrecio } from '../../utils/cart';
 import { PLACEHOLDER, imagenDesdeBase64 } from '../../utils/imagenes';
@@ -19,6 +19,13 @@ const CartItem = ({ item, sumar, restar, eliminar }) => {
 
       <div className="cart-item-info">
         <h4>{item.name}</h4>
+        {/* Solo se muestra si el producto tiene descuento */}
+        {item.discountPercentage > 0 && (
+          <p className="cart-item-discount">
+            <s>${formatearPrecio(item.originalPrice)}</s>
+            <span className="discount-tag">-{item.discountPercentage}%</span>
+          </p>
+        )}
         <p>Precio: ${formatearPrecio(item.price)}</p>
       </div>
 

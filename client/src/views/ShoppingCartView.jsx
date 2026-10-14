@@ -9,7 +9,7 @@ import './ShoppingCartView.css';
 
 const ShoppingCartView = () => {
   // Desempaquetamos lo que devuelve el hook
-  const { items, cargando, error, subtotal, sumar, restar, eliminar, finalizarCompra } = useCart();
+  const { items, cargando, error, subtotal, subtotalOriginal, ahorro, sumar, restar, eliminar, finalizarCompra } = useCart();
 
   // espera a que el back termine y avisa el resultado
   const handleCheckout = async () => {
@@ -50,6 +50,8 @@ const ShoppingCartView = () => {
 
           <CartSummary
             subtotal={subtotal}
+            subtotalOriginal={subtotalOriginal}
+            ahorro={ahorro}
             onCheckout={handleCheckout}
           />
         </div>
