@@ -1,4 +1,5 @@
 import "./BotonLoginSignup.css";
+import { useState, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 export const BotonLoginSignup = () => {
   const [abierto, setAbierto] = useState(false);
