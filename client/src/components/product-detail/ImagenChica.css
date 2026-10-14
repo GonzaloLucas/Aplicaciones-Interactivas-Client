@@ -1,0 +1,23 @@
+.product-detail-image-thumbnail {
+  display: block;
+  aspect-ratio: 1;
+  min-width: 0;
+  overflow: hidden;
+  padding: 0;
+  border: 0.125rem solid transparent;
+  border-radius: 0.5rem;
+  background: #e6f2e2;
+  cursor: pointer;
+}
+
+.product-detail-image-thumbnail:hover,
+.product-detail-image-thumbnail:focus-visible {
+  border-color: #1e3f20;
+}
+
+.product-detail-image-thumbnail img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}

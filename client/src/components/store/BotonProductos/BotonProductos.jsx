@@ -1,18 +1,18 @@
 import "./BotonProductos.css";
-import { useState } from "react";
+import { useIrASeccion, ID_SECCION_PRODUCTOS } from "../../../utils/navegacion";
 
 export const BotonProductos = () => {
-  const [abierto, setAbierto] = useState(false);
+  const irASeccion = useIrASeccion();
+
   return (
     <div className="Productos">
       <button
         className="store-products-button__productos-boton"
-        onClick={() => setAbierto(!abierto)}
+        type="button"
+        onClick={() => irASeccion(ID_SECCION_PRODUCTOS)}
       >
         Productos
       </button>
-
-      {abierto && <div></div>}
     </div>
   );
 };

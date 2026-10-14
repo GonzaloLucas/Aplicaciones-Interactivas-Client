@@ -1,31 +1,18 @@
 import "./Categorias.css";
-import { useState, useRef, useEffect } from "react";
+import { useIrASeccion, ID_SECCION_CATEGORIAS } from "../../../utils/navegacion";
 
 export const BotonCategorias = () => {
-  const [abierto, setAbierto] = useState(false);
-  const contenedorRef = useRef(null);
-  // Cierra el panel al hacer click fuera del componente
-  useEffect(() => {
-    const cerrarSiClickAfuera = (e) => {
-      if (contenedorRef.current && !contenedorRef.current.contains(e.target)) {
-        setAbierto(false);
-      }
-    };
-    document.addEventListener("mousedown", cerrarSiClickAfuera);
-    return () => document.removeEventListener("mousedown", cerrarSiClickAfuera);
-  }, []);
+  const irASeccion = useIrASeccion();
+
   return (
-    <div className="store-categories-button" ref={contenedorRef}>
+    <div className="store-categories-button">
       <button
         className="store-categories-button__categorias-boton"
-        onClick={() => setAbierto(!abierto)}
+        type="button"
+        onClick={() => irASeccion(ID_SECCION_CATEGORIAS)}
       >
         Categorías
       </button>
-
-      {abierto && (
-        <div className="store-categories-button__categorias-panel"></div>
-      )}
     </div>
   );
 };
