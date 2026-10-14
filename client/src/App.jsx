@@ -12,6 +12,8 @@ import Register from "./pages/Register/Register";
 import ProtectedRoute from "./components/auth/ProtectedRoute/ProtectedRoute";
 import ProductDetailView from "./pages/ProductDetail/ProductDetailView";
 import { MainPageView } from "./pages/Home/Home";
+import { ProductSearchView } from "./pages/ProductSearch/ProductSearchView";
+import ShoppingCartView from "./views/ShoppingCartView";
 
 export default function App() {
   const { user, authenticated, login, register, logout } = useAuth();
@@ -27,6 +29,8 @@ export default function App() {
           />
           <Route path="/product-detail/:id" element={<ProductDetailView />} />
         </Route>
+        <Route path="/cart" element={<ShoppingCartView />} />
+        <Route path="/product-detail/:id" element={<ProductDetailView />} />
         <Route
           path="/login"
           element={
@@ -62,6 +66,7 @@ export default function App() {
           <Route path="*" element={<Navigate to="/admin" replace />} />
         </Route>
         <Route path="*" element={<Navigate to="/" replace />} />
+        <Route path="/search" element={<ProductSearchView />} />
       </Routes>
     </BrowserRouter>
   );
