@@ -1,5 +1,4 @@
 import "./PrecioProducto.css";
-
 export default function PrecioProducto({ precio, precioFinal, descuento }) {
   const tieneDescuento =
     Number(descuento) > 0 &&
@@ -13,8 +12,12 @@ export default function PrecioProducto({ precio, precioFinal, descuento }) {
       </span>
       {tieneDescuento && (
         <>
-          <span className="product-detail-price-original">${Number(precio).toFixed(2)}</span>
-          <span className="product-detail-price-discount">-{descuento}% AHORRO</span>
+          <span className="product-detail-price-original">
+            ${Number(precio).toFixed(2)}
+          </span>
+          <span className="product-detail-price-discount">
+            -{descuento}% AHORRO
+          </span>
         </>
       )}
     </div>

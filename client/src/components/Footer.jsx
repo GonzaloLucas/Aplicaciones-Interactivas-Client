@@ -1,9 +1,8 @@
+import "./Footer.css";
 import { FooterColumna } from "./FooterColumna";
 import { FooterNewsletter } from "./FooterNewsletter";
 import { FooterPagos } from "./FooterPagos";
 import logo from "../assets/logobambu.png";
-import "./Footer.css";
-
 const columnaCatalogo = {
   titulo: "Catálogo",
   enlaces: [
@@ -44,8 +43,14 @@ export const Footer = () => {
           </span>
         </section>
 
-        <FooterColumna titulo={columnaCatalogo.titulo} enlaces={columnaCatalogo.enlaces} />
-        <FooterColumna titulo={columnaCompromiso.titulo} enlaces={columnaCompromiso.enlaces} />
+        <FooterColumna
+          titulo={columnaCatalogo.titulo}
+          enlaces={columnaCatalogo.enlaces}
+        />
+        <FooterColumna
+          titulo={columnaCompromiso.titulo}
+          enlaces={columnaCompromiso.enlaces}
+        />
         <FooterNewsletter />
       </div>
 

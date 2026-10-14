@@ -5,7 +5,6 @@ import { ProductExplorerMainpage } from "../../components/ProductExplorerMainpag
 import { useScrollPendiente } from "../../utils/navegacion";
 import "./Home.css";
 
-// El Navbar ya no se renderiza acá: está en App.jsx para que se vea en todas las vistas.
 export const MainPageView = () => {
   // Si se llegó desde otra vista tocando "Categorías" o "Productos", se desplaza hasta esa sección.
   useScrollPendiente();

@@ -1,3 +1,4 @@
+import "./product-explorer-mainpage.css";
 import { useEffect, useState } from "react";
 import { SectionHeaderMainpage } from "./section-header-mainpage";
 import { ProductSquare } from "./ProductSquare";
@@ -5,8 +6,6 @@ import { getJson } from "../utils/api";
 import { URL_PRODUCTS } from "../utils/endpoints";
 import { base64ToImageSrc } from "../utils/imagen";
 import { ID_SECCION_PRODUCTOS } from "../utils/navegacion";
-import "./product-explorer-mainpage.css";
-
 export const ProductExplorerMainpage = () => {
   const [productos, setProductos] = useState([]);
   const [estado, setEstado] = useState("cargando"); // "cargando" | "listo" | "error"
@@ -48,17 +47,22 @@ export const ProductExplorerMainpage = () => {
       <SectionHeaderMainpage titulo="Vea nuestros productos" />
 
       {estado === "cargando" && (
-        <p className="product-explorer-mainpage-mensaje">Cargando productos...</p>
+        <p className="product-explorer-mainpage-mensaje">
+          Cargando productos...
+        </p>
       )}
 
       {estado === "error" && (
         <p className="product-explorer-mainpage-mensaje">
-          No se pudieron cargar los productos. Verificá que el servidor esté activo.
+          No se pudieron cargar los productos. Verificá que el servidor esté
+          activo.
         </p>
       )}
 
       {estado === "listo" && productos.length === 0 && (
-        <p className="product-explorer-mainpage-mensaje">Todavía no hay productos.</p>
+        <p className="product-explorer-mainpage-mensaje">
+          Todavía no hay productos.
+        </p>
       )}
 
       {productos.length > 0 && (

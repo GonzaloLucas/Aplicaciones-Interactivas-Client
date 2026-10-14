@@ -1,5 +1,4 @@
 import "./BreadCrumb.css";
-
 export default function BreadCrumb({ category, productName }) {
   return (
     <nav className="product-detail-breadcrumb" aria-label="Migas de pan">

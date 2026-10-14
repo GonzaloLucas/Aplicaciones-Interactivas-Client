@@ -1,5 +1,4 @@
 import "./DescripcionProducto.css";
-
 export default function DescripcionProducto({ descripcion }) {
   return (
     <div className="product-detail-description">

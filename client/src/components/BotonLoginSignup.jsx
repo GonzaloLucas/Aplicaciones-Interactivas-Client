@@ -1,6 +1,5 @@
-import { useState, useRef, useEffect } from "react";
 import "./BotonLoginSignup.css";
-
+import { useState, useRef, useEffect } from "react";
 export const BotonLoginSignup = () => {
   const [abierto, setAbierto] = useState(false);
   const contenedorRef = useRef(null);
