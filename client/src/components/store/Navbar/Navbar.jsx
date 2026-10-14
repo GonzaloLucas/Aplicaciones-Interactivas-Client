@@ -13,7 +13,7 @@ export const Navbar = ({ user, onLogout }) => {
       <Link to="/">
         <BotonInicio/>
       </Link>
-      <span className="store-navbar__navbar-titulo" Link>Bambú Market</span>
+      <span className="store-navbar__navbar-titulo">Bambú Market</span>
       <BotonCategorias />
       <BotonProductos />
       <BotonFiltros />

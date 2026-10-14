@@ -99,3 +99,19 @@
   background-color: #e53e3e;
   color: #ffffff;
 }
+
+/* precio original tachado + etiqueta de descuento */
+.cart-item-discount {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.discount-tag {
+  background-color: #e53e3e;
+  color: #ffffff;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
