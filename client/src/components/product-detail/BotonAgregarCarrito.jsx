@@ -30,13 +30,13 @@ export default function BotonAgregarCarrito({ productId, quantity, stock }) {
       .then((response) => {
         if (!response.ok) {
           throw new Error(
-            `No se pudo agregar el producto (${response.status})`
+            `No se pudo agregar el producto (${response.status})`,
           );
         }
-
         console.log("Producto agregado al carrito");
         navigate("/cart");
       })
+
       .catch((error) => {
         console.error("Error al agregar el producto al carrito:", error);
       });
