@@ -9,10 +9,11 @@ import {
 export default function useAuth() {
   const [user, setUser] = useState(getUser);
 
-  async function login(email, password) {
-    const authenticatedUser = await authenticate(email, password);
-    setUser(authenticatedUser);
-    return authenticatedUser;
+  function login(email, password) {
+    return authenticate(email, password).then((authenticatedUser) => {
+      setUser(authenticatedUser);
+      return authenticatedUser;
+    });
   }
 
   function logout() {
@@ -20,10 +21,11 @@ export default function useAuth() {
     setUser(null);
   }
 
-  async function register(form) {
-    const registeredUser = await createAccount(form);
-    setUser(registeredUser);
-    return registeredUser;
+  function register(form) {
+    return createAccount(form).then((registeredUser) => {
+      setUser(registeredUser);
+      return registeredUser;
+    });
   }
 
   return { user, authenticated: user !== null, login, register, logout };

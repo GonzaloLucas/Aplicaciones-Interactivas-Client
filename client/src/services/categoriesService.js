@@ -1,8 +1,7 @@
 import { request } from "./api";
 
-export async function getCategories() {
-  const page = await request("/categories");
-  return page.content || [];
+export function getCategories() {
+  return request("/categories").then((page) => page.content || []);
 }
 
 export function saveCategory(categoryId, fields) {

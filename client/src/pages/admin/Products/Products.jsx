@@ -63,34 +63,38 @@ export default function Products() {
     });
   }
 
-  async function edit(product) {
+  function edit(product) {
     if (isLoadingDetail) return;
     setIsLoadingDetail(true);
     open(product);
-    try {
-      const detail = await getProduct(product.id);
-      open(detail);
-    } catch (error) {
-      close();
-      toast.error(error.message);
-    } finally {
-      setIsLoadingDetail(false);
-    }
+    getProduct(product.id)
+      .then((detail) => {
+        open(detail);
+      })
+      .catch((error) => {
+        close();
+        toast.error(error.message);
+      })
+      .finally(() => {
+        setIsLoadingDetail(false);
+      });
   }
 
-  async function remove() {
+  function remove() {
     if (deletion.isSaving) return;
     deletion.setIsSaving(true);
-    try {
-      await deleteProduct(deletion.selected.id);
-      deletion.close();
-      toast.success("Producto eliminado correctamente.");
-      reload();
-    } catch (error) {
-      toast.error(error.message);
-    } finally {
-      deletion.setIsSaving(false);
-    }
+    deleteProduct(deletion.selected.id)
+      .then(() => {
+        deletion.close();
+        toast.success("Producto eliminado correctamente.");
+        reload();
+      })
+      .catch((error) => {
+        toast.error(error.message);
+      })
+      .finally(() => {
+        deletion.setIsSaving(false);
+      });
   }
 
   function saved(message, type = "success") {

@@ -1,8 +1,7 @@
 import { request } from "./api";
 
-export async function getProducts() {
-  const page = await request("/products");
-  return page.content || [];
+export function getProducts() {
+  return request("/products").then((page) => page.content || []);
 }
 
 export function getProduct(productId) {

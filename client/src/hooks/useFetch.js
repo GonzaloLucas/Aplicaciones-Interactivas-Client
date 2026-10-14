@@ -9,7 +9,7 @@ export default function useFetch(service) {
   useEffect(() => {
     let active = true;
 
-    async function load() {
+    function load() {
       setError("");
       if (!service) {
         setData(null);
@@ -17,17 +17,20 @@ export default function useFetch(service) {
         return;
       }
       setLoading(true);
-      try {
-        const result = await service();
-        if (active) setData(result);
-      } catch (err) {
-        if (active) {
-          setData(null);
-          setError(err.message);
-        }
-      } finally {
-        if (active) setLoading(false);
-      }
+      Promise.resolve()
+        .then(() => service())
+        .then((result) => {
+          if (active) setData(result);
+        })
+        .catch((err) => {
+          if (active) {
+            setData(null);
+            setError(err.message);
+          }
+        })
+        .finally(() => {
+          if (active) setLoading(false);
+        });
     }
 
     load();
