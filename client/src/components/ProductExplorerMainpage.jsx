@@ -2,10 +2,12 @@ import "./product-explorer-mainpage.css";
 import { useEffect, useState } from "react";
 import { SectionHeaderMainpage } from "./section-header-mainpage";
 import { ProductSquare } from "./ProductSquare";
-import { getJson } from "../utils/api";
 import { URL_PRODUCTS } from "../utils/endpoints";
 import { base64ToImageSrc } from "../utils/imagen";
 import { ID_SECCION_PRODUCTOS } from "../utils/navegacion";
+import BotonMostrarMas from "./store/BotonMostrarMas/BotonMostrarMas";
+
+
 export const ProductExplorerMainpage = () => {
   const [productos, setProductos] = useState([]);
   const [estado, setEstado] = useState("cargando"); // "cargando" | "listo" | "error"
@@ -13,12 +15,17 @@ export const ProductExplorerMainpage = () => {
   useEffect(() => {
     const controller = new AbortController();
 
-    const cargar = async () => {
-      try {
-        // Sin page/size el backend devuelve TODOS los productos:
-        // Page { content: [{ id, name, price, discountPercentage, finalPrice, portadaBase64 }] }
-        const data = await getJson(URL_PRODUCTS, { signal: controller.signal });
+    const cargar = () => {
+        fetch(URL_PRODUCTS, { signal: controller.signal })
 
+        .then((response) => {
+          if (!response.ok) {
+            throw new Error(`No se pudieron cargar los productos (${response.status})`);
+          }
+          return response.json();
+        })
+
+        .then((data) => {
         setProductos(
           (data.content ?? []).map((producto) => ({
             id: producto.id,
@@ -30,12 +37,13 @@ export const ProductExplorerMainpage = () => {
           }))
         );
         setEstado("listo");
-      } catch (error) {
+      })
+      .catch((error) => {
         if (error.name !== "AbortError") {
           console.error("No se pudieron cargar los productos:", error);
           setEstado("error");
         }
-      }
+      });
     };
 
     cargar();
@@ -80,6 +88,7 @@ export const ProductExplorerMainpage = () => {
           ))}
         </div>
       )}
+      <BotonMostrarMas />
     </section>
   );
 };
