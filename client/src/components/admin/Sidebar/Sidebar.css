@@ -1,0 +1,215 @@
+.sidebar__avatar {
+  display: grid;
+  place-items: center;
+  width: 33px;
+  height: 33px;
+  border-radius: 50%;
+  background: #d6e3cc;
+  color: #385b35;
+  font-size: 11px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+.sidebar {
+  width: 236px;
+  position: fixed;
+  inset: 0 auto 0 0;
+  background: #edf5e9;
+  padding: 32px 20px;
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid #e0eadc;
+  overflow-y: auto;
+}
+.sidebar__brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #243e27;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 17px;
+  padding: 0 12px;
+}
+.sidebar__brand b {
+  color: #b39137;
+}
+.sidebar__brand img {
+  width: 25px;
+  height: 30px;
+  flex-shrink: 0;
+}
+.sidebar__nav-caption {
+  font-size: 10px;
+  letter-spacing: 1.8px;
+  color: #879280;
+  margin: 48px 14px 16px;
+}
+.sidebar nav {
+  display: grid;
+  gap: 8px;
+}
+.sidebar nav a,
+.sidebar__store-link {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 13px 14px;
+  border-radius: 8px;
+  text-decoration: none;
+  color: #566050;
+  font-size: 13px;
+}
+.sidebar nav a:not(.sidebar__link--active):hover,
+.sidebar__store-link:hover {
+  color: #234526;
+  background: #e3eedf;
+}
+.sidebar nav a.sidebar__link--active {
+  background: #234526;
+  color: white;
+}
+.sidebar__bottom {
+  position: relative;
+  margin-top: auto;
+}
+.sidebar__profile {
+  width: 100%;
+  border: 0;
+  text-align: left;
+  cursor: pointer;
+  background: #e3eedf;
+  border-radius: 10px;
+  padding: 12px;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  color: #263e29;
+  text-decoration: none;
+  font-size: 12px;
+}
+.sidebar__profile > span:nth-child(2) {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.sidebar__profile small {
+  display: block;
+  font-size: 10px;
+  margin-top: 4px;
+  color: #6f796b;
+}
+.sidebar__close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 44px;
+  height: 44px;
+  background: transparent;
+  border: 0;
+  color: #34532d;
+  font-size: 28px;
+  cursor: pointer;
+}
+.sidebar__profile:hover {
+  background: #d8e6cf;
+}
+.sidebar__profile-chevron {
+  margin-left: auto;
+}
+.sidebar__account-options {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 0;
+  right: 0;
+  z-index: 10;
+  padding: 5px;
+  background: white;
+  border: 1px solid #e4e9df;
+  border-radius: 8px;
+  box-shadow: 0 8px 24px #26362015;
+}
+.sidebar__account-caption {
+  padding: 10px;
+  border-bottom: 1px solid #edf0e9;
+  margin-bottom: 4px;
+}
+.sidebar__account-caption strong {
+  overflow-wrap: anywhere;
+  display: block;
+  color: #35482d;
+  font-size: 12px;
+  font-weight: 500;
+}
+.sidebar__account-caption small {
+  display: block;
+  color: #8b967f;
+  font-size: 10px;
+  margin-top: 5px;
+}
+.sidebar__account-options button {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  padding: 12px 10px;
+  text-align: left;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: #4b5a41;
+  font-size: 12px;
+  text-decoration: none;
+  cursor: pointer;
+}
+.sidebar__account-options button:hover {
+  background: #edf3e8;
+}
+.sidebar__store-link {
+  min-height: 44px;
+  margin: 12px 0 24px;
+}
+.sidebar__store-link span {
+  flex: 1;
+}
+.sidebar__store-link svg {
+  flex-shrink: 0;
+}
+@media (max-width: 1000px) {
+  .sidebar {
+    width: 190px;
+    padding: 24px 12px;
+  }
+}
+@media (max-width: 700px) {
+  .sidebar {
+    position: relative;
+    width: 100%;
+    min-height: 100%;
+    padding: 28px 16px 20px;
+    border: 0;
+  }
+  .sidebar__brand {
+    padding-right: 40px;
+  }
+  .sidebar nav a,
+  .sidebar__store-link {
+    min-height: 44px;
+    font-size: 14px;
+  }
+  .sidebar__bottom {
+    padding-top: 32px;
+  }
+}
+
+.sidebar__account-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 9;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: default;
+}
+.sidebar__profile--open {
+  position: relative;
+  z-index: 10;
+}

@@ -1,0 +1,15 @@
+.banner-mainpage {
+  width: 100%;
+  border-radius: 1em;
+  overflow: hidden;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+}
+
+.banner-mainpage-imagen {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 18em;
+  object-fit: cover;
+  object-position: center;
+}

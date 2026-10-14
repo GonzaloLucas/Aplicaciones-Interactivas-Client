@@ -1,0 +1,102 @@
+.admin-products__page-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.admin-products h1 {
+  font-family: Georgia, serif;
+  font-size: 32px;
+  font-weight: 400;
+  color: #254825;
+  margin: 0;
+  letter-spacing: -0.7px;
+}
+.admin-products__page-heading p {
+  font-size: 11px;
+  color: #849078;
+  margin: 10px 0 0;
+}
+.admin-products__heading-actions {
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0;
+}
+.admin-products__filters {
+  background: white;
+  border: 1px solid #eaf0e3;
+  border-radius: 13px;
+  overflow: hidden;
+
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 15px;
+  margin-top: 22px;
+  margin-bottom: 22px;
+  flex-wrap: wrap;
+}
+.admin-products__filters > .search-input {
+  flex: 1 1 320px;
+  min-width: min(100%, 280px);
+}
+.admin-products__filter-count {
+  padding: 0 8px;
+  color: #7c866f;
+  font-size: 10px;
+  white-space: nowrap;
+}
+.admin-products__page-heading > div:first-child {
+  min-width: 0;
+}
+@media (max-width: 700px) {
+  .admin-products__modal-status {
+    padding: 20px;
+  }
+  .admin-products__page-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .admin-products h1 {
+    font-size: 28px;
+  }
+  .admin-products__filter-count {
+    display: none;
+  }
+  .admin-products__heading-actions {
+    flex-wrap: wrap;
+  }
+  .admin-products__filters > .search-input {
+    flex-basis: 100%;
+    min-width: 0;
+  }
+}
+.admin-products__modal-status {
+  padding: 24px;
+}
+.admin-products__modal-status h2 {
+  margin: 0 36px 20px 0;
+  color: #2c502a;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.admin-products__modal-status > p {
+  margin: 0;
+  color: #6d7467;
+  font-size: 12px;
+  line-height: 1.6;
+}
+.admin-products__modal-status > .alert {
+  margin-bottom: 0;
+}
+
+.admin-products__filters > .select {
+  flex: 0 1 200px;
+  min-width: 0;
+}
+@media (max-width: 700px) {
+  .admin-products__filters > .select {
+    flex: 1 1 100%;
+  }
+}

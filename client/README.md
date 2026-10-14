@@ -1,71 +1,93 @@
+# Bambú Market
 
- 
- 
- Crear un usuario
+Frontend de la tienda y su panel de administración, hecho con React y CSS.
 
-El front todavía no tiene pantalla de login, así que el usuario se crea con la API (Thunder Client o Postman). En todos los requests con body, usá Body → JSON.
+## Cómo ejecutarlo
 
-Registrar usuario
+Desde la carpeta `client`:
 
-POST http://localhost:4002/api/v1/auth/register
-json
-{
-  "firstname": "Test",
-  "lastname": "User",
-  "email": "usuario@ejemplo.com",
-  "password": "1234",
-  "role": "USER"
-}
-
-Responde { "access_token": "eyJ..." }. Copiá ese token.
-
-El campo role es obligatorio (USER o ADMIN). Si falta, da error 500.
-
-Login (si el usuario ya existe)
-
-POST http://localhost:4002/api/v1/auth/authenticate
-json
-{
-  "email": "usuario@ejemplo.com",
-  "password": "1234"
-}
-
-El token vence a las 24 horas. Después hay que pedir uno nuevo con el login.
-
- Agregar un producto al carrito (para tener algo que ver)
-
-Estos requests llevan el token en Auth → Bearer.
-
-POST http://localhost:4002/cart/items
-json
-{
-  "productId": 1,
-  "quantity": 2
-}
-GET http://localhost:4002/cart muestra el carrito.
-
-
-Frontend
-
-En la carpeta client:
-
+```bash
 npm install
 npm run dev
+```
 
-Abrí http://localhost:5173.
+Abrí la dirección que muestra Vite en la terminal. Normalmente es `http://localhost:5173`.
 
-Como todavía no hay login en el front, guardá el token a mano: en el navegador abrí la consola (F12 → Console) y ejecutá:
+La API debe estar funcionando en `http://localhost:4002`, con su base de datos configurada. Durante el desarrollo, Vite envía las consultas de `/api` a ese servidor.
 
-js
-localStorage.setItem('bambu-token', 'PEGAR_EL_TOKEN_ACA')
+## Vistas
 
-Recargá la página. Tendría que aparecer el carrito con los productos agregados.
+- `/`: vista principal de la tienda.
+- `/cart`: carrito de compras del usuario autenticado.
+- `/login`: inicio de sesión para clientes y administradores.
+- `/register`: creación de cuentas de cliente.
+- `/admin`: cantidad de productos e importe acumulado de pedidos pagados.
+- `/admin/productos`: búsqueda, creación y edición de productos.
+- `/admin/categorias`: búsqueda, creación y edición de categorías.
+- `/admin/pedidos`: consulta de pedidos, filtros por cliente, número, estado y fecha, y detalle de sus artículos.
 
-El front le pide los datos al back a través de /api. El proxy de vite.config.js lo redirige a http://localhost:4002. Por eso esto solo funciona con npm run dev y con el backend encendido.
+Los formularios se abren en modales. Los errores de validación aparecen debajo de cada campo. Los avisos de guardado se muestran con Sonner.
 
-Qué se puede probar en el carrito
-+ / − para cambiar la cantidad (el back valida el stock).
-Eliminar para sacar un producto.
-Finalizar compra para crear la orden y pagarla (/orders/checkout y /orders/pay/{id}). Descuenta el stock y vacía el carrito.
+La lista de productos usa una sola consulta. El detalle se pide al editar un producto y las categorías se cargan al abrir su formulario. La búsqueda y la paginación se hacen con los datos cargados en el navegador.
 
-cosas que debo agregar el tema de extras en el resumen de compra, como envio y descuentos.
+## Organización
+
+Dentro de `src`:
+
+- `pages`: las vistas de la tienda y del admin.
+- `components/common`: botones, campos, tablas, modales, avisos y otros componentes reutilizables.
+- `components/admin`: componentes propios del panel.
+- `components/store`: componentes de la tienda.
+- `layouts`: estructura del panel, con sidebar y topbar.
+- `hooks`: lógica compartida de consultas, filtros, modales y sesión.
+- `services`: funciones que consultan o guardan datos en la API.
+- `config`: constantes y navegación del admin.
+- `utils`: funciones para mostrar precios, fechas y paginación.
+- `styles/global.css`: estilos base de la página.
+
+## Cómo escribir los componentes
+
+Los formularios usan `useState`. Sus funciones de validación están en el mismo archivo, fuera del componente.
+
+Cada componente tiene su CSS junto al JSX cuando necesita estilos propios. Las clases usan nombres como `product-form__heading` o `button--primary`, para identificar a qué componente pertenecen.
+
+Los imports van juntos, en este orden: CSS, dependencias y archivos locales.
+
+## Librerías
+
+- React Router: navegación entre vistas.
+- Lucide React: iconos.
+- Sonner: notificaciones temporales.
+- clsx: clases CSS condicionales.
+
+## Sesión
+
+El formulario de `/login` envía el correo y la contraseña a `/api/v1/auth/authenticate`. No guarda la contraseña.
+
+- Una cuenta ADMIN entra al panel.
+- Una cuenta USER entra a la tienda.
+- Sin sesión, entrar a `/admin` lleva al login.
+- Cerrar sesión elimina los datos guardados y vuelve a la tienda.
+
+El token y los datos de la sesión se guardan en `localStorage`. Sus claves están en `config/constants.js`. La API sigue validando el token y los permisos en cada operación.
+
+La API actual devuelve el token sin el rol. Por eso, después del login se hace una consulta a `/users?page=0&size=1`: si permite el acceso, la cuenta es ADMIN; si responde 403, es USER. Cuando el backend devuelva el rol en el login, esta comprobación puede eliminarse.
+
+El registro usa `/api/v1/auth/register` con nombre, apellido, correo y contraseña. La API crea cuentas USER y devuelve un token para iniciar la sesión automáticamente. El formulario comprueba que la contraseña tenga al menos 8 caracteres y coincida con su confirmación.
+
+Las cuentas ADMIN deben estar configuradas en el backend; el registro público no permite elegir ese rol. La recuperación de contraseña todavía no está implementada.
+
+## Carrito
+
+La vista de carrito consulta `GET /cart`, permite cambiar cantidades con `PUT /cart/items/{productId}`, eliminar productos con `DELETE /cart/items/{productId}` y cerrar la compra con `POST /orders/checkout` y `POST /orders/pay/{id}`.
+
+Si querés probarla sin flujo completo desde el front, podés iniciar sesión por API y guardar manualmente el token en `localStorage` con la clave `bambu-token`, luego abrir `http://localhost:5173/cart`.
+
+## Comprobar el proyecto
+
+```bash
+npm run lint
+npm run build
+```
+
+Para usar otra dirección de API, configurá `VITE_API_URL`. El proxy de Vite solo funciona durante el desarrollo.
