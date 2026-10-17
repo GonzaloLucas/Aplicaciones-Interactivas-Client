@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import { CatalogHeader } from '../../components/search-products/CatalogHeader/CatalogHeader';
 import { FilterSidebar } from '../../components/search-products/FilterSidebar/FilterSidebar';
@@ -6,15 +6,20 @@ import { ProductCatalog } from '../../components/search-products/ProductCatalog/
 import './ProductSearchView.css';
 
 export const ProductSearchView = () => {
-    const [selectedCategory, setSelectedCategory] = useState(null);
-    const [priceRange, setPriceRange] = useState({ min: '', max: '' });
-    const [currentPage, setCurrentPage] = useState(1);
-
-
-    const [isSidebarOpen, setIsSidebarOpen] = useState(true);
-
     const location = useLocation();
     const searchTerm = location.state?.searchTerm || '';
+
+    const [selectedCategory, setSelectedCategory] = useState(location.state?.categoryId || null);
+    const [priceRange, setPriceRange] = useState({ min: '', max: '' });
+    const [currentPage, setCurrentPage] = useState(1);
+    const [isSidebarOpen, setIsSidebarOpen] = useState(true);
+
+    useEffect(() => {
+        if (location.state?.categoryId !== undefined) {
+            setSelectedCategory(location.state.categoryId);
+        }
+        setCurrentPage(1);
+    }, [location.key]);
 
     return (
         <div className="product-search-view">

@@ -35,7 +35,7 @@ export const ProductCatalog = ({ selectedCategory, priceRange, currentPage, setC
 
                 // 2. Filtro Local Cruzado: Categoría (ahora usando la coincidencia exacta de ID)
                 if (searchTerm && selectedCategory) {
-                    fetchedProducts = fetchedProducts.filter((prod) => prod.categoryId === selectedCategory);
+                    fetchedProducts = fetchedProducts.filter((prod) => Number(prod.categoryId) === Number(selectedCategory));
                 }
 
                 // 3. Filtro Local Cruzado: Precio

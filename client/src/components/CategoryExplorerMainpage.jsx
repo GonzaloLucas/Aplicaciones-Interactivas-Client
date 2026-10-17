@@ -105,6 +105,7 @@ export const CategoryExplorerMainpage = () => {
           {categorias.map((categoria) => (
             <CategorySquare
               key={categoria.id}
+              categoryId={categoria.id}
               nombre={categoria.nombre}
               imagen={categoria.imagen}
             />
