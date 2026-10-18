@@ -20,8 +20,8 @@ export const CategoryFilter = ({ selectedCategory, setSelectedCategory }) => {
                 <CategoryItem
                     key={cat.id}
                     category={cat}
-                    isChecked={selectedCategory === cat.id}
-                    onChange={() => setSelectedCategory(selectedCategory === cat.id ? null : cat.id)}
+                    isChecked={selectedCategory != null && Number(selectedCategory) === Number(cat.id)}
+                    onChange={() => setSelectedCategory(selectedCategory != null && Number(selectedCategory) === Number(cat.id) ? null : cat.id)}
                 />
             ))}
         </div>
