@@ -7,7 +7,8 @@ import { URL_CATEGORIES, URL_PRODUCTS_BY_CATEGORY } from "../utils/endpoints";
 import { base64ToImageSrc } from "../utils/imagen";
 import { ID_SECCION_CATEGORIAS } from "../utils/navegacion";
 import BotonMostrarMas from "./store/BotonMostrarMas/BotonMostrarMas";
-const CANTIDAD_CATEGORIAS = 3;
+
+const CANTIDAD_CATEGORIAS_INICIALES = 3;
 
 // Trae la portada de UN producto de la categoría (size=1 para no bajar todos los productos).
 // Si la categoría no tiene productos, el backend responde { message: "..." } sin "content".
@@ -26,9 +27,8 @@ export const CategoryExplorerMainpage = () => {
     // Indica si el componente sigue montado; evita actualizar el estado después de desmontarse.
     let activo = true;
 
-    getJson(URL_CATEGORIES, {
-      params: { page: 0, size: CANTIDAD_CATEGORIAS },
-    })
+    fetch(URL_CATEGORIES)
+      .then((response) => response.json())
       .then((data) => {
         if (!activo) return;
 
@@ -65,7 +65,9 @@ export const CategoryExplorerMainpage = () => {
   }, []);
 
   const [mostrarMas, setMostrarMas] = useState(false);
-  const categoriasVisibles = mostrarMas ? categorias : categorias.slice(0, 3);
+  const categoriasVisibles = mostrarMas
+    ? categorias
+    : categorias.slice(0, CANTIDAD_CATEGORIAS_INICIALES);
 
   return (
     <section id={ID_SECCION_CATEGORIAS} className="category-explorer-mainpage">
