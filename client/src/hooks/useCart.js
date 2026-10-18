@@ -1,13 +1,8 @@
 // src/hooks/useCart.js
 
-import { useState, useEffect } from "react";
-import { calcularSubtotal, calcularSubtotalOriginal } from "../utils/cart";
-import {
-  getCart,
-  updateItemQuantity,
-  removeItem,
-  checkout,
-} from "../services/cartService";
+import { useState, useEffect } from 'react';
+import { calcularSubtotal, calcularSubtotalOriginal } from '../utils/cart';
+import { getCart, updateItemQuantity, removeItem, checkout } from '../services/cartService';
 
 export const useCart = () => {
   const [items, setItems] = useState([]);
@@ -15,9 +10,10 @@ export const useCart = () => {
   const [error, setError] = useState(null); // mensaje de error o null
 
   // pide el carrito al back y guarda los productos
-  const cargar = () => {
-    return getCart().then((datos) => setItems(datos.items));
-  };
+  const cargar = () =>
+    getCart().then((datos) => {
+      setItems(datos.items);
+    });
 
   // se ejecuta una sola vez, cuando aparece la pantalla
   useEffect(() => {
@@ -30,8 +26,8 @@ export const useCart = () => {
   // asi lo que se ve siempre coincide con la base de datos
   const ejecutar = (accion) => {
     setError(null);
-    return Promise.resolve()
-      .then(() => accion())
+
+    return accion()
       .then((resultado) => cargar().then(() => resultado))
       .catch((e) => {
         setError(e.message);
