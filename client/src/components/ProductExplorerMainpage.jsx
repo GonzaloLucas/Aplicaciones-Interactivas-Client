@@ -13,10 +13,9 @@ export const ProductExplorerMainpage = () => {
   const [estado, setEstado] = useState("cargando"); // "cargando" | "listo" | "error"
 
   useEffect(() => {
-    const controller = new AbortController();
 
     const cargar = () => {
-        fetch(URL_PRODUCTS, { signal: controller.signal })
+        fetch(URL_PRODUCTS)
 
         .then((response) => {
           if (!response.ok) {
@@ -39,17 +38,12 @@ export const ProductExplorerMainpage = () => {
         setEstado("listo");
       })
       .catch((error) => {
-      })
-      .catch((error) => {
-        if (error.name !== "AbortError") {
           console.error("No se pudieron cargar los productos:", error);
           setEstado("error");
-        }
       });
     };
 
     cargar();
-    return () => controller.abort();
   }, []);
 
   return (

@@ -10,30 +10,27 @@ const CANTIDAD_CATEGORIAS = 3;
 
 // Trae la portada de UN producto de la categoría (size=1 para no bajar todos los productos).
 // Si la categoría no tiene productos, el backend responde { message: "..." } sin "content".
-const obtenerPortada = (categoriaId, signal) =>
+const obtenerPortada = (categoriaId) =>
   getJson(URL_PRODUCTS_BY_CATEGORY(categoriaId), {
     params: { page: 0, size: 1 },
-    signal,
   })
     .then((data) => base64ToImageSrc(data?.content?.[0]?.portadaBase64))
-    .catch((error) => {
-      if (error.name === "AbortError") throw error;
-      return null;
-    });
+    .catch(() => null);
 
 export const CategoryExplorerMainpage = () => {
   const [categorias, setCategorias] = useState([]);
   const [estado, setEstado] = useState("cargando"); // "cargando" | "listo" | "error"
 
   useEffect(() => {
-    const controller = new AbortController();
-    const { signal } = controller;
+    // Indica si el componente sigue montado; evita actualizar el estado después de desmontarse.
+    let activo = true;
 
     getJson(URL_CATEGORIES, {
       params: { page: 0, size: CANTIDAD_CATEGORIAS },
-      signal,
     })
       .then((data) => {
+        if (!activo) return;
+
         const lista = (data.content ?? []).map((categoria) => ({
           id: categoria.id,
           nombre: categoria.name,
@@ -45,27 +42,25 @@ export const CategoryExplorerMainpage = () => {
         setEstado("listo");
 
         lista.forEach((categoria) => {
-          obtenerPortada(categoria.id, signal)
-            .then((imagen) => {
-              if (signal.aborted) return;
-              setCategorias((actuales) =>
-                actuales.map((c) =>
-                  c.id === categoria.id ? { ...c, imagen } : c
-                )
-              );
-            })
-            .catch(() => {
-              /* Petición cancelada. */
-            });
+          obtenerPortada(categoria.id).then((imagen) => {
+            if (!activo) return;
+            setCategorias((actuales) =>
+              actuales.map((c) =>
+                c.id === categoria.id ? { ...c, imagen } : c
+              )
+            );
+          });
         });
       })
       .catch((error) => {
-        if (error.name !== "AbortError") {
-          console.error("No se pudieron cargar las categorías:", error);
-          setEstado("error");
-        }
+        if (!activo) return;
+        console.error("No se pudieron cargar las categorías:", error);
+        setEstado("error");
       });
-    return () => controller.abort();
+
+    return () => {
+      activo = false;
+    };
   }, []);
 
   return (
