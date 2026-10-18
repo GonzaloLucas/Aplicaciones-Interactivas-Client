@@ -37,19 +37,21 @@ export default function Categories() {
 
   const currentPage = Math.min(page, getPageCount(filtered.length));
 
-  async function remove() {
+  function remove() {
     if (deletion.isSaving) return;
     deletion.setIsSaving(true);
-    try {
-      await deleteCategory(deletion.selected.id);
-      deletion.close();
-      toast.success("Categoría eliminada correctamente.");
-      reload();
-    } catch (error) {
-      toast.error(error.message);
-    } finally {
-      deletion.setIsSaving(false);
-    }
+    deleteCategory(deletion.selected.id)
+      .then(() => {
+        deletion.close();
+        toast.success("Categoría eliminada correctamente.");
+        reload();
+      })
+      .catch((error) => {
+        toast.error(error.message);
+      })
+      .finally(() => {
+        deletion.setIsSaving(false);
+      });
   }
 
   function saved(message) {

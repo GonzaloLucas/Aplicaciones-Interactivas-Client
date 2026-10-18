@@ -39,6 +39,8 @@ export const ProductExplorerMainpage = () => {
         setEstado("listo");
       })
       .catch((error) => {
+      })
+      .catch((error) => {
         if (error.name !== "AbortError") {
           console.error("No se pudieron cargar los productos:", error);
           setEstado("error");

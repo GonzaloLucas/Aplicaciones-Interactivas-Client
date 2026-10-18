@@ -33,29 +33,31 @@ export default function CategoryForm({
     setErrors((current) => ({ ...current, [event.target.name]: "" }));
   }
 
-  async function save(event) {
+  function save(event) {
     event.preventDefault();
     if (isSaving) return;
     const fieldErrors = validateCategory(form);
     setErrors(fieldErrors);
     if (Object.keys(fieldErrors).length > 0) return;
     onSavingChange(true);
-    try {
-      await saveCategory(category?.id, {
-        ...form,
-        name: form.name.trim(),
-        description: form.description.trim(),
+    saveCategory(category?.id, {
+      ...form,
+      name: form.name.trim(),
+      description: form.description.trim(),
+    })
+      .then(() => {
+        onSaved(
+          category
+            ? "Categoría guardada correctamente."
+            : "Categoría creada correctamente."
+        );
+      })
+      .catch((err) => {
+        toast.error(err.message);
+      })
+      .finally(() => {
+        onSavingChange(false);
       });
-      onSaved(
-        category
-          ? "Categoría guardada correctamente."
-          : "Categoría creada correctamente."
-      );
-    } catch (err) {
-      toast.error(err.message);
-    } finally {
-      onSavingChange(false);
-    }
   }
 
   return (

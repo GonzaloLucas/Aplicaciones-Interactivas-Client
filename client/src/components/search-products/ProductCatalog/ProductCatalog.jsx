@@ -2,12 +2,6 @@ import React, { useState, useEffect } from 'react';
 import { ProductCard } from '../ProductCard/ProductCard';
 import { SearchPagination } from '../SearchPagination/SearchPagination';
 import { SortDropdown } from '../SortDropdown/SortDropdown';
-import {
-    URL_PRODUCTS,
-    URL_PRODUCTS_BY_CATEGORY,
-    URL_PRODUCTS_SEARCH_PRICE_RANGE,
-    URL_PRODUCTS_SEARCH_NAME
-} from '../../../utils/endpoints';
 import './ProductCatalog.css';
 
 export const ProductCatalog = ({ selectedCategory, priceRange, currentPage, setCurrentPage, searchTerm }) => {
@@ -17,45 +11,32 @@ export const ProductCatalog = ({ selectedCategory, priceRange, currentPage, setC
     const itemsPerPage = 9;
 
     useEffect(() => {
-        // 1. Prioridad para el fetch: Nombre > Categoría > Precio
-        let url = `${URL_PRODUCTS}?page=${currentPage - 1}&size=${itemsPerPage}`;
 
+        const baseUrl = 'http://localhost:4002/products/search/advanced';
+        let url = `${baseUrl}?page=${currentPage - 1}&size=${itemsPerPage}`;
+
+        // Agregamos los parámetros dinámicamente solo si el usuario los seleccionó
         if (searchTerm) {
-            url = `${URL_PRODUCTS_SEARCH_NAME}?name=${searchTerm}&page=${currentPage - 1}&size=${itemsPerPage}`;
-        } else if (selectedCategory) {
-            url = `${URL_PRODUCTS_BY_CATEGORY(selectedCategory)}?page=${currentPage - 1}&size=${itemsPerPage}`;
-        } else if (priceRange.min !== '' && priceRange.max !== '') {
-            url = `${URL_PRODUCTS_SEARCH_PRICE_RANGE}?minPrice=${priceRange.min}&maxPrice=${priceRange.max}&page=${currentPage - 1}&size=${itemsPerPage}`;
+            url += `&name=${encodeURIComponent(searchTerm)}`;
+        }
+        if (selectedCategory) {
+            url += `&categoryId=${selectedCategory}`;
+        }
+        if (priceRange.min !== '') {
+            url += `&minPrice=${priceRange.min}`;
+        }
+        if (priceRange.max !== '') {
+            url += `&maxPrice=${priceRange.max}`;
+        }
+        if (currentSort) {
+            url += `&sortType=${currentSort}`;
         }
 
+
         fetch(url)
-            .then((response) => response.json())
+            .then((response) => response.json()) // Parseamos la respuesta a JSON
             .then((data) => {
-                let fetchedProducts = data.content || [];
-
-                // 2. Filtro Local Cruzado: Categoría (ahora usando la coincidencia exacta de ID)
-                if (searchTerm && selectedCategory) {
-                    fetchedProducts = fetchedProducts.filter((prod) => prod.categoryId === selectedCategory);
-                }
-
-                // 3. Filtro Local Cruzado: Precio
-                if ((searchTerm || selectedCategory) && priceRange.min !== '' && priceRange.max !== '') {
-                    fetchedProducts = fetchedProducts.filter((prod) => {
-                        const precioActual = prod.finalPrice || prod.price || 0;
-                        return precioActual >= priceRange.min && precioActual <= priceRange.max;
-                    });
-                }
-
-                // 4. Ordenamiento Local
-                if (currentSort === 'price_asc') {
-                    fetchedProducts.sort((a, b) => (a.finalPrice || a.price || 0) - (b.finalPrice || b.price || 0));
-                } else if (currentSort === 'price_desc') {
-                    fetchedProducts.sort((a, b) => (b.finalPrice || b.price || 0) - (a.finalPrice || a.price || 0));
-                } else if (currentSort === 'name_asc') {
-                    fetchedProducts.sort((a, b) => a.name.localeCompare(b.name));
-                }
-
-                setProducts(fetchedProducts);
+                setProducts(data.content || []);
                 setTotalPages(data.totalPages || 1);
             })
             .catch((error) => console.error('Error al cargar productos', error));
@@ -68,7 +49,7 @@ export const ProductCatalog = ({ selectedCategory, priceRange, currentPage, setC
                 currentSort={currentSort}
                 onSortChange={(sortId) => {
                     setCurrentSort(sortId);
-                    setCurrentPage(1);
+                    setCurrentPage(1); // Siempre volvemos a la página 1 al ordenar
                 }}
             />
 

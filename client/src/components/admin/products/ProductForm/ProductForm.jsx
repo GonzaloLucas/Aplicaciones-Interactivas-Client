@@ -16,31 +16,33 @@ import {
   deleteProductImage,
 } from "../../../../services/productsService";
 
-async function validateProductFiles(files) {
-  const allowedTypes = ["image/png", "image/jpeg", "image/webp"];
-  const totalSize = files.reduce((total, file) => total + file.size, 0);
-  if (totalSize > MAX_UPLOAD_BYTES)
-    return "El total de imágenes debe ser menor a 50 MB.";
+function validateImage(file) {
+  const url = URL.createObjectURL(file);
+  const image = new Image();
+  image.src = url;
 
+  return image
+    .decode()
+    .then(() => "")
+    .catch(() => `${file.name}: la imagen está dañada o no es válida.`)
+    .finally(() => URL.revokeObjectURL(url));
+}
+
+function validateProductFiles(files) {
+  let totalSize = 0;
   for (const file of files) {
-    if (!allowedTypes.includes(file.type))
-      return `${file.name}: elegí una imagen PNG, JPG o WEBP.`;
-    if (file.size === 0) return `${file.name}: el archivo está vacío.`;
-
-    const url = URL.createObjectURL(file);
-    try {
-      const image = new Image();
-      image.src = url;
-      await image.decode();
-      if (!image.naturalWidth || !image.naturalHeight)
-        return `${file.name}: la imagen no es válida.`;
-    } catch {
-      return `${file.name}: no se pudo leer la imagen. Puede estar dañada.`;
-    } finally {
-      URL.revokeObjectURL(url);
-    }
+    if (!["image/png", "image/jpeg", "image/webp"].includes(file.type))
+      return Promise.resolve(`${file.name}: elegí una imagen PNG, JPG o WEBP.`);
+    if (!file.size)
+      return Promise.resolve(`${file.name}: el archivo está vacío.`);
+    totalSize += file.size;
   }
-  return "";
+  if (totalSize > MAX_UPLOAD_BYTES)
+    return Promise.resolve("El total de imágenes debe ser menor a 50 MB.");
+
+  return Promise.all(files.map(validateImage)).then(
+    (errors) => errors.find((error) => error) || ""
+  );
 }
 
 function ImagePreview({ file }) {
@@ -106,19 +108,20 @@ export default function ProductForm({
     setErrors((current) => ({ ...current, [event.target.name]: "" }));
   }
 
-  async function chooseFiles(event) {
+  function chooseFiles(event) {
     const chosen = Array.from(event.target.files);
     event.target.value = "";
     if (!chosen.length) return;
     const nextFiles = [...files, ...chosen];
     setIsValidatingFiles(true);
-    try {
-      const fileError = await validateProductFiles(nextFiles);
-      setErrors((current) => ({ ...current, files: fileError }));
-      if (!fileError) setFiles(nextFiles);
-    } finally {
-      setIsValidatingFiles(false);
-    }
+    validateProductFiles(nextFiles)
+      .then((fileError) => {
+        setErrors((current) => ({ ...current, files: fileError }));
+        if (!fileError) setFiles(nextFiles);
+      })
+      .finally(() => {
+        setIsValidatingFiles(false);
+      });
   }
 
   function removeFile(index) {
@@ -128,7 +131,7 @@ export default function ProductForm({
     setErrors((current) => ({ ...current, files: "" }));
   }
 
-  async function save(event) {
+  function save(event) {
     event.preventDefault();
     if (isSaving || isValidatingFiles) return;
     const fieldErrors = validateProduct(form);
@@ -137,37 +140,48 @@ export default function ProductForm({
     if (Object.keys(fieldErrors).length > 0) return;
     onSavingChange(true);
     let saved;
-    try {
-      saved = await saveProduct(
-        product?.id,
-        {
-          ...form,
-          name: form.name.trim(),
-          description: form.description.trim(),
-        },
-        files
-      );
-      for (const image of product?.images || []) {
-        if (!existingImages.some((current) => current.id === image.id)) {
-          await deleteProductImage(product.id, image.id);
-        }
-      }
-      if (Number(form.discount) !== Number(product?.discountPercentage || 0)) {
-        await applyDiscount(saved.id, form.discount);
-      }
-      onSaved("Producto guardado correctamente.");
-    } catch (err) {
-      if (saved) {
-        onSaved(
-          `El producto se guardó, pero no se pudieron completar todos los cambios: ${err.message}`,
-          "warning"
+    saveProduct(
+      product?.id,
+      {
+        ...form,
+        name: form.name.trim(),
+        description: form.description.trim(),
+      },
+      files
+    )
+      .then((result) => {
+        saved = result;
+        const removedImages = (product?.images || []).filter(
+          (image) => !existingImages.some((current) => current.id === image.id)
         );
-      } else {
-        toast.error(err.message);
-      }
-    } finally {
-      onSavingChange(false);
-    }
+        let deletion = Promise.resolve();
+        for (const image of removedImages) {
+          deletion = deletion.then(() =>
+            deleteProductImage(product.id, image.id)
+          );
+        }
+        return deletion;
+      })
+      .then(() => {
+        if (Number(form.discount) !== Number(product?.discountPercentage || 0))
+          return applyDiscount(saved.id, form.discount);
+      })
+      .then(() => {
+        onSaved("Producto guardado correctamente.");
+      })
+      .catch((err) => {
+        if (saved) {
+          onSaved(
+            `El producto se guardó, pero no se pudieron completar todos los cambios: ${err.message}`,
+            "warning"
+          );
+        } else {
+          toast.error(err.message);
+        }
+      })
+      .finally(() => {
+        onSavingChange(false);
+      });
   }
 
   const finalPrice = Number(form.price) * (1 - Number(form.discount) / 100);

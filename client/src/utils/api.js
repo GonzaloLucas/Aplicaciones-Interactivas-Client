@@ -4,7 +4,7 @@
 //   getJson(URL_CART, { token })            // endpoints que requieren login
 //
 // Lanza un Error si el servidor responde con un código que no es 2xx.
-export const getJson = async (url, { params, token, signal } = {}) => {
+export const getJson = (url, { params, token, signal } = {}) => {
   // El segundo parámetro permite que la URL sea relativa (por ejemplo "/backend/categories").
   const destino = new URL(url, window.location.origin);
 
@@ -21,11 +21,11 @@ export const getJson = async (url, { params, token, signal } = {}) => {
     headers.Authorization = `Bearer ${token}`;
   }
 
-  const respuesta = await fetch(destino, { headers, signal });
+  return fetch(destino, { headers, signal }).then((respuesta) => {
+    if (!respuesta.ok) {
+      throw new Error(`Error ${respuesta.status} al pedir ${destino.pathname}`);
+    }
 
-  if (!respuesta.ok) {
-    throw new Error(`Error ${respuesta.status} al pedir ${destino.pathname}`);
-  }
-
-  return respuesta.json();
+    return respuesta.json();
+  });
 };
