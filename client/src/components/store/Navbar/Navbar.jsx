@@ -26,22 +26,20 @@ export const Navbar = ({ user, onLogout }) => {
       <BarraBusqueda />
       <BotonCarrito />
 
-      {user ? (
-        <div className="store-navbar__account">
-          <span className="store-navbar__email" title={user.email}>
-            {user.email}
-          </span>
-          <button
-            type="button"
-            className="store-navbar__logout"
-            onClick={cerrarSesion}
-          >
-            Cerrar sesión
-          </button>
-        </div>
-      ) : (
-        <BotonLoginSignup />
-      )}
+      <div className="store-navbar__account">
+        {user ? (
+          <>
+            <span className="store-navbar__email" title={user.email}>
+              {user.email}
+            </span>
+            <button type="button" className="store-navbar__logout" onClick={cerrarSesion}>
+              Cerrar sesión
+            </button>
+          </>
+        ) : (
+          <BotonLoginSignup />
+        )}
+      </div>
     </header>
   );
 };
