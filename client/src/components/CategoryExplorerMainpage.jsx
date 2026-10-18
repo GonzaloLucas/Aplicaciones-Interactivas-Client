@@ -6,6 +6,7 @@ import { getJson } from "../utils/api";
 import { URL_CATEGORIES, URL_PRODUCTS_BY_CATEGORY } from "../utils/endpoints";
 import { base64ToImageSrc } from "../utils/imagen";
 import { ID_SECCION_CATEGORIAS } from "../utils/navegacion";
+import BotonMostrarMas from "./store/BotonMostrarMas/BotonMostrarMas";
 const CANTIDAD_CATEGORIAS = 3;
 
 // Trae la portada de UN producto de la categoría (size=1 para no bajar todos los productos).
@@ -63,6 +64,9 @@ export const CategoryExplorerMainpage = () => {
     };
   }, []);
 
+  const [mostrarMas, setMostrarMas] = useState(false);
+  const categoriasVisibles = mostrarMas ? categorias : categorias.slice(0, 3);
+
   return (
     <section id={ID_SECCION_CATEGORIAS} className="category-explorer-mainpage">
       <SectionHeaderMainpage titulo="Explorar por Categoría" />
@@ -88,7 +92,7 @@ export const CategoryExplorerMainpage = () => {
 
       {categorias.length > 0 && (
         <div className="category-explorer-mainpage-lista">
-          {categorias.map((categoria) => (
+          {categoriasVisibles.map((categoria) => (
             <CategorySquare
               key={categoria.id}
               categoryId={categoria.id}
@@ -98,6 +102,7 @@ export const CategoryExplorerMainpage = () => {
           ))}
         </div>
       )}
+      <BotonMostrarMas mostrarMas={mostrarMas} setMostrarMas={() => setMostrarMas(!mostrarMas)} />
     </section>
   );
 };

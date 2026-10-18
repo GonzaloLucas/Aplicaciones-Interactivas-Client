@@ -8,7 +8,7 @@ import { ID_SECCION_PRODUCTOS } from "../utils/navegacion";
 import BotonMostrarMas from "./store/BotonMostrarMas/BotonMostrarMas";
 
 
-export const ProductExplorerMainpage = () => {
+export const ProductExplorerMainpage = ({productoExcluido}) => {
   const [productos, setProductos] = useState([]);
   const [estado, setEstado] = useState("cargando"); // "cargando" | "listo" | "error"
   const [mostrarMas, setMostrarMas] = useState(false);
@@ -47,7 +47,11 @@ export const ProductExplorerMainpage = () => {
     cargar();
   }, []);
 
-  const productosVisibles = mostrarMas ? productos : productos.slice(0, 6);
+  const productosFiltrados = productoExcluido
+    ? productos.filter((producto) => String(producto.id) !== String(productoExcluido))
+    : productos;
+
+  const productosVisibles = mostrarMas ? productosFiltrados : productosFiltrados.slice(0, 6);
 
   return (
     <section id={ID_SECCION_PRODUCTOS} className="product-explorer-mainpage">
