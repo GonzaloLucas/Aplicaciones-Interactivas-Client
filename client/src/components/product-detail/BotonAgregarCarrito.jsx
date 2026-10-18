@@ -27,19 +27,20 @@ export default function BotonAgregarCarrito({ productId, quantity, stock }) {
         quantity,
       }),
     })
-    
-    .then((response) =>{
-      if (!response.ok) {
-        throw new Error(`No se pudo agregar el producto (${response.status})`);
-      }
-      console.log("Producto agregado al carrito");
-      navigate("/cart");
-    })
-    
-    .catch((error) => {
-    console.error("Error al agregar el producto al carrito:", error);
-  })
-};
+      .then((response) => {
+        if (!response.ok) {
+          throw new Error(
+            `No se pudo agregar el producto (${response.status})`,
+          );
+        }
+        console.log("Producto agregado al carrito");
+        navigate("/cart");
+      })
+
+      .catch((error) => {
+        console.error("Error al agregar el producto al carrito:", error);
+      });
+  };
 
   return (
     <button

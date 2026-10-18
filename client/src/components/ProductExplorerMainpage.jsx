@@ -13,12 +13,8 @@ export const ProductExplorerMainpage = () => {
   useEffect(() => {
     const controller = new AbortController();
 
-    const cargar = async () => {
-      try {
-        // Sin page/size el backend devuelve TODOS los productos:
-        // Page { content: [{ id, name, price, discountPercentage, finalPrice, portadaBase64 }] }
-        const data = await getJson(URL_PRODUCTS, { signal: controller.signal });
-
+    getJson(URL_PRODUCTS, { signal: controller.signal })
+      .then((data) => {
         setProductos(
           (data.content ?? []).map((producto) => ({
             id: producto.id,
@@ -30,15 +26,13 @@ export const ProductExplorerMainpage = () => {
           }))
         );
         setEstado("listo");
-      } catch (error) {
+      })
+      .catch((error) => {
         if (error.name !== "AbortError") {
           console.error("No se pudieron cargar los productos:", error);
           setEstado("error");
         }
-      }
-    };
-
-    cargar();
+      });
     return () => controller.abort();
   }, []);
 

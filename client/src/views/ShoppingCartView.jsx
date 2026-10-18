@@ -1,20 +1,30 @@
-
-
 // La vista solo dibuja,no sabe cómo se suma ni cómo se calcula nada: eso lo hace useCart().
 
-import CartItem from '../components/cart/CartItem';
-import CartSummary from '../components/cart/CartSummary';
-import { useCart } from '../hooks/useCart';
-import './ShoppingCartView.css';
+import CartItem from "../components/cart/CartItem";
+import CartSummary from "../components/cart/CartSummary";
+import { useCart } from "../hooks/useCart";
+import "./ShoppingCartView.css";
 
 const ShoppingCartView = () => {
   // Desempaquetamos lo que devuelve el hook
-  const { items, cargando, error, subtotal, subtotalOriginal, ahorro, sumar, restar, eliminar, finalizarCompra } = useCart();
+  const {
+    items,
+    cargando,
+    error,
+    subtotal,
+    subtotalOriginal,
+    ahorro,
+    sumar,
+    restar,
+    eliminar,
+    finalizarCompra,
+  } = useCart();
 
   // espera a que el back termine y avisa el resultado
-  const handleCheckout = async () => {
-    const orden = await finalizarCompra();
-    if (orden) alert(`¡Compra realizada! Orden #${orden.id}`);
+  const handleCheckout = () => {
+    finalizarCompra().then((orden) => {
+      if (orden) alert(`¡Compra realizada! Orden #${orden.id}`);
+    });
   };
 
   // mientras esperamos la respuesta del back
@@ -39,9 +49,9 @@ const ShoppingCartView = () => {
           <div>
             {items.map((producto) => (
               <CartItem
-                key={producto.productId}   
-                item={producto}     
-                sumar={sumar}      
+                key={producto.productId}
+                item={producto}
+                sumar={sumar}
                 restar={restar}
                 eliminar={eliminar}
               />

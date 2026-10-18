@@ -1,19 +1,22 @@
 // src/hooks/useCart.js
 
-import { useState, useEffect } from 'react';
-import { calcularSubtotal, calcularSubtotalOriginal } from '../utils/cart';
-import { getCart, updateItemQuantity, removeItem, checkout } from '../services/cartService';
+import { useState, useEffect } from "react";
+import { calcularSubtotal, calcularSubtotalOriginal } from "../utils/cart";
+import {
+  getCart,
+  updateItemQuantity,
+  removeItem,
+  checkout,
+} from "../services/cartService";
 
 export const useCart = () => {
-
   const [items, setItems] = useState([]);
   const [cargando, setCargando] = useState(true); // esperando al back
-  const [error, setError] = useState(null);       // mensaje de error o null
+  const [error, setError] = useState(null); // mensaje de error o null
 
   // pide el carrito al back y guarda los productos
-  const cargar = async () => {
-    const datos = await getCart();
-    setItems(datos.items);
+  const cargar = () => {
+    return getCart().then((datos) => setItems(datos.items));
   };
 
   // se ejecuta una sola vez, cuando aparece la pantalla
@@ -25,16 +28,15 @@ export const useCart = () => {
 
   // hace una accion en el back y despues vuelve a pedir el carrito,
   // asi lo que se ve siempre coincide con la base de datos
-  const ejecutar = async (accion) => {
-    try {
-      setError(null);
-      const resultado = await accion();
-      await cargar();
-      return resultado;
-    } catch (e) {
-      setError(e.message);
-      return null;
-    }
+  const ejecutar = (accion) => {
+    setError(null);
+    return Promise.resolve()
+      .then(() => accion())
+      .then((resultado) => cargar().then(() => resultado))
+      .catch((e) => {
+        setError(e.message);
+        return null;
+      });
   };
 
   const sumar = (productId) => {
@@ -44,7 +46,8 @@ export const useCart = () => {
 
   const restar = (productId) => {
     const item = items.find((p) => p.productId === productId);
-    if (item && item.quantity > 1) ejecutar(() => updateItemQuantity(productId, item.quantity - 1));
+    if (item && item.quantity > 1)
+      ejecutar(() => updateItemQuantity(productId, item.quantity - 1));
   };
 
   const eliminar = (productId) => {

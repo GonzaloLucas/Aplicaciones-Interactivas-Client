@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { toast } from "sonner";
 import { Mail, LockKeyhole, ArrowRight } from "lucide-react";
-import { Link, useLocation, useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import AuthLayout from "../../components/auth/AuthLayout/AuthLayout";
 import AuthInput from "../../components/auth/AuthInput/AuthInput";
 import Button from "../../components/common/Button/Button";
@@ -17,7 +17,6 @@ function validate(form) {
 
 export default function Login({ onLogin }) {
   const navigate = useNavigate();
-  const location = useLocation();
   const [form, setForm] = useState({ email: "", password: "" });
   const [errors, setErrors] = useState({});
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -27,29 +26,24 @@ export default function Login({ onLogin }) {
     setErrors((current) => ({ ...current, [event.target.name]: "" }));
   }
 
-  async function submit(event) {
+  function submit(event) {
     event.preventDefault();
     if (isSubmitting) return;
     const fieldErrors = validate(form);
     setErrors(fieldErrors);
     if (Object.keys(fieldErrors).length) return;
     setIsSubmitting(true);
-    try {
-      const user = await onLogin(form.email.trim(), form.password);
-      const requestedPath = location.state?.from;
-      const destination =
-        user.role === "ADMIN"
-          ? typeof requestedPath === "string" &&
-            /^\/admin(?:\/|$)/.test(requestedPath)
-            ? requestedPath
-            : "/admin"
-          : "/";
-      navigate(destination, { replace: true });
-    } catch (err) {
-      toast.error(err.message);
-    } finally {
-      setIsSubmitting(false);
-    }
+    onLogin(form.email.trim(), form.password)
+      .then((user) => {
+        const destination = user.role === "ADMIN" ? "/admin" : "/";
+        navigate(destination, { replace: true });
+      })
+      .catch((err) => {
+        toast.error(err.message);
+      })
+      .finally(() => {
+        setIsSubmitting(false);
+      });
   }
 
   return (

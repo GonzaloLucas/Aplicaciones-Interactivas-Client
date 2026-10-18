@@ -43,21 +43,23 @@ export default function Register({ onRegister }) {
     }));
   }
 
-  async function submit(event) {
+  function submit(event) {
     event.preventDefault();
     if (isSubmitting) return;
     const fieldErrors = validate(form);
     setErrors(fieldErrors);
     if (Object.keys(fieldErrors).length) return;
     setIsSubmitting(true);
-    try {
-      await onRegister(form);
-      navigate("/", { replace: true });
-    } catch (err) {
-      toast.error(err.message);
-    } finally {
-      setIsSubmitting(false);
-    }
+    onRegister(form)
+      .then(() => {
+        navigate("/", { replace: true });
+      })
+      .catch((err) => {
+        toast.error(err.message);
+      })
+      .finally(() => {
+        setIsSubmitting(false);
+      });
   }
 
   return (
