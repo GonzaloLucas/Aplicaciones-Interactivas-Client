@@ -12,10 +12,6 @@ function obtenerArchivoPrimeraImagen(listaImagenes) {
 
   const primeraImagen = listaImagenes[0];
 
-  if (!primeraImagen || !primeraImagen.file) {
-    return null;
-  }
-
   return primeraImagen.file;
 }
 

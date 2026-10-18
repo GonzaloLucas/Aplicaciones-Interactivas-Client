@@ -7,7 +7,7 @@ export default function ImagenChica({ file, onClick }) {
     <button
       className="product-detail-image-thumbnail"
       type="button"
-      onClick={() => onClick(file)}
+      onClick={onClick}
     >
       <img src={imagen} alt="Vista previa del producto" />
     </button>
