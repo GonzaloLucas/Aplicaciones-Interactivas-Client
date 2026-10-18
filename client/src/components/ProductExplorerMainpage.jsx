@@ -11,6 +11,7 @@ import BotonMostrarMas from "./store/BotonMostrarMas/BotonMostrarMas";
 export const ProductExplorerMainpage = () => {
   const [productos, setProductos] = useState([]);
   const [estado, setEstado] = useState("cargando"); // "cargando" | "listo" | "error"
+  const [mostrarMas, setMostrarMas] = useState(false);
 
   useEffect(() => {
 
@@ -46,6 +47,8 @@ export const ProductExplorerMainpage = () => {
     cargar();
   }, []);
 
+  const productosVisibles = mostrarMas ? productos : productos.slice(0, 6);
+
   return (
     <section id={ID_SECCION_PRODUCTOS} className="product-explorer-mainpage">
       <SectionHeaderMainpage titulo="Vea nuestros productos" />
@@ -71,7 +74,7 @@ export const ProductExplorerMainpage = () => {
 
       {productos.length > 0 && (
         <div className="product-explorer-mainpage-lista">
-          {productos.map((producto) => (
+          {productosVisibles.map((producto) => (
             <ProductSquare
               key={producto.id}
               id={producto.id}
@@ -84,7 +87,7 @@ export const ProductExplorerMainpage = () => {
           ))}
         </div>
       )}
-      <BotonMostrarMas />
+      <BotonMostrarMas mostrarMas={mostrarMas} setMostrarMas={() => setMostrarMas(!mostrarMas)} />
     </section>
   );
 };
