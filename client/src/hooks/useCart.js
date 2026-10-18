@@ -11,10 +11,10 @@ export const useCart = () => {
   const [error, setError] = useState(null);       // mensaje de error o null
 
   // pide el carrito al back y guarda los productos
-  const cargar = async () => {
-    const datos = await getCart();
-    setItems(datos.items);
-  };
+  const cargar = () =>
+    getCart().then((datos) => {
+      setItems(datos.items);
+    });
 
   // se ejecuta una sola vez, cuando aparece la pantalla
   useEffect(() => {
@@ -25,16 +25,15 @@ export const useCart = () => {
 
   // hace una accion en el back y despues vuelve a pedir el carrito,
   // asi lo que se ve siempre coincide con la base de datos
-  const ejecutar = async (accion) => {
-    try {
-      setError(null);
-      const resultado = await accion();
-      await cargar();
-      return resultado;
-    } catch (e) {
-      setError(e.message);
-      return null;
-    }
+  const ejecutar = (accion) => {
+    setError(null);
+
+    return accion()
+      .then((resultado) => cargar().then(() => resultado))
+      .catch((e) => {
+        setError(e.message);
+        return null;
+      });
   };
 
   const sumar = (productId) => {

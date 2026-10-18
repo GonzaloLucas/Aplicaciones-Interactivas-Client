@@ -12,9 +12,10 @@ const ShoppingCartView = () => {
   const { items, cargando, error, subtotal, subtotalOriginal, ahorro, sumar, restar, eliminar, finalizarCompra } = useCart();
 
   // espera a que el back termine y avisa el resultado
-  const handleCheckout = async () => {
-    const orden = await finalizarCompra();
-    if (orden) alert(`¡Compra realizada! Orden #${orden.id}`);
+  const handleCheckout = () => {
+    finalizarCompra().then((orden) => {
+      if (orden) alert(`¡Compra realizada! Orden #${orden.id}`);
+    });
   };
 
   // mientras esperamos la respuesta del back
