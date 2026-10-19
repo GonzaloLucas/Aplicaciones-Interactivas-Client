@@ -6,6 +6,7 @@ import AuthLayout from "../../components/auth/AuthLayout/AuthLayout";
 import AuthInput from "../../components/auth/AuthInput/AuthInput";
 import Button from "../../components/common/Button/Button";
 import FormField from "../../components/common/FormField/FormField";
+import { useLocation } from "react-router-dom";
 
 function validate(form) {
   const errors = {};
@@ -20,6 +21,8 @@ export default function Login({ onLogin }) {
   const [form, setForm] = useState({ email: "", password: "" });
   const [errors, setErrors] = useState({});
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const location = useLocation();
+  const from = location.state?.from;
 
   function change(event) {
     setForm({ ...form, [event.target.name]: event.target.value });
@@ -34,8 +37,8 @@ export default function Login({ onLogin }) {
     if (Object.keys(fieldErrors).length) return;
     setIsSubmitting(true);
     onLogin(form.email.trim(), form.password)
-      .then((user) => {
-        const destination = user.role === "ADMIN" ? "/admin" : "/";
+      .then(() => {
+        const destination = from ? from.pathname + (from.search ?? "") : "/";
         navigate(destination, { replace: true });
       })
       .catch((err) => {

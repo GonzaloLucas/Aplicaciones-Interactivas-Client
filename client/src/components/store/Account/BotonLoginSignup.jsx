@@ -1,10 +1,12 @@
 import "./BotonLoginSignup.css";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useLocation } from "react-router-dom";
 
 export const BotonLoginSignup = () => {
   const navigate = useNavigate();
+  const location = useLocation();
+  
   const handleclick = () => {
-    navigate("/login");
+    navigate("/login", { state: { from: location } });
   };
 
   return (
