@@ -14,10 +14,10 @@ export default function Table({
         {
           "table-card": variant === "card",
         },
-        className
+        className,
       )}
     >
-      <div className="table" tabIndex={0}>
+      <div className="table">
         <table>{children}</table>
         {emptyState}
       </div>

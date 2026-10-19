@@ -28,5 +28,11 @@ export default function useAuth() {
     });
   }
 
-  return { user, authenticated: user !== null, login, register, logout };
+  return {
+    user,
+    authenticated: user !== null,
+    login,
+    register,
+    logout,
+  };
 }

@@ -13,6 +13,7 @@ import ProtectedRoute from "./components/auth/ProtectedRoute/ProtectedRoute";
 import ProductDetailView from "./pages/ProductDetail/ProductDetailView";
 import { MainPageView } from "./pages/Home/Home";
 import { ProductSearchView } from "./pages/ProductSearch/ProductSearchView";
+import MyOrders from "./pages/MyOrders/MyOrders";
 import ShoppingCartView from "./views/ShoppingCartView";
 
 export default function App() {
@@ -28,6 +29,12 @@ export default function App() {
             element={<MainPageView user={user} onLogout={logout} />}
           />
           <Route path="/product-detail/:id" element={<ProductDetailView />} />
+          <Route
+            path="/mis-ordenes"
+            element={
+              authenticated ? <MyOrders /> : <Navigate to="/login" replace />
+            }
+          />
           <Route path="/cart" element={<ShoppingCartView />} />
           <Route path="/search" element={<ProductSearchView />} />
         </Route>

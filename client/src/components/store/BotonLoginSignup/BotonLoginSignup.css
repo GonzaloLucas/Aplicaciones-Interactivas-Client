@@ -3,10 +3,11 @@
 }
 
 .LoginSignup-boton {
+  white-space: nowrap;
   padding: 0.5em 1em;
   border: none;
   border-radius: 0.5em;
-  background-color: #EBF5D5;
+  background-color: #ebf5d5;
   color: #2f4f2f;
   font-size: 1em;
   font-weight: 600;

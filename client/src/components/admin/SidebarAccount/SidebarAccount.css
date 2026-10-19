@@ -1,0 +1,50 @@
+.sidebar-account {
+  position: relative;
+}
+.sidebar-account__trigger {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  border: 0;
+  min-height: 57px;
+  padding: 12px;
+  background: #e3eedf;
+  border-radius: 10px;
+  text-align: left;
+  color: #263e29;
+  font-size: 12px;
+  cursor: pointer;
+}
+.sidebar-account__trigger:hover {
+  background: #d8e6cf;
+}
+.sidebar-account__trigger--open {
+  position: relative;
+  z-index: 31;
+}
+.sidebar-account__identity {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.sidebar-account__identity small {
+  display: block;
+  font-size: 10px;
+  margin-top: 4px;
+  color: #6f796b;
+}
+.sidebar-account__chevron {
+  margin-left: auto;
+}
+.sidebar-account__avatar {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 33px;
+  height: 33px;
+  border-radius: 50%;
+  background: #d6e3cc;
+  color: #385b35;
+  font-size: 11px;
+  font-weight: 700;
+}
