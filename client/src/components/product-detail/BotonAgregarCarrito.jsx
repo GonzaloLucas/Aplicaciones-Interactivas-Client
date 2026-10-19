@@ -1,6 +1,6 @@
 import "./BotonAgregarCarrito.css";
 import { useNavigate, useLocation } from "react-router-dom";
-import { URL_CART_ITEMS } from "../../utils/endpoints";
+import { addItem } from "../../services/cartService";
 import { TOKEN_KEY } from "../../config/constants";
 
 export default function BotonAgregarCarrito({ productId, quantity, stock }) {
@@ -15,28 +15,11 @@ export default function BotonAgregarCarrito({ productId, quantity, stock }) {
       return;
     }
 
-    fetch(URL_CART_ITEMS, {
-      method: "POST",
-      headers: {
-        Accept: "application/json",
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${token}`,
-      },
-      body: JSON.stringify({
-        productId,
-        quantity,
-      }),
-    })
-      .then((response) => {
-        if (!response.ok) {
-          throw new Error(
-            `No se pudo agregar el producto (${response.status})`,
-          );
-        }
+    addItem(productId, quantity)
+      .then(() => {
         console.log("Producto agregado al carrito");
         navigate("/cart");
       })
-
       .catch((error) => {
         console.error("Error al agregar el producto al carrito:", error);
       });

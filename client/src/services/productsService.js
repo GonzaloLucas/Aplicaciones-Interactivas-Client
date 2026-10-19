@@ -36,3 +36,9 @@ export function deleteProductImage(productId, imageId) {
     method: "DELETE",
   });
 }
+
+export function getProductsByCategory(categoryId, { page = 0, size = 10 } = {}) {
+  return request(
+    `/products/search/category/${categoryId}?${new URLSearchParams({ page, size })}`
+  );
+}

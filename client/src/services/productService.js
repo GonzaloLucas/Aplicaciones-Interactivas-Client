@@ -1,5 +1,4 @@
-import { getJson } from '../utils/api';
-import { URL_PRODUCTS_SEARCH_ADVANCED } from '../utils/endpoints';
+import { request } from "./api";
 
 export const fetchAdvancedProducts = ({
   page = 1,
@@ -9,30 +8,19 @@ export const fetchAdvancedProducts = ({
   priceRange,
   sortType,
 } = {}) => {
-  const params = {
-    page: Math.max(0, page - 1),
-    size,
+  const params = new URLSearchParams({ page: Math.max(0, page - 1), size });
+
+  const agregar = (clave, valor) => {
+    if (valor !== undefined && valor !== null && valor !== "") {
+      params.set(clave, valor);
+    }
   };
 
-  if (searchTerm) {
-    params.name = searchTerm;
-  }
+  agregar("name", searchTerm);
+  agregar("categoryId", categoryId);
+  agregar("minPrice", priceRange?.min);
+  agregar("maxPrice", priceRange?.max);
+  agregar("sortType", sortType);
 
-  if (categoryId !== null && categoryId !== undefined && categoryId !== '') {
-    params.categoryId = categoryId;
-  }
-
-  if (priceRange?.min !== undefined && priceRange?.min !== null && priceRange?.min !== '') {
-    params.minPrice = priceRange.min;
-  }
-
-  if (priceRange?.max !== undefined && priceRange?.max !== null && priceRange?.max !== '') {
-    params.maxPrice = priceRange.max;
-  }
-
-  if (sortType) {
-    params.sortType = sortType;
-  }
-
-  return getJson(URL_PRODUCTS_SEARCH_ADVANCED, { params });
+  return request(`/products/search/advanced?${params}`);
 };
