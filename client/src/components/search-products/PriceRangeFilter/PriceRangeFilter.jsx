@@ -25,14 +25,16 @@ export const PriceRangeFilter = ({ setPriceRange }) => {
                 <input
                     type="number"
                     placeholder="Mín"
+                    aria-label="Precio mínimo"
                     value={min}
                     onChange={(e) => setMin(e.target.value)}
                     className="price-input"
                 />
-                <span>-</span>
+                <span aria-hidden="true">-</span>
                 <input
                     type="number"
                     placeholder="Máx"
+                    aria-label="Precio máximo"
                     value={max}
                     onChange={(e) => setMax(e.target.value)}
                     className="price-input"

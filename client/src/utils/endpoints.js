@@ -32,6 +32,7 @@ export const URL_PRODUCTS_SEARCH_NAME = `${API_BASE_URL}/products/search/name`; 
 export const URL_PRODUCTS_SEARCH_MAX_PRICE = `${API_BASE_URL}/products/search/max-price`; // ?maxPrice=
 export const URL_PRODUCTS_SEARCH_MIN_PRICE = `${API_BASE_URL}/products/search/min-price`; // ?minPrice=
 export const URL_PRODUCTS_SEARCH_PRICE_RANGE = `${API_BASE_URL}/products/search/price-range`; // ?minPrice=&maxPrice=
+export const URL_PRODUCTS_SEARCH_ADVANCED = `${API_BASE_URL}/products/search/advanced`;
 export const URL_PRODUCTS_BY_CATEGORY = (categoryId) =>
   `${API_BASE_URL}/products/search/category/${categoryId}`;
 

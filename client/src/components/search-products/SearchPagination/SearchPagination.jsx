@@ -1,25 +1,12 @@
 import React from 'react';
+import { getPageNumbers } from '../../../utils/pagination';
 import './SearchPagination.css';
 
 export const SearchPagination = ({ currentPage, totalPages, onPageChange }) => {
-    const getPageNumbers = () => {
-        const pages = [];
-        if (totalPages <= 5) {
-            for (let i = 1; i <= totalPages; i++) pages.push(i);
-        } else {
-            if (currentPage <= 3) {
-                pages.push(1, 2, 3, 4, '...', totalPages);
-            } else if (currentPage >= totalPages - 2) {
-                pages.push(1, '...', totalPages - 3, totalPages - 2, totalPages - 1, totalPages);
-            } else {
-                pages.push(1, '...', currentPage - 1, currentPage, currentPage + 1, '...', totalPages);
-            }
-        }
-        return pages;
-    };
+    const pageNumbers = getPageNumbers(currentPage, totalPages);
 
     return (
-        <div className="search-pagination">
+        <nav className="search-pagination" aria-label="Paginación de catálogo">
             <button
                 disabled={currentPage === 1}
                 onClick={() => onPageChange(currentPage - 1)}
@@ -28,7 +15,7 @@ export const SearchPagination = ({ currentPage, totalPages, onPageChange }) => {
             </button>
 
             <div className="page-numbers">
-                {getPageNumbers().map((item, index) => (
+                {pageNumbers.map((item, index) => (
                     <span
                         key={index}
                         className={`page-item ${item === currentPage ? 'active' : ''} ${item === '...' ? 'dots' : 'clickable'}`}
@@ -45,6 +32,6 @@ export const SearchPagination = ({ currentPage, totalPages, onPageChange }) => {
             >
                 Siguiente
             </button>
-        </div>
+        </nav>
     );
 };
