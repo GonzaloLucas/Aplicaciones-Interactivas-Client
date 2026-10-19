@@ -1,0 +1,17 @@
+.product-detail-gallery {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.product-detail-gallery-empty {
+  display: grid;
+  min-height: 31rem;
+  margin: 0;
+  place-items: center;
+  border-radius: 0.75rem;
+  background: #e6f2e2;
+  color: #526153;
+  font: 600 0.875rem/1.25rem "Plus Jakarta Sans", Arial, sans-serif;
+}

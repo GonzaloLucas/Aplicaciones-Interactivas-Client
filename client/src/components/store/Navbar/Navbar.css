@@ -1,0 +1,80 @@
+.store-navbar {
+  width: 100%;
+  min-height: 4em;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75em;
+  padding: 12px 16px;
+  box-sizing: border-box;
+  background-color: #ffffff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+}
+.store-navbar > a {
+  flex-shrink: 0;
+}
+.store-navbar__navbar-titulo {
+  font-size: 1.25em;
+  font-weight: 700;
+  color: #2f4f2f;
+  white-space: nowrap;
+}
+.store-navbar > .store-search {
+  flex: 1 1 200px;
+  min-width: 0;
+}
+.store-navbar__account {
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  min-width: 0;
+  max-width: 100%;
+}
+.store-navbar__account > * {
+  flex-shrink: 0;
+}
+.store-navbar__account .LoginSignup-boton {
+  white-space: nowrap;
+}
+.store-navbar__email {
+  flex-shrink: 1;
+  max-width: 160px;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 14px;
+  font-weight: 600;
+  color: #2f5d34;
+}
+@media (max-width: 700px) {
+  .store-navbar > .store-search {
+    order: 1;
+    flex-basis: 100%;
+  }
+  .store-navbar__account {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+  .store-navbar__email {
+    max-width: 120px;
+  }
+}
+
+.store-navbar__logout {
+  padding: 0.5em 1em;
+  border: 0.1em solid #2f5d34;
+  border-radius: 0.5em;
+  background-color: #fae4af;
+  color: #2f5d34;
+  font-size: 1em;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.store-navbar__logout:hover {
+  background-color: #2f5d34;
+  color: #fae4af;
+}

@@ -1,0 +1,32 @@
+.product-table table {
+  min-width: 580px;
+}
+.product-table__photo,
+.product-table__photo-placeholder {
+  width: 40px;
+  height: 49px;
+  object-fit: cover;
+  border-radius: 7px;
+}
+.product-table__photo-placeholder {
+  display: grid;
+  place-items: center;
+  background: #f0f4eb;
+  color: #8a9d7b;
+}
+.product-table__discount {
+  background: #eaf2e5;
+  padding: 3px 6px;
+  border-radius: 4px;
+  font-size: 10px;
+}
+.product-table__discount--active {
+  background: #ffe1a1;
+}
+.product-table__old-price {
+  text-decoration: line-through;
+  color: #868b80;
+}
+.product-table__row--selected {
+  background: #f7faf3;
+}

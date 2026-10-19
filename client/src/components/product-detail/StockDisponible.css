@@ -1,0 +1,15 @@
+.product-detail-stock {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: #35663a;
+  font: 600 0.75rem/1rem "Plus Jakarta Sans", Arial, sans-serif;
+}
+
+.product-detail-stock-dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: #4a8750;
+}

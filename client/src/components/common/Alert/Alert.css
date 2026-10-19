@@ -1,0 +1,25 @@
+.alert {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 13px 16px;
+  border-radius: 7px;
+  font-size: 12px;
+  line-height: 1.6;
+  margin: 24px 0 20px;
+  overflow-wrap: anywhere;
+}
+.alert--error {
+  background: #fcece7;
+  color: #96392b;
+}
+.alert button {
+  border: 0;
+  padding: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}

@@ -1,0 +1,177 @@
+.topbar__avatar {
+  display: grid;
+  place-items: center;
+  width: 33px;
+  height: 33px;
+  border-radius: 50%;
+  background: #d6e3cc;
+  color: #385b35;
+  font-size: 11px;
+  font-weight: 700;
+}
+.topbar {
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 0 30px;
+  background: #ffffffd9;
+  border-bottom: 1px solid #e4e9df;
+}
+.topbar__navigation {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+}
+.topbar__sidebar-toggle {
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #64725d;
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+.topbar__sidebar-toggle:hover {
+  background: #edf3e8;
+}
+.topbar__divider {
+  width: 1px;
+  height: 20px;
+  background: #e1e7dc;
+}
+.topbar__breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 12px;
+  min-width: 0;
+}
+.topbar__breadcrumb a {
+  color: #829078;
+  text-decoration: none;
+}
+.topbar__breadcrumb a:hover {
+  color: #31532b;
+}
+.topbar__breadcrumb > span:first-of-type {
+  color: #adb6a5;
+  font-size: 17px;
+}
+.topbar__current-page {
+  color: #35482d;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.topbar__account {
+  position: relative;
+}
+.topbar__account-trigger {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: #65715c;
+  padding: 5px;
+  cursor: pointer;
+  font-size: 11px;
+}
+.topbar__account-trigger:hover {
+  background: #edf3e8;
+}
+.topbar__account-options {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 10;
+  width: 210px;
+  padding: 5px;
+  background: white;
+  border: 1px solid #e4e9df;
+  border-radius: 8px;
+  box-shadow: 0 8px 24px #26362015;
+}
+.topbar__account-caption {
+  padding: 10px;
+  border-bottom: 1px solid #edf0e9;
+  margin-bottom: 4px;
+}
+.topbar__account-caption strong {
+  display: block;
+  color: #35482d;
+  font-size: 12px;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+.topbar__account-caption small {
+  display: block;
+  color: #8b967f;
+  font-size: 10px;
+  margin-top: 5px;
+}
+.topbar__account-options button {
+  display: block;
+  width: 100%;
+  padding: 10px;
+  text-align: left;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: #4b5a41;
+  font-size: 12px;
+  text-decoration: none;
+  cursor: pointer;
+}
+.topbar__account-options button:hover {
+  background: #edf3e8;
+}
+.topbar__sidebar-toggle,
+.topbar__divider,
+.topbar__account {
+  flex-shrink: 0;
+}
+@media (max-width: 700px) {
+  .topbar {
+    padding: 0 16px;
+    height: 56px;
+  }
+  .topbar__navigation {
+    gap: 10px;
+  }
+  .topbar__breadcrumb {
+    gap: 8px;
+    font-size: 11px;
+  }
+  .topbar__sidebar-toggle,
+  .topbar__account-trigger {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
+@media (max-width: 400px) {
+  .topbar__breadcrumb a,
+  .topbar__breadcrumb > span:first-of-type {
+    display: none;
+  }
+}
+
+.topbar__account-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 9;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: default;
+}
+.topbar__account-trigger--open {
+  position: relative;
+  z-index: 10;
+}

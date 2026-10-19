@@ -1,0 +1,159 @@
+.product-form__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 7px;
+  flex-wrap: wrap;
+}
+.product-form {
+  padding: 24px;
+}
+.product-form__heading {
+  border-bottom: 1px solid #e6eddf;
+  padding-bottom: 20px;
+  margin-bottom: 20px;
+  color: #2c502a;
+  padding-right: 36px;
+}
+.product-form__heading h2 {
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.4;
+  margin: 0;
+}
+.product-form form {
+  display: grid;
+  gap: 17px;
+}
+.product-form__price-box {
+  background: #edf5e7;
+  border-radius: 10px;
+  padding: 15px;
+}
+.product-form__price-fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.2fr);
+  align-items: start;
+  gap: 6px;
+}
+.product-form__price-fields .form-field {
+  font-size: 9px;
+}
+.product-form__price-fields .input {
+  background: white;
+  padding: 10px 7px;
+  font-weight: 600;
+}
+.product-form__price-fields output {
+  background: #e0ecda;
+  border-radius: 7px;
+  padding: 12px 5px;
+  color: #31562b;
+  font-size: 11px;
+  font-weight: 700;
+}
+.product-form__price-box > small {
+  display: block;
+  text-align: right;
+  color: #927325;
+  font-size: 9px;
+  margin-top: 14px;
+}
+.product-form__upload-box {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 7px;
+  background: #f1f6ec;
+  border: 1px dashed #aabb9e;
+  border-radius: 10px;
+  padding: 23px 10px;
+  color: #748669;
+  text-align: center;
+  cursor: pointer;
+}
+.product-form__upload-box small {
+  font-size: 9px;
+}
+.product-form__upload-box input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+.product-form__gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
+  gap: 12px;
+}
+.product-form__thumbnail {
+  position: relative;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+.product-form__thumbnail img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid #e6eddf;
+}
+.product-form__thumbnail small {
+  width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: center;
+  color: #7a866e;
+  font-size: 10px;
+}
+.product-form__image-notice {
+  margin: 0;
+  font-size: 11px;
+  color: #7a866e;
+}
+@media (max-width: 700px) {
+  .product-form {
+    padding: 20px;
+  }
+  .product-form__actions > .button {
+    flex: 1 1 120px;
+  }
+}
+@media (max-width: 480px) {
+  .product-form__price-fields {
+    grid-template-columns: 1fr;
+  }
+}
+
+.product-form__remove-image {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  width: 28px;
+  height: 28px;
+  min-width: 28px;
+  min-height: 28px;
+  padding: 0;
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 1px 5px #0003;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .product-form__remove-image {
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 150ms ease;
+  }
+  .product-form__thumbnail:hover .product-form__remove-image,
+  .product-form__thumbnail:focus-within .product-form__remove-image {
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
