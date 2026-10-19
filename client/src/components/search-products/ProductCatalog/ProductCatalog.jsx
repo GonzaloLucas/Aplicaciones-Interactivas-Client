@@ -1,67 +1,50 @@
 import React, { useState, useEffect } from 'react';
-import { ProductCard } from '../ProductCard/ProductCard';
+import { ProductGrid } from '../ProductGrid/ProductGrid';
 import { SearchPagination } from '../SearchPagination/SearchPagination';
 import { SortDropdown } from '../SortDropdown/SortDropdown';
+import { fetchAdvancedProducts } from '../../../services/productService';
 import './ProductCatalog.css';
 
 export const ProductCatalog = ({ selectedCategory, priceRange, currentPage, setCurrentPage, searchTerm }) => {
     const [products, setProducts] = useState([]);
     const [totalPages, setTotalPages] = useState(1);
     const [currentSort, setCurrentSort] = useState('');
+    const [isLoading, setIsLoading] = useState(false);
     const itemsPerPage = 9;
 
     useEffect(() => {
+        setIsLoading(true);
 
-        const baseUrl = 'http://localhost:4002/products/search/advanced';
-        let url = `${baseUrl}?page=${currentPage - 1}&size=${itemsPerPage}`;
-
-        // Agregamos los parámetros dinámicamente solo si el usuario los seleccionó
-        if (searchTerm) {
-            url += `&name=${encodeURIComponent(searchTerm)}`;
-        }
-        if (selectedCategory) {
-            url += `&categoryId=${selectedCategory}`;
-        }
-        if (priceRange.min !== '') {
-            url += `&minPrice=${priceRange.min}`;
-        }
-        if (priceRange.max !== '') {
-            url += `&maxPrice=${priceRange.max}`;
-        }
-        if (currentSort) {
-            url += `&sortType=${currentSort}`;
-        }
-
-
-        fetch(url)
-            .then((response) => response.json()) // Parseamos la respuesta a JSON
+        fetchAdvancedProducts({
+            page: currentPage,
+            size: itemsPerPage,
+            searchTerm,
+            categoryId: selectedCategory,
+            priceRange,
+            sortType: currentSort,
+        })
             .then((data) => {
                 setProducts(data.content || []);
                 setTotalPages(data.totalPages || 1);
             })
-            .catch((error) => console.error('Error al cargar productos', error));
+            .catch((error) => console.error('Error al cargar productos', error))
+            .finally(() => setIsLoading(false));
 
     }, [selectedCategory, priceRange, currentPage, currentSort, searchTerm]);
+
+    const handleSortChange = (sortId) => {
+        setCurrentSort(sortId);
+        setCurrentPage(1); // Siempre volvemos a la página 1 al ordenar
+    };
 
     return (
         <section className="product-catalog-section">
             <SortDropdown
                 currentSort={currentSort}
-                onSortChange={(sortId) => {
-                    setCurrentSort(sortId);
-                    setCurrentPage(1); // Siempre volvemos a la página 1 al ordenar
-                }}
+                onSortChange={handleSortChange}
             />
 
-            <div className="product-grid">
-                {products.length === 0 ? (
-                    <p className="catalog-empty-msg">No se encontraron productos con estos filtros.</p>
-                ) : (
-                    products.map((prod) => (
-                        <ProductCard key={prod.id} product={prod} />
-                    ))
-                )}
-            </div>
+            <ProductGrid products={products} isLoading={isLoading} />
 
             {totalPages > 1 && (
                 <SearchPagination

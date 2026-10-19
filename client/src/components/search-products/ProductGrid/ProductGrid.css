@@ -1,0 +1,27 @@
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.875em;
+    margin-bottom: 3.125em;
+}
+
+@media (max-width: 68.75em) {
+    .product-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 37.5em) {
+    .product-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.catalog-empty-msg,
+.catalog-loading-msg {
+    font-size: 1.1em;
+    color: #58604f;
+    text-align: center;
+    padding: 3em 1em;
+    grid-column: 1 / -1;
+}
