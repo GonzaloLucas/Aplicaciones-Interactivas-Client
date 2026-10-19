@@ -9,12 +9,23 @@
   scroll-margin-top: 5em; /* deja lugar al navbar cuando se baja hasta esta sección */
 }
 
-/* Tantas columnas como entren (mínimo 16em cada una), todas del mismo ancho.
-   min(16em, 100%) evita que se desborde en pantallas muy angostas. */
+/* Seis columnas en pantallas grandes; se reducen en pantallas pequeñas. */
 .product-explorer-mainpage-lista {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(16em, 100%), 1fr));
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 1em;
+}
+
+@media (max-width: 64em) {
+  .product-explorer-mainpage-lista {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 40em) {
+  .product-explorer-mainpage-lista {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 .product-explorer-mainpage-mensaje {

@@ -7,6 +7,7 @@ import AuthLayout from "../../components/auth/AuthLayout/AuthLayout";
 import AuthInput from "../../components/auth/AuthInput/AuthInput";
 import Button from "../../components/common/Button/Button";
 import FormField from "../../components/common/FormField/FormField";
+import { useLocation } from "react-router-dom";
 
 function validate(form) {
   const errors = {};
@@ -32,6 +33,8 @@ export default function Register({ onRegister }) {
   });
   const [errors, setErrors] = useState({});
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const location = useLocation();
+  const from = location.state?.from;
 
   function change(event) {
     const { name, value } = event.target;
@@ -52,7 +55,8 @@ export default function Register({ onRegister }) {
     setIsSubmitting(true);
     onRegister(form)
       .then(() => {
-        navigate("/", { replace: true });
+        const destination = from ? from.pathname + (from.search ?? "") : "/";
+        navigate(destination, { replace: true });
       })
       .catch((err) => {
         toast.error(err.message);

@@ -40,23 +40,11 @@ export default function App() {
         </Route>
         <Route
           path="/login"
-          element={
-            authenticated ? (
-              <Navigate to={user.role === "ADMIN" ? "/admin" : "/"} replace />
-            ) : (
-              <Login onLogin={login} />
-            )
-          }
+          element={<Login onLogin={login} />}
         />
         <Route
           path="/register"
-          element={
-            authenticated ? (
-              <Navigate to={user.role === "ADMIN" ? "/admin" : "/"} replace />
-            ) : (
-              <Register onRegister={register} />
-            )
-          }
+          element={<Register onRegister={register} />}
         />
         <Route
           path="/admin"
