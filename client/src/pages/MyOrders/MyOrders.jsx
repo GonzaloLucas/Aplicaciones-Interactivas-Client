@@ -1,0 +1,81 @@
+import "./MyOrders.css";
+import { Link } from "react-router-dom";
+import useFetch from "../../hooks/useFetch";
+import { getMyOrders } from "../../services/ordersService";
+import { money } from "../../utils/formatters";
+import { orderDate, orderStatus } from "../../utils/orderFormat";
+import Loader from "../../components/common/Loader/Loader";
+import Alert from "../../components/common/Alert/Alert";
+import RefreshButton from "../../components/common/RefreshButton/RefreshButton";
+import Table from "../../components/common/Table/Table";
+
+export default function MyOrders() {
+  const { data, loading, error, reload } = useFetch(getMyOrders);
+  const orders = data || [];
+
+  return (
+    <main className="my-orders">
+      <div className="my-orders__heading">
+        <div>
+          <h1>Mis órdenes</h1>
+          <p>Consultá el detalle y el estado de tus compras.</p>
+        </div>
+        <RefreshButton
+          onClick={reload}
+          loading={loading}
+          label="Actualizar mis órdenes"
+        />
+      </div>
+      {error && (
+        <Alert onRetry={reload} disabled={loading}>
+          {error}
+        </Alert>
+      )}
+      {loading ? (
+        <Loader text="Cargando tus órdenes…" />
+      ) : (
+        !error &&
+        (orders.length ? (
+          orders.map((order) => (
+            <details className="my-orders__order" key={order.id}>
+              <summary>
+                <strong>Orden #{order.id}</strong>
+                <span>{orderDate(order.createdAt)}</span>
+                <span>{orderStatus(order.status)}</span>
+                <strong>{money(order.total)}</strong>
+              </summary>
+              <Table variant="plain">
+                <thead>
+                  <tr>
+                    <th>PRODUCTO</th>
+                    <th>CANTIDAD</th>
+                    <th>PRECIO</th>
+                    <th>SUBTOTAL</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {(order.details || []).map((item, index) => (
+                    <tr key={index}>
+                      <td>{item.productName}</td>
+                      <td>{item.quantity}</td>
+                      <td>{money(item.unitPrice)}</td>
+                      <td>{money(item.subtotal)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </Table>
+              {!order.details?.length && (
+                <p>Esta orden no tiene artículos registrados.</p>
+              )}
+            </details>
+          ))
+        ) : (
+          <div className="my-orders__empty">
+            <p>Todavía no tenés órdenes.</p>
+            <Link to="/">Ir a la tienda</Link>
+          </div>
+        ))
+      )}
+    </main>
+  );
+}

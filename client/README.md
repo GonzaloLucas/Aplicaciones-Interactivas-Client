@@ -69,9 +69,9 @@ El formulario de `/login` envía el correo y la contraseña a `/api/v1/auth/auth
 - Sin sesión, entrar a `/admin` lleva al login.
 - Cerrar sesión elimina los datos guardados y vuelve a la tienda.
 
-El token y los datos de la sesión se guardan en `localStorage`. Sus claves están en `config/constants.js`. La API sigue validando el token y los permisos en cada operación.
+El token y el usuario se guardan en `localStorage` con las claves `bambu-token` y `bambu-user`. El usuario completo se obtiene desde `/api/v1/auth/me` después del login o registro y se restaura al recargar. Sus claves están en `config/constants.js`. La API sigue validando el token y los permisos en cada operación.
 
-La API actual devuelve el token sin el rol. Por eso, después del login se hace una consulta a `/users?page=0&size=1`: si permite el acceso, la cuenta es ADMIN; si responde 403, es USER. Cuando el backend devuelva el rol en el login, esta comprobación puede eliminarse.
+El login y el registro devuelven solo `access_token`. Después se consulta `GET /api/v1/auth/me` con el token para obtener el rol de la cuenta autenticada. Este endpoint requiere sesión y devuelve `id`, `email`, `firstName`, `lastName` y `role`, sin contraseña ni hash. El frontend usa el rol para navegar; el backend controla los permisos reales.
 
 El registro usa `/api/v1/auth/register` con nombre, apellido, correo y contraseña. La API crea cuentas USER y devuelve un token para iniciar la sesión automáticamente. El formulario comprueba que la contraseña tenga al menos 8 caracteres y coincida con su confirmación.
 
