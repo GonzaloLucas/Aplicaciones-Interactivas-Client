@@ -101,7 +101,9 @@ export const CategoryExplorerMainpage = () => {
           ))}
         </div>
       )}
-      <BotonMostrarMas mostrarMas={mostrarMas} setMostrarMas={() => setMostrarMas(!mostrarMas)} />
+      {categorias.length > CANTIDAD_CATEGORIAS_INICIALES && (
+        <BotonMostrarMas mostrarMas={mostrarMas} setMostrarMas={() => setMostrarMas(!mostrarMas)} />
+      )}
     </section>
   );
 };

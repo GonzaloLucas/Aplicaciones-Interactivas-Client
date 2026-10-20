@@ -87,7 +87,9 @@ export const ProductExplorerMainpage = ({productoExcluido}) => {
           ))}
         </div>
       )}
-      <BotonMostrarMas mostrarMas={mostrarMas} setMostrarMas={() => setMostrarMas(!mostrarMas)} />
+      {productosFiltrados.length > 6 && (
+        <BotonMostrarMas mostrarMas={mostrarMas} setMostrarMas={() => setMostrarMas(!mostrarMas)} />
+      )}
     </section>
   );
 };
