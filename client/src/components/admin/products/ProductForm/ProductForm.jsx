@@ -17,6 +17,15 @@ import {
 } from "../../../../services/productsService";
 
 function validateImage(file) {
+  if (!["image/png", "image/jpeg", "image/webp"].includes(file.type))
+    return Promise.resolve(`${file.name}: elegí una imagen PNG, JPG o WEBP.`);
+  if (!file.size)
+    return Promise.resolve(`${file.name}: el archivo está vacío.`);
+  if (file.size > MAX_UPLOAD_BYTES)
+    return Promise.resolve(
+      `${file.name}: la imagen supera el límite de 50 MB.`
+    );
+
   const url = URL.createObjectURL(file);
   const image = new Image();
   image.src = url;
@@ -26,23 +35,6 @@ function validateImage(file) {
     .then(() => "")
     .catch(() => `${file.name}: la imagen está dañada o no es válida.`)
     .finally(() => URL.revokeObjectURL(url));
-}
-
-function validateProductFiles(files) {
-  let totalSize = 0;
-  for (const file of files) {
-    if (!["image/png", "image/jpeg", "image/webp"].includes(file.type))
-      return Promise.resolve(`${file.name}: elegí una imagen PNG, JPG o WEBP.`);
-    if (!file.size)
-      return Promise.resolve(`${file.name}: el archivo está vacío.`);
-    totalSize += file.size;
-  }
-  if (totalSize > MAX_UPLOAD_BYTES)
-    return Promise.resolve("El total de imágenes debe ser menor a 50 MB.");
-
-  return Promise.all(files.map(validateImage)).then(
-    (errors) => errors.find((error) => error) || ""
-  );
 }
 
 function ImagePreview({ file }) {
@@ -112,12 +104,26 @@ export default function ProductForm({
     const chosen = Array.from(event.target.files);
     event.target.value = "";
     if (!chosen.length) return;
-    const nextFiles = [...files, ...chosen];
+
     setIsValidatingFiles(true);
-    validateProductFiles(nextFiles)
-      .then((fileError) => {
-        setErrors((current) => ({ ...current, files: fileError }));
-        if (!fileError) setFiles(nextFiles);
+
+    Promise.all(chosen.map(validateImage))
+      .then((messages) => {
+        const validFiles = chosen.filter((file, index) => !messages[index]);
+        const nextFiles = [...files, ...validFiles];
+        const totalSize = nextFiles.reduce(
+          (total, file) => total + file.size,
+          0
+        );
+        let error = messages.filter(Boolean).join(" ");
+
+        if (totalSize > MAX_UPLOAD_BYTES) {
+          error += " El total de imágenes debe ser menor a 50 MB.";
+        } else {
+          setFiles(nextFiles);
+        }
+
+        setErrors((current) => ({ ...current, files: error.trim() }));
       })
       .finally(() => {
         setIsValidatingFiles(false);
@@ -135,8 +141,7 @@ export default function ProductForm({
     event.preventDefault();
     if (isSaving || isValidatingFiles) return;
     const fieldErrors = validateProduct(form);
-    if (errors.files) fieldErrors.files = errors.files;
-    setErrors(fieldErrors);
+    setErrors({ ...fieldErrors, files: errors.files });
     if (Object.keys(fieldErrors).length > 0) return;
     onSavingChange(true);
     let saved;

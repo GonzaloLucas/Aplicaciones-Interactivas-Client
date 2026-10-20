@@ -6,7 +6,7 @@ import SidebarAccount from "../SidebarAccount/SidebarAccount";
 import { adminNavigation } from "../../../config/adminNavigation";
 import logoBambu from "../../../assets/logobambu.png";
 
-export default function Sidebar({ user, onLogout, onClose }) {
+export default function Sidebar({ user, onLogout, onClose, onNavigate }) {
   return (
     <aside className="sidebar">
       {onClose && (
@@ -14,7 +14,7 @@ export default function Sidebar({ user, onLogout, onClose }) {
           ×
         </button>
       )}
-      <NavLink to="/admin" className="sidebar__brand">
+      <NavLink to="/admin" className="sidebar__brand" onClick={onNavigate}>
         <img src={logoBambu} alt="logoBambu" />
         <span>
           Bambú <b>Market</b>
@@ -26,6 +26,7 @@ export default function Sidebar({ user, onLogout, onClose }) {
           <NavLink
             key={path}
             to={path}
+            onClick={onNavigate}
             end
             className={({ isActive }) =>
               clsx("sidebar__link", { "sidebar__link--active": isActive })
@@ -39,6 +40,7 @@ export default function Sidebar({ user, onLogout, onClose }) {
       <a
         className="sidebar__store-link"
         href="/"
+        onClick={onNavigate}
         target="_blank"
         rel="noopener noreferrer"
       >
