@@ -3,16 +3,18 @@
 import CartItem from "../components/cart/CartItem";
 import CartSummary from "../components/cart/CartSummary";
 import { useCart } from "../hooks/useCart";
+import { useNavigate } from "react-router-dom";
 import "./ShoppingCartView.css";
+
 
 const ShoppingCartView = () => {
   // Desempaquetamos lo que devuelve el hook
   const { items, cargando, error, subtotal, subtotalOriginal, ahorro, sumar, restar, eliminar, finalizarCompra } = useCart();
+  const navigate = useNavigate();
 
-  // espera a que el back termine y avisa el resultado
   const handleCheckout = () => {
     finalizarCompra().then((orden) => {
-      if (orden) alert(`¡Compra realizada! Orden #${orden.id}`);
+      if (orden) navigate(`/orden-confirmada/${orden.id}`, { state: { orden } });
     });
   };
 
