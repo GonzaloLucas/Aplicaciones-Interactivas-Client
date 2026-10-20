@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react';
 import { calcularSubtotal, calcularSubtotalOriginal } from '../utils/cart';
 import { getCart, updateItemQuantity, removeItem, checkout } from '../services/cartService';
+import { TOKEN_KEY } from '../config/constants';
 
 export const useCart = () => {
   const [items, setItems] = useState([]);
@@ -18,7 +19,13 @@ export const useCart = () => {
   // se ejecuta una sola vez, cuando aparece la pantalla
   useEffect(() => {
     cargar()
-      .catch((e) => setError(e.message))
+      .catch((e) =>
+        setError(
+          localStorage.getItem(TOKEN_KEY)
+            ? e.message
+            : 'Tenés que iniciar sesión para ver tu carrito.'
+        )
+      )
       .finally(() => setCargando(false));
   }, []);
 

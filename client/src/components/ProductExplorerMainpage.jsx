@@ -2,7 +2,7 @@ import "./product-explorer-mainpage.css";
 import { useEffect, useState } from "react";
 import { SectionHeaderMainpage } from "./section-header-mainpage";
 import { ProductSquare } from "./ProductSquare";
-import { URL_PRODUCTS } from "../utils/endpoints";
+import { getProducts } from "../services/productsService";
 import { base64ToImageSrc } from "../utils/imagen";
 import { ID_SECCION_PRODUCTOS } from "../utils/navegacion";
 import BotonMostrarMas from "./store/BotonMostrarMas/BotonMostrarMas";
@@ -14,20 +14,14 @@ export const ProductExplorerMainpage = ({productoExcluido}) => {
   const [mostrarMas, setMostrarMas] = useState(false);
 
   useEffect(() => {
+    // Indica si el componente sigue montado; evita actualizar el estado después de desmontarse.
+    let activo = true;
 
-    const cargar = () => {
-        fetch(URL_PRODUCTS)
-
-        .then((response) => {
-          if (!response.ok) {
-            throw new Error(`No se pudieron cargar los productos (${response.status})`);
-          }
-          return response.json();
-        })
-
-        .then((data) => {
+    getProducts()
+      .then((data) => {
+        if (!activo) return;
         setProductos(
-          (data.content ?? []).map((producto) => ({
+          data.map((producto) => ({
             id: producto.id,
             nombre: producto.name,
             precio: producto.price,
@@ -39,12 +33,14 @@ export const ProductExplorerMainpage = ({productoExcluido}) => {
         setEstado("listo");
       })
       .catch((error) => {
-          console.error("No se pudieron cargar los productos:", error);
-          setEstado("error");
+        if (!activo) return;
+        console.error("No se pudieron cargar los productos:", error);
+        setEstado("error");
       });
-    };
 
-    cargar();
+    return () => {
+      activo = false;
+    };
   }, []);
 
   const productosFiltrados = productoExcluido
@@ -91,7 +87,9 @@ export const ProductExplorerMainpage = ({productoExcluido}) => {
           ))}
         </div>
       )}
-      <BotonMostrarMas mostrarMas={mostrarMas} setMostrarMas={() => setMostrarMas(!mostrarMas)} />
+      {productosFiltrados.length > 6 && (
+        <BotonMostrarMas mostrarMas={mostrarMas} setMostrarMas={() => setMostrarMas(!mostrarMas)} />
+      )}
     </section>
   );
 };

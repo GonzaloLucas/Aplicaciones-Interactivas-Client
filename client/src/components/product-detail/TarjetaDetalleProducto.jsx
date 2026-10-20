@@ -1,7 +1,7 @@
 import "./TarjetaDetalleProducto.css";
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
-import { URL_PRODUCT_BY_ID } from "../../utils/endpoints";
+import { getProduct } from "../../services/productsService";
 import GaleriaDetalle from "./GaleriaDetalle";
 import DescripcionProducto from "./DescripcionProducto";
 import PrecioProducto from "./PrecioProducto";
@@ -16,14 +16,19 @@ export default function TarjetaDetalleProducto() {
   const [cantidad, setCantidad] = useState(1);
 
   useEffect(() => {
-    fetch(URL_PRODUCT_BY_ID(id))
-      .then((response) => response.json())
+    let activo = true;
+
+    getProduct(id)
       .then((data) => {
-        setProductoSeleccionado(data);
+        if (activo) setProductoSeleccionado(data);
       })
       .catch((error) => {
         console.error("Error al cargar el producto:", error);
       });
+
+    return () => {
+      activo = false;
+    };
   }, [id]);
 
   if (!productoSeleccionado) {

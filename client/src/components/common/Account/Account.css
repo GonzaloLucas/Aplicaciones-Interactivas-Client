@@ -1,0 +1,33 @@
+.account {
+  position: relative;
+  flex-shrink: 0;
+}
+.account__trigger {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  cursor: pointer;
+}
+.account__trigger:hover {
+  background: #edf3e8;
+}
+.account__trigger--open {
+  position: relative;
+  z-index: 31;
+}
+.account__avatar {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 33px;
+  height: 33px;
+  border-radius: 50%;
+  background: #d6e3cc;
+  color: #385b35;
+  font-size: 11px;
+  font-weight: 700;
+}

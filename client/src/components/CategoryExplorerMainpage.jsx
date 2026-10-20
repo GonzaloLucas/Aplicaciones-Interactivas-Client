@@ -2,8 +2,8 @@ import "./category-explorer-mainpage.css";
 import { useEffect, useState } from "react";
 import { SectionHeaderMainpage } from "./section-header-mainpage";
 import { CategorySquare } from "./CategorySquare";
-import { getJson } from "../utils/api";
-import { URL_CATEGORIES, URL_PRODUCTS_BY_CATEGORY } from "../utils/endpoints";
+import { getCategories } from "../services/categoriesService";
+import { getProductsByCategory } from "../services/productsService";
 import { base64ToImageSrc } from "../utils/imagen";
 import { ID_SECCION_CATEGORIAS } from "../utils/navegacion";
 import BotonMostrarMas from "./store/BotonMostrarMas/BotonMostrarMas";
@@ -13,9 +13,7 @@ const CANTIDAD_CATEGORIAS_INICIALES = 3;
 // Trae la portada de UN producto de la categoría (size=1 para no bajar todos los productos).
 // Si la categoría no tiene productos, el backend responde { message: "..." } sin "content".
 const obtenerPortada = (categoriaId) =>
-  getJson(URL_PRODUCTS_BY_CATEGORY(categoriaId), {
-    params: { page: 0, size: 1 },
-  })
+  getProductsByCategory(categoriaId, { page: 0, size: 1 })
     .then((data) => base64ToImageSrc(data?.content?.[0]?.portadaBase64))
     .catch(() => null);
 
@@ -27,16 +25,15 @@ export const CategoryExplorerMainpage = () => {
     // Indica si el componente sigue montado; evita actualizar el estado después de desmontarse.
     let activo = true;
 
-    fetch(URL_CATEGORIES)
-      .then((response) => response.json())
+    getCategories()
       .then((data) => {
         if (!activo) return;
 
-        const lista = (data.content ?? []).map((categoria) => ({
-          id: categoria.id,
-          nombre: categoria.name,
-          imagen: null,
-        }));
+      const lista = data.map((categoria) => ({
+        id: categoria.id,
+        nombre: categoria.name,
+        imagen: null,
+      }));
 
         // Primero se muestran las tarjetas y después cada imagen aparece cuando llega.
         setCategorias(lista);
@@ -104,7 +101,9 @@ export const CategoryExplorerMainpage = () => {
           ))}
         </div>
       )}
-      <BotonMostrarMas mostrarMas={mostrarMas} setMostrarMas={() => setMostrarMas(!mostrarMas)} />
+      {categorias.length > CANTIDAD_CATEGORIAS_INICIALES && (
+        <BotonMostrarMas mostrarMas={mostrarMas} setMostrarMas={() => setMostrarMas(!mostrarMas)} />
+      )}
     </section>
   );
 };

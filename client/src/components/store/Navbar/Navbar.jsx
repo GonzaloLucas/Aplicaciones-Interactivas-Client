@@ -5,7 +5,8 @@ import { BotonCategorias } from "../Categorias/Categorias";
 import { BotonProductos } from "../BotonProductos/BotonProductos";
 import { BarraBusqueda } from "../BarraBusqueda/BarraBusqueda";
 import { BotonCarrito } from "../Carrito/BotonCarrito";
-import { BotonLoginSignup } from "../Account/BotonLoginSignup";
+import Account from "../../common/Account/Account";
+import { BotonLoginSignup } from "../BotonLoginSignup/BotonLoginSignup";
 
 export const Navbar = ({ user, onLogout }) => {
   const navigate = useNavigate();
@@ -24,18 +25,18 @@ export const Navbar = ({ user, onLogout }) => {
       <BotonCategorias />
       <BotonProductos />
       <BarraBusqueda />
-      <BotonCarrito />
-
-      <div className="store-navbar__account">
+      <div className="store-navbar__actions">
+        <BotonCarrito />
+        {user && (
+          <Link
+            to={user.role === "ADMIN" ? "/admin" : "/mis-ordenes"}
+            className="store-navbar__account-link"
+          >
+            {user.role === "ADMIN" ? "Administración" : "Mis órdenes"}
+          </Link>
+        )}
         {user ? (
-          <>
-            <span className="store-navbar__email" title={user.email}>
-              {user.email}
-            </span>
-            <button type="button" className="store-navbar__logout" onClick={cerrarSesion}>
-              Cerrar sesión
-            </button>
-          </>
+          <Account user={user} onLogout={cerrarSesion} />
         ) : (
           <BotonLoginSignup />
         )}

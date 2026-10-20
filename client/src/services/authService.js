@@ -13,6 +13,42 @@ export function getUser() {
   return null;
 }
 
+function loadAuthenticatedUser(token) {
+  return fetch(`${API_URL}/api/v1/auth/me`, {
+    headers: { Authorization: `Bearer ${token}` },
+  })
+    .catch(() => {
+      throw new Error("No se pudo conectar con la API.");
+    })
+    .then((response) => {
+      if (response.status === 401) {
+        if (localStorage.getItem(TOKEN_KEY) === token) logout();
+        return null;
+      }
+      if (!response.ok)
+        throw new Error("No se pudieron obtener los datos de la cuenta.");
+      return response.json();
+    })
+    .then((user) => {
+      if (
+        user &&
+        (!user.id || !user.email || !["ADMIN", "USER"].includes(user.role))
+      )
+        throw new Error("La API no devolvió un usuario válido.");
+      return user;
+    });
+}
+
+function startSession(token) {
+  return loadAuthenticatedUser(token).then((user) => {
+    if (!user)
+      throw new Error("La sesión no es válida. Volvé a iniciar sesión.");
+    localStorage.setItem(TOKEN_KEY, token);
+    localStorage.setItem(USER_KEY, JSON.stringify(user));
+    return user;
+  });
+}
+
 export function login(email, password) {
   return fetch(`${API_URL}/api/v1/auth/authenticate`, {
     method: "POST",
@@ -32,25 +68,7 @@ export function login(email, password) {
     .then((data) => {
       if (!data.access_token)
         throw new Error("La API no devolvió un token de acceso.");
-      // TODO: obtener el rol desde un endpoint /me cuando esté disponible.
-      return fetch(`${API_URL}/users?page=0&size=1`, {
-        headers: { Authorization: `Bearer ${data.access_token}` },
-      })
-        .catch(() => {
-          throw new Error(
-            "No se pudieron comprobar los permisos. Intentá nuevamente."
-          );
-        })
-        .then((permissions) => {
-          if (!permissions.ok && permissions.status !== 403)
-            throw new Error(
-              "No se pudieron comprobar los permisos. Intentá nuevamente."
-            );
-          const user = { email, role: permissions.ok ? "ADMIN" : "USER" };
-          localStorage.setItem(TOKEN_KEY, data.access_token);
-          localStorage.setItem(USER_KEY, JSON.stringify(user));
-          return user;
-        });
+      return startSession(data.access_token);
     });
 }
 
@@ -85,9 +103,6 @@ export function register(form) {
     .then((data) => {
       if (!data.access_token)
         throw new Error("La API no devolvió un token de acceso.");
-      const user = { email: form.email.trim(), role: "USER" };
-      localStorage.setItem(TOKEN_KEY, data.access_token);
-      localStorage.setItem(USER_KEY, JSON.stringify(user));
-      return user;
+      return startSession(data.access_token);
     });
 }
