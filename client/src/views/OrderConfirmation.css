@@ -1,0 +1,28 @@
+.order-confirmation {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 80px 20px;
+  text-align: center;
+}
+
+.order-confirmation__icon {
+  color: #244727;
+  margin-bottom: 16px;
+}
+
+.order-confirmation h2 {
+  margin: 0 0 8px;
+  font-size: 2rem;
+  color: #244727;
+}
+
+.order-confirmation p {
+  margin: 0 0 28px;
+  color: #334b2b;
+}
+
+.order-confirmation__actions {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+}
