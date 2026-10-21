@@ -7,7 +7,7 @@ export function getUser() {
   }
   try {
     const user = JSON.parse(localStorage.getItem(USER_KEY));
-    if (user?.email && ["ADMIN", "USER"].includes(user.role)) return user;
+    if (user?.email) return user;
   } catch {}
   logout();
   return null;
@@ -23,26 +23,16 @@ function loadAuthenticatedUser(token) {
     .then((response) => {
       if (response.status === 401) {
         if (localStorage.getItem(TOKEN_KEY) === token) logout();
-        return null;
+        throw new Error("La sesión no es válida. Volvé a iniciar sesión.");
       }
       if (!response.ok)
         throw new Error("No se pudieron obtener los datos de la cuenta.");
       return response.json();
-    })
-    .then((user) => {
-      if (
-        user &&
-        (!user.id || !user.email || !["ADMIN", "USER"].includes(user.role))
-      )
-        throw new Error("La API no devolvió un usuario válido.");
-      return user;
     });
 }
 
 function startSession(token) {
   return loadAuthenticatedUser(token).then((user) => {
-    if (!user)
-      throw new Error("La sesión no es válida. Volvé a iniciar sesión.");
     localStorage.setItem(TOKEN_KEY, token);
     localStorage.setItem(USER_KEY, JSON.stringify(user));
     return user;
@@ -65,11 +55,7 @@ export function login(email, password) {
         throw new Error("No se pudo iniciar sesión. Intentá nuevamente.");
       return response.json();
     })
-    .then((data) => {
-      if (!data.access_token)
-        throw new Error("La API no devolvió un token de acceso.");
-      return startSession(data.access_token);
-    });
+    .then((data) => startSession(data.access_token));
 }
 
 export function logout() {
@@ -100,9 +86,5 @@ export function register(form) {
         throw new Error("No se pudo crear la cuenta. Intentá nuevamente.");
       return response.json();
     })
-    .then((data) => {
-      if (!data.access_token)
-        throw new Error("La API no devolvió un token de acceso.");
-      return startSession(data.access_token);
-    });
+    .then((data) => startSession(data.access_token));
 }

@@ -15,6 +15,7 @@ import { MainPageView } from "./pages/Home/Home";
 import { ProductSearchView } from "./pages/ProductSearch/ProductSearchView";
 import MyOrders from "./pages/MyOrders/MyOrders";
 import ShoppingCartView from "./views/ShoppingCartView";
+import OrderConfirmation from "./views/OrderConfirmation";
 
 export default function App() {
   const { user, authenticated, login, register, logout } = useAuth();
@@ -37,6 +38,7 @@ export default function App() {
           />
           <Route path="/cart" element={<ShoppingCartView />} />
           <Route path="/search" element={<ProductSearchView />} />
+          <Route path="/orden-confirmada/:id" element={<OrderConfirmation />} />
         </Route>
         <Route
           path="/login"

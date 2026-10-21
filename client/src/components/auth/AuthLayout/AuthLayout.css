@@ -75,6 +75,9 @@
   padding: 4px;
 }
 .auth-layout__tab {
+  display: flex;
+  align-items: center;
+  justify-content: center;
   padding: 10px 8px;
   border-radius: 6px;
   text-align: center;

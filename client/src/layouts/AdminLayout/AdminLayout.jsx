@@ -21,6 +21,10 @@ export default function AdminLayout({ user, onLogout }) {
     setSidebarOpen(false);
   }
 
+  function handleSidebarNavigation() {
+    if (window.innerWidth <= MOBILE_MAX_WIDTH) closeSidebar();
+  }
+
   return (
     <div
       className={clsx("admin-layout", {
@@ -34,7 +38,12 @@ export default function AdminLayout({ user, onLogout }) {
             className="admin-layout__sidebar-backdrop"
             onClick={closeSidebar}
           />
-          <Sidebar user={user} onLogout={logout} onClose={closeSidebar} />
+          <Sidebar
+            user={user}
+            onLogout={logout}
+            onClose={closeSidebar}
+            onNavigate={handleSidebarNavigation}
+          />
         </div>
       )}
       <div className="admin-layout__main">

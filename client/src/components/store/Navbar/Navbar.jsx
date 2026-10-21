@@ -28,11 +28,13 @@ export const Navbar = ({ user, onLogout }) => {
       <div className="store-navbar__actions">
         <BotonCarrito />
         {user && (
-          <Link
-            to={user.role === "ADMIN" ? "/admin" : "/mis-ordenes"}
-            className="store-navbar__account-link"
-          >
-            {user.role === "ADMIN" ? "Administración" : "Mis órdenes"}
+          <Link to="/mis-ordenes" className="store-navbar__account-link">
+            Mis órdenes
+          </Link>
+        )}
+        {user?.role === "ADMIN" && (
+          <Link to="/admin" className="store-navbar__account-link">
+            Administración
           </Link>
         )}
         {user ? (
