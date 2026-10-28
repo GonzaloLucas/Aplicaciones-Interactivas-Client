@@ -9,13 +9,11 @@ import "./ShoppingCartView.css";
 
 const ShoppingCartView = () => {
   // Desempaquetamos lo que devuelve el hook
-  const { items, cargando, error, subtotal, subtotalOriginal, ahorro, sumar, restar, eliminar, finalizarCompra } = useCart();
+  const { items, cargando, error, subtotal, subtotalOriginal, ahorro, sumar, restar, eliminar } = useCart();
   const navigate = useNavigate();
 
   const handleCheckout = () => {
-    finalizarCompra().then((orden) => {
-      if (orden) navigate(`/orden-confirmada/${orden.id}`, { state: { orden } });
-    });
+    navigate('/payment');
   };
 
   // mientras esperamos la respuesta del back

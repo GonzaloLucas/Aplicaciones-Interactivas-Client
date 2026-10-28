@@ -21,7 +21,7 @@ const CartSummary = ({ subtotal, subtotalOriginal, ahorro, onCheckout }) => {
 
       <h4><span>Costo total</span><span>${formatearPrecio(total)}</span></h4>
       <button className="checkout-btn" onClick={onCheckout}>
-        Finalizar compra
+        Confirmar Carrito
       </button>
     </div>
   );
