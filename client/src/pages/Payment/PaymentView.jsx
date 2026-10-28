@@ -3,6 +3,9 @@ import CartSummary from "../../components/cart/CartSummary";
 import { useCart } from "../../hooks/useCart";
 import { useNavigate } from "react-router-dom";
 import "./PaymentView.css";
+import PaymentMethodList from '../../components/payment/PaymentMethodList';
+import BillingAddress from '../../components/payment/BillingAddress';
+import Payment from '../../components/payment/Payment';
 
 export default function PaymentView() {
     const { items, cargando, error, subtotal, subtotalOriginal, ahorro, sumar, restar, eliminar, finalizarCompra } = useCart();
@@ -15,7 +18,6 @@ export default function PaymentView() {
     };
     return (
     <main className="shopping-cart-container">
-      <h2>Tu Carrito de Compras</h2>
 
       {error && <p className="cart-error">{error}</p>}
 
@@ -23,6 +25,7 @@ export default function PaymentView() {
         !error && <p className="cart-empty-message">Tu carrito está vacío :p</p>
       ) : (
         <div className="cart-grid">
+            <Payment/>
 
           <CartSummary
             subtotal={subtotal}
