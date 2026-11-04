@@ -1,16 +1,15 @@
 import "./BotonAgregarCarrito.css";
+import { useSelector } from "react-redux";
 import { useNavigate, useLocation } from "react-router-dom";
 import { addItem } from "../../services/cartService";
-import { TOKEN_KEY } from "../../config/constants";
 
 export default function BotonAgregarCarrito({ productId, quantity, stock }) {
+  const user = useSelector((state) => state.auth.user);
   const navigate = useNavigate();
   const location = useLocation();
 
   const handleClick = () => {
-    const token = localStorage.getItem(TOKEN_KEY);
-
-    if (!token) {
+    if (!user) {
       navigate("/login", { state: { from: location } });
       return;
     }

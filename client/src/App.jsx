@@ -1,6 +1,7 @@
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { Toaster } from "sonner";
-import useAuth from "./hooks/useAuth";
+import { useDispatch, useSelector } from "react-redux";
+import { clearUser, logout as clearSession } from "./redux/authSlice";
 import StoreLayout from "./layouts/StoreLayout/StoreLayout";
 import AdminLayout from "./layouts/AdminLayout/AdminLayout";
 import Dashboard from "./pages/admin/Dashboard/Dashboard";
@@ -18,7 +19,14 @@ import ShoppingCartView from "./views/ShoppingCartView";
 import OrderConfirmation from "./views/OrderConfirmation";
 
 export default function App() {
-  const { user, authenticated, login, register, logout } = useAuth();
+  const user = useSelector((state) => state.auth.user);
+  const authenticated = user !== null;
+  const dispatch = useDispatch();
+
+  function logout() {
+    clearSession();
+    dispatch(clearUser());
+  }
 
   return (
     <BrowserRouter>
@@ -40,14 +48,8 @@ export default function App() {
           <Route path="/search" element={<ProductSearchView />} />
           <Route path="/orden-confirmada/:id" element={<OrderConfirmation />} />
         </Route>
-        <Route
-          path="/login"
-          element={<Login onLogin={login} />}
-        />
-        <Route
-          path="/register"
-          element={<Register onRegister={register} />}
-        />
+        <Route path="/login" element={<Login />} />
+        <Route path="/register" element={<Register />} />
         <Route
           path="/admin"
           element={

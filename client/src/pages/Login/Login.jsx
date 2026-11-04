@@ -1,12 +1,13 @@
 import { useState } from "react";
+import { useDispatch, useSelector } from "react-redux";
 import { toast } from "sonner";
 import { Mail, LockKeyhole, ArrowRight } from "lucide-react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate, useLocation } from "react-router-dom";
 import AuthLayout from "../../components/auth/AuthLayout/AuthLayout";
 import AuthInput from "../../components/auth/AuthInput/AuthInput";
 import Button from "../../components/common/Button/Button";
 import FormField from "../../components/common/FormField/FormField";
-import { useLocation } from "react-router-dom";
+import { login, fetchUser } from "../../redux/authSlice";
 
 function validate(form) {
   const errors = {};
@@ -16,11 +17,12 @@ function validate(form) {
   return errors;
 }
 
-export default function Login({ onLogin }) {
+export default function Login() {
   const navigate = useNavigate();
   const [form, setForm] = useState({ email: "", password: "" });
   const [errors, setErrors] = useState({});
-  const [isSubmitting, setIsSubmitting] = useState(false);
+  const loading = useSelector((state) => state.auth.loading);
+  const dispatch = useDispatch();
   const location = useLocation();
   const from = location.state?.from;
 
@@ -31,21 +33,19 @@ export default function Login({ onLogin }) {
 
   function submit(event) {
     event.preventDefault();
-    if (isSubmitting) return;
+    if (loading) return;
     const fieldErrors = validate(form);
     setErrors(fieldErrors);
     if (Object.keys(fieldErrors).length) return;
-    setIsSubmitting(true);
-    onLogin(form.email.trim(), form.password)
+    dispatch(login({ email: form.email.trim(), password: form.password }))
+      .unwrap()
+      .then((token) => dispatch(fetchUser(token)).unwrap())
       .then(() => {
         const destination = from ? from.pathname + (from.search ?? "") : "/";
         navigate(destination, { replace: true });
       })
       .catch((err) => {
         toast.error(err.message);
-      })
-      .finally(() => {
-        setIsSubmitting(false);
       });
   }
 
@@ -69,7 +69,7 @@ export default function Login({ onLogin }) {
             autoComplete="username"
             value={form.email}
             onChange={change}
-            disabled={isSubmitting}
+            disabled={loading}
           />
         </FormField>
         <FormField label="Contraseña" error={errors.password}>
@@ -81,11 +81,11 @@ export default function Login({ onLogin }) {
             autoComplete="current-password"
             value={form.password}
             onChange={change}
-            disabled={isSubmitting}
+            disabled={loading}
           />
         </FormField>
-        <Button type="submit" disabled={isSubmitting}>
-          {isSubmitting ? "Ingresando…" : "Iniciar Sesión"}
+        <Button type="submit" disabled={loading}>
+          {loading ? "Ingresando…" : "Iniciar Sesión"}
           <ArrowRight size={17} />
         </Button>
       </form>
