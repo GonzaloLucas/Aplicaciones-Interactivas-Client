@@ -67,9 +67,9 @@ Los imports van juntos, en este orden: CSS, dependencias y archivos locales.
 
 `redux/authSlice.js` contiene `fetchUser`, un `createAsyncThunk` que consulta `/me` con Axios. El slice guarda `user`, `loading` y `error`, usando los casos `pending`, `fulfilled` y `rejected`.
 
-`redux/store.js` configura el store y recupera el usuario guardado al recargar. `main.jsx` conecta Redux a React con `Provider`. `useAuth` lee el usuario con `useSelector` y ejecuta las acciones con `useDispatch`.
+`redux/store.js` configura el store y el estado inicial de `authSlice` recupera el usuario guardado al recargar. `main.jsx` conecta Redux a React con `Provider`. `App` y los formularios usan `useSelector` y `useDispatch` directamente.
 
-Login y registro hacen sus POST con Axios desde `authSlice`. Después de obtener el token, `useAuth` llama a `fetchUser(token)` para completar la sesión. `loading` cubre ambos pasos y los formularios lo leen desde Redux; los errores se guardan en `error` y se muestran mediante los toast existentes. `getUser` y `logout` también están en el slice y se encargan de leer y eliminar los datos guardados. `.unwrap()` permite que los formularios reciban los errores y mantengan sus mensajes y redirecciones.
+Login y registro hacen sus POST con Axios desde `authSlice`. Después de obtener el token, cada formulario despacha `fetchUser(token)` para completar la sesión. `loading` cubre ambos pasos y los formularios lo leen desde Redux; los errores se guardan en `error` y se muestran mediante los toast existentes. `getUser` y `logout` también están en el slice y se encargan de leer y eliminar los datos guardados. `.unwrap()` permite que los formularios reciban los errores y mantengan sus mensajes y redirecciones.
 
 El formulario de `/login` envía el correo y la contraseña a `/api/v1/auth/authenticate`. No guarda la contraseña.
 

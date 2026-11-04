@@ -1,13 +1,13 @@
 import { useState } from "react";
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { toast } from "sonner";
 import { Mail, LockKeyhole, ArrowRight } from "lucide-react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate, useLocation } from "react-router-dom";
 import AuthLayout from "../../components/auth/AuthLayout/AuthLayout";
 import AuthInput from "../../components/auth/AuthInput/AuthInput";
 import Button from "../../components/common/Button/Button";
 import FormField from "../../components/common/FormField/FormField";
-import { useLocation } from "react-router-dom";
+import { login, fetchUser } from "../../redux/authSlice";
 
 function validate(form) {
   const errors = {};
@@ -17,11 +17,12 @@ function validate(form) {
   return errors;
 }
 
-export default function Login({ onLogin }) {
+export default function Login() {
   const navigate = useNavigate();
   const [form, setForm] = useState({ email: "", password: "" });
   const [errors, setErrors] = useState({});
   const loading = useSelector((state) => state.auth.loading);
+  const dispatch = useDispatch();
   const location = useLocation();
   const from = location.state?.from;
 
@@ -36,7 +37,9 @@ export default function Login({ onLogin }) {
     const fieldErrors = validate(form);
     setErrors(fieldErrors);
     if (Object.keys(fieldErrors).length) return;
-    onLogin(form.email.trim(), form.password)
+    dispatch(login({ email: form.email.trim(), password: form.password }))
+      .unwrap()
+      .then((token) => dispatch(fetchUser(token)).unwrap())
       .then(() => {
         const destination = from ? from.pathname + (from.search ?? "") : "/";
         navigate(destination, { replace: true });
