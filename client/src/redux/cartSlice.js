@@ -64,6 +64,21 @@ export const updateItemQuantity = createAsyncThunk(
     }
   );
 
+export const checkout = createAsyncThunk(
+  "cart/checkout",
+    async () => {
+      const {data} = await axios.post(
+        "http://localhost:4002/orders/checkout",
+        null,
+        {
+          headers: {
+            "Authorization": "Bearer " + localStorage.getItem(TOKEN_KEY),
+          },
+        }
+      );
+      return data;
+    }
+  );
 
 const cartSlice = createSlice({
   name: "cart",
@@ -150,7 +165,7 @@ const cartSlice = createSlice({
       .addCase(removeItem.fulfilled, (state, action) => {
         state.loading = false;
         state.error = null;
-        state.items = state.items.filter(item => item.id !== action.payload.id); // FILTRAMOS EL ITEM ELIMINADO DEL ESTADO
+        state.items = state.items.filter(item => item.productId !== action.meta.arg); // FILTRAMOS EL ITEM ELIMINADO DEL ESTADO
       })
       .addCase(removeItem.rejected, (state, action) => {
         state.loading = false;
@@ -169,7 +184,7 @@ const cartSlice = createSlice({
       .addCase(updateItemQuantity.fulfilled, (state, action) => {
         state.loading = false;
         state.error = null;
-        const index = state.items.findIndex(item => item.id === action.payload.id);
+        const index = state.items.findIndex(item => item.productId === action.meta.arg.id);
         if (index !== -1) {
           state.items[index] = action.payload; // ACTUALIZAMOS EL ITEM EN EL ESTADO
         }
@@ -178,6 +193,25 @@ const cartSlice = createSlice({
         state.loading = false;
         state.error = action.error.message;
       })
+
+
+
+
+
+      // CHECKOUT
+      .addCase(checkout.pending, (state) => {
+        state.loading = true;
+        state.error = null;
+      })
+      .addCase(checkout.fulfilled, (state, action) => {
+        state.loading = false;
+        state.error = null;
+        state.items = []; // VACIAMOS EL CARRITO AL FINALIZAR LA COMPRA
+      })
+      .addCase(checkout.rejected, (state, action) => {
+        state.loading = false;
+        state.error = action.error.message;
+      });
   }
 });
 

@@ -1,20 +1,43 @@
 import React from 'react'
 import CartSummary from "../../components/cart/CartSummary";
-import { useCart } from "../../hooks/useCart";
 import { useNavigate } from "react-router-dom";
 import "./PaymentView.css";
-import PaymentMethodList from '../../components/payment/PaymentMethodList';
-import BillingAddress from '../../components/payment/BillingAddress';
 import Payment from '../../components/payment/Payment';
+import { useSelector, useDispatch } from 'react-redux';
+import { fetchCartItems, checkout } from '../../redux/cartSlice';
 
 export default function PaymentView() {
-    const { items, cargando, error, subtotal, subtotalOriginal, ahorro, sumar, restar, eliminar, finalizarCompra } = useCart();
-    const navigate = useNavigate();
+    const {items, loading, error} = useSelector((state) => state.cart);
+  const dispatch = useDispatch();
+  const navigate = useNavigate();
+
+  React.useEffect(() => {
+        dispatch(fetchCartItems());
+    }, [dispatch]);
+
+  // mientras esperamos la respuesta del back
+  if (loading) {
+    return (
+      <main className="shopping-cart-container">
+        <p className="cart-empty-message">Cargando tu carrito...</p>
+      </main>
+    );
+  }
+
+  if (error) {
+    return (
+      <main className="shopping-cart-container">
+        <p className="cart-error">Error al cargar el carrito: {error}</p>
+      </main>
+    );
+  }
 
     const handleCheckout = () => {
-    finalizarCompra().then((orden) => {
-        if (orden) navigate(`/orden-confirmada/${orden.id}`, { state: { orden } });
-    });
+      dispatch(checkout())
+        .unwrap()
+        .then((orden) => {
+          navigate(`/orden-confirmada/${orden.id}`, { state: { orden } });
+        });
     };
     return (
     <main className="shopping-cart-container">
@@ -26,13 +49,8 @@ export default function PaymentView() {
       ) : (
         <div className="cart-grid">
             <Payment/>
+            <CartSummary items={items} onClick={handleCheckout} />
 
-          <CartSummary
-            subtotal={subtotal}
-            subtotalOriginal={subtotalOriginal}
-            ahorro={ahorro}
-            onCheckout={handleCheckout}
-          />
         </div>
       )}
     </main>
