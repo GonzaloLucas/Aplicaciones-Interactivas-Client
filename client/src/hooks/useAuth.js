@@ -1,32 +1,30 @@
-import { useState } from "react";
+import { useDispatch, useSelector } from "react-redux";
 import {
-  getUser,
+  fetchUser,
   login as authenticate,
   register as createAccount,
+  clearUser,
   logout as clearSession,
-} from "../services/authService";
+} from "../redux/authSlice";
 
 export default function useAuth() {
-  const [user, setUser] = useState(getUser);
+  const user = useSelector((state) => state.auth.user);
+  const dispatch = useDispatch();
 
-  function login(email, password) {
-    return authenticate(email, password).then((authenticatedUser) => {
-      setUser(authenticatedUser);
-      return authenticatedUser;
-    });
-  }
+  const login = async (email, password) => {
+    const token = await dispatch(authenticate({ email, password })).unwrap();
+    return dispatch(fetchUser(token)).unwrap();
+  };
 
-  function logout() {
+  const logout = () => {
     clearSession();
-    setUser(null);
-  }
+    dispatch(clearUser());
+  };
 
-  function register(form) {
-    return createAccount(form).then((registeredUser) => {
-      setUser(registeredUser);
-      return registeredUser;
-    });
-  }
+  const register = async (form) => {
+    const token = await dispatch(createAccount(form)).unwrap();
+    return dispatch(fetchUser(token)).unwrap();
+  };
 
   return {
     user,

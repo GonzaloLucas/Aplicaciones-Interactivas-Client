@@ -1,5 +1,6 @@
 import "./Register.css";
 import { useState } from "react";
+import { useSelector } from "react-redux";
 import { toast } from "sonner";
 import { Mail, LockKeyhole, ArrowRight, UserRound } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
@@ -32,7 +33,7 @@ export default function Register({ onRegister }) {
     confirmPassword: "",
   });
   const [errors, setErrors] = useState({});
-  const [isSubmitting, setIsSubmitting] = useState(false);
+  const loading = useSelector((state) => state.auth.loading);
   const location = useLocation();
   const from = location.state?.from;
 
@@ -48,11 +49,10 @@ export default function Register({ onRegister }) {
 
   function submit(event) {
     event.preventDefault();
-    if (isSubmitting) return;
+    if (loading) return;
     const fieldErrors = validate(form);
     setErrors(fieldErrors);
     if (Object.keys(fieldErrors).length) return;
-    setIsSubmitting(true);
     onRegister(form)
       .then(() => {
         const destination = from ? from.pathname + (from.search ?? "") : "/";
@@ -60,9 +60,6 @@ export default function Register({ onRegister }) {
       })
       .catch((err) => {
         toast.error(err.message);
-      })
-      .finally(() => {
-        setIsSubmitting(false);
       });
   }
 
@@ -85,7 +82,7 @@ export default function Register({ onRegister }) {
             autoComplete="given-name"
             value={form.firstname}
             onChange={change}
-            disabled={isSubmitting}
+            disabled={loading}
           />
         </FormField>
         <FormField label="Apellido" error={errors.lastname}>
@@ -96,7 +93,7 @@ export default function Register({ onRegister }) {
             autoComplete="family-name"
             value={form.lastname}
             onChange={change}
-            disabled={isSubmitting}
+            disabled={loading}
           />
         </FormField>
         <FormField label="Correo electrónico" error={errors.email}>
@@ -108,7 +105,7 @@ export default function Register({ onRegister }) {
             autoComplete="email"
             value={form.email}
             onChange={change}
-            disabled={isSubmitting}
+            disabled={loading}
           />
         </FormField>
         <FormField label="Contraseña" error={errors.password}>
@@ -120,7 +117,7 @@ export default function Register({ onRegister }) {
             autoComplete="new-password"
             value={form.password}
             onChange={change}
-            disabled={isSubmitting}
+            disabled={loading}
           />
         </FormField>
         <FormField label="Confirmar contraseña" error={errors.confirmPassword}>
@@ -132,11 +129,11 @@ export default function Register({ onRegister }) {
             autoComplete="new-password"
             value={form.confirmPassword}
             onChange={change}
-            disabled={isSubmitting}
+            disabled={loading}
           />
         </FormField>
-        <Button type="submit" disabled={isSubmitting}>
-          {isSubmitting ? "Creando cuenta…" : "Crear Cuenta"}
+        <Button type="submit" disabled={loading}>
+          {loading ? "Creando cuenta…" : "Crear Cuenta"}
           <ArrowRight size={17} />
         </Button>
       </form>
