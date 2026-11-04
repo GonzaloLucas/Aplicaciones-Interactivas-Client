@@ -1,11 +1,16 @@
 import axios from "axios";
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
+import { TOKEN_KEY } from "../config/constants";
 
 
 export const fetchCart = createAsyncThunk(
   "cart/fetchCart",
     async () => {
-      const {data} = await axios.get("http://localhost:4002/cart");
+      const {data} = await axios.get("http://localhost:4002/cart", {
+        headers: {
+          "Authorization": "Bearer " + localStorage.getItem(TOKEN_KEY),
+        },
+      });
       return data;
     }
   );
@@ -13,7 +18,11 @@ export const fetchCart = createAsyncThunk(
 export const fetchCartItems = createAsyncThunk(
   "cart/fetchCartItems",
     async () => {
-      const {data} = await axios.get("http://localhost:4002/cart/items");
+      const {data} = await axios.get("http://localhost:4002/cart/items", {
+        headers: {
+          "Authorization": "Bearer " + localStorage.getItem(TOKEN_KEY),
+        },
+      });
       return data;
     }
   );
@@ -21,7 +30,11 @@ export const fetchCartItems = createAsyncThunk(
 export const addItem = createAsyncThunk(
   "cart/addItem",
     async (newItem) => {
-      const {data} = await axios.post("http://localhost:4002/cart/items", newItem);
+      const {data} = await axios.post("http://localhost:4002/cart/items", newItem, {
+        headers: {
+          "Authorization": "Bearer " + localStorage.getItem(TOKEN_KEY),
+        },
+      });
       return data;
     }
   );
@@ -29,7 +42,11 @@ export const addItem = createAsyncThunk(
 export const removeItem = createAsyncThunk(
   "cart/removeItem",
     async (productId) => {
-      const {data} = await axios.delete(`http://localhost:4002/cart/items/${productId}`);
+      const {data} = await axios.delete(`http://localhost:4002/cart/items/${productId}`, {
+        headers: {
+          "Authorization": "Bearer " + localStorage.getItem(TOKEN_KEY),
+        },
+      });
       return data;
     }
   );
@@ -38,7 +55,11 @@ export const updateItemQuantity = createAsyncThunk(
   "cart/updateItemQuantity",
     async (updatedItem) => {
       const {id, quantity} = updatedItem;
-      const {data} = await axios.put(`http://localhost:4002/cart/items/${id}`, { quantity });
+      const {data} = await axios.put(`http://localhost:4002/cart/items/${id}`, { quantity }, {
+        headers: {
+          "Authorization": "Bearer " + localStorage.getItem(TOKEN_KEY),
+        },
+      });
       return data;
     }
   );

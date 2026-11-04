@@ -1,11 +1,13 @@
 import "./BotonAgregarCarrito.css";
 import { useNavigate, useLocation } from "react-router-dom";
-import { addItem } from "../../services/cartService";
 import { TOKEN_KEY } from "../../config/constants";
+import {useDispatch} from 'react-redux';
+import {addItem} from '../../redux/cartSlice';
 
 export default function BotonAgregarCarrito({ productId, quantity, stock }) {
   const navigate = useNavigate();
   const location = useLocation();
+  const dispatch = useDispatch();
 
   const handleClick = () => {
     const token = localStorage.getItem(TOKEN_KEY);
@@ -15,14 +17,8 @@ export default function BotonAgregarCarrito({ productId, quantity, stock }) {
       return;
     }
 
-    addItem(productId, quantity)
-      .then(() => {
-        console.log("Producto agregado al carrito");
-        navigate("/cart");
-      })
-      .catch((error) => {
-        console.error("Error al agregar el producto al carrito:", error);
-      });
+    dispatch(addItem({ productId, quantity }));
+    navigate("/cart");
   };
 
   return (
