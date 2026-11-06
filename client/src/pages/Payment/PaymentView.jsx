@@ -36,7 +36,7 @@ export default function PaymentView() {
       dispatch(checkout())
         .unwrap()
         .then((orden) => {
-          navigate(`/orden-confirmada/${orden.id}`, { state: { orden } });
+          navigate(`/orden-confirmada/${orden.id}`);
         });
     };
     return (
