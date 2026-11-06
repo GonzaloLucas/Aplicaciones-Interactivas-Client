@@ -1,5 +1,6 @@
 import { API_URL, TOKEN_KEY } from "../config/constants";
-import { logout } from "./authService";
+import { clearUser, logout } from "../redux/authSlice";
+import { store } from "../redux/store";
 
 export function request(path, options = {}) {
   const token = localStorage.getItem(TOKEN_KEY);
@@ -20,7 +21,7 @@ export function request(path, options = {}) {
       if (response.status === 401) {
         if (token && localStorage.getItem(TOKEN_KEY) === token) {
           logout();
-          window.location.reload();
+          store.dispatch(clearUser());
         }
         throw new Error(
           "La sesión no es válida o venció. Volvé a iniciar sesión."
