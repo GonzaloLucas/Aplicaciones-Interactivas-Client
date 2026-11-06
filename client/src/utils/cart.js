@@ -12,3 +12,9 @@ export const calcularSubtotalOriginal = (items) =>
 
 // cambia formato de num a moneda 
 export const formatearPrecio = (numero) => numero.toLocaleString('es-AR');
+
+export const calcularAhorro = (items) => {
+  const subtotal = calcularSubtotal(items);
+  const subtotalOriginal = calcularSubtotalOriginal(items);
+  return Math.round((subtotalOriginal - subtotal) * 100) / 100;
+}
