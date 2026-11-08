@@ -4,15 +4,16 @@ import Loader from "../../../components/common/Loader/Loader";
 import DateInput from "../../../components/common/DateInput/DateInput";
 import SearchInput from "../../../components/common/SearchInput/SearchInput";
 import Select from "../../../components/common/Select/Select";
-import useFetch from "../../../hooks/useFetch";
 import useFilters from "../../../hooks/useFilters";
 import useModal from "../../../hooks/useModal";
 import RefreshButton from "../../../components/common/RefreshButton/RefreshButton";
 import { getPageCount } from "../../../utils/pagination";
-import { getOrders } from "../../../services/ordersService";
 import OrderTable from "../../../components/admin/orders/OrderTable/OrderTable";
 import OrderDetail from "../../../components/admin/orders/OrderDetail/OrderDetail";
 import Modal from "../../../components/common/Modal/Modal";
+import { useEffect } from "react";
+import { useDispatch, useSelector } from "react-redux";
+import { fetchOrders } from "../../../redux/ordersSlice";
 
 export default function Orders() {
   const { filters, page, setPage, changeFilter } = useFilters({
@@ -22,9 +23,16 @@ export default function Orders() {
   });
   const { search, status, date } = filters;
   const { isOpen, selected, open, close } = useModal();
-  const { data, loading, error, reload } = useFetch(getOrders);
+  const dispatch = useDispatch();
+  const { items, loading, error } = useSelector((state) => state.orders);
 
-  const orders = error ? [] : data || [];
+  const reload = () => dispatch(fetchOrders());
+
+  useEffect(() => {
+    dispatch(fetchOrders());
+  }, [dispatch]);
+
+  const orders = error ? [] : items;
 
   const filtered = orders.filter(
     (order) =>
