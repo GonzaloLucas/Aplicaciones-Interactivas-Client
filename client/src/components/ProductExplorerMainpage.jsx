@@ -1,47 +1,31 @@
 import "./product-explorer-mainpage.css";
 import { useEffect, useState } from "react";
+import { useSelector, useDispatch } from "react-redux";
 import { SectionHeaderMainpage } from "./section-header-mainpage";
 import { ProductSquare } from "./ProductSquare";
-import { getProducts } from "../services/productsService";
+import { fetchProducts } from "../redux/productsSlice";
 import { base64ToImageSrc } from "../utils/imagen";
 import { ID_SECCION_PRODUCTOS } from "../utils/navegacion";
 import BotonMostrarMas from "./store/BotonMostrarMas/BotonMostrarMas";
 
 
 export const ProductExplorerMainpage = ({productoExcluido}) => {
-  const [productos, setProductos] = useState([]);
-  const [estado, setEstado] = useState("cargando"); // "cargando" | "listo" | "error"
+  const { items, loading, error } = useSelector((state) => state.products);
+  const dispatch = useDispatch();
   const [mostrarMas, setMostrarMas] = useState(false);
 
   useEffect(() => {
-    // Indica si el componente sigue montado; evita actualizar el estado después de desmontarse.
-    let activo = true;
+    dispatch(fetchProducts());
+  }, [dispatch]);
 
-    getProducts()
-      .then((data) => {
-        if (!activo) return;
-        setProductos(
-          data.map((producto) => ({
-            id: producto.id,
-            nombre: producto.name,
-            precio: producto.price,
-            precioFinal: producto.finalPrice,
-            descuento: producto.discountPercentage,
-            imagen: base64ToImageSrc(producto.portadaBase64),
-          }))
-        );
-        setEstado("listo");
-      })
-      .catch((error) => {
-        if (!activo) return;
-        console.error("No se pudieron cargar los productos:", error);
-        setEstado("error");
-      });
-
-    return () => {
-      activo = false;
-    };
-  }, []);
+  const productos = items.map((producto) => ({
+    id: producto.id,
+    nombre: producto.name,
+    precio: producto.price,
+    precioFinal: producto.finalPrice,
+    descuento: producto.discountPercentage,
+    imagen: base64ToImageSrc(producto.portadaBase64),
+  }));
 
   const productosFiltrados = productoExcluido
     ? productos.filter((producto) => String(producto.id) !== String(productoExcluido))
@@ -53,20 +37,20 @@ export const ProductExplorerMainpage = ({productoExcluido}) => {
     <section id={ID_SECCION_PRODUCTOS} className="product-explorer-mainpage">
       <SectionHeaderMainpage titulo="Vea nuestros productos" />
 
-      {estado === "cargando" && (
+      {loading && productos.length === 0 && (
         <p className="product-explorer-mainpage-mensaje">
           Cargando productos...
         </p>
       )}
 
-      {estado === "error" && (
+      {error && productos.length === 0 && (
         <p className="product-explorer-mainpage-mensaje">
           No se pudieron cargar los productos. Verificá que el servidor esté
           activo.
         </p>
       )}
 
-      {estado === "listo" && productos.length === 0 && (
+      {!loading && !error && productos.length === 0 && (
         <p className="product-explorer-mainpage-mensaje">
           Todavía no hay productos.
         </p>
