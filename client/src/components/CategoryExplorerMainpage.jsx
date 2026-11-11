@@ -1,65 +1,57 @@
 import "./category-explorer-mainpage.css";
 import { useEffect, useState } from "react";
+import { useSelector, useDispatch } from "react-redux";
 import { SectionHeaderMainpage } from "./section-header-mainpage";
 import { CategorySquare } from "./CategorySquare";
 import { getCategories } from "../services/categoriesService";
-import { getProductsByCategory } from "../services/productsService";
+import { fetchProductsByCategory } from "../redux/productsSlice";
 import { base64ToImageSrc } from "../utils/imagen";
 import { ID_SECCION_CATEGORIAS } from "../utils/navegacion";
 import BotonMostrarMas from "./store/BotonMostrarMas/BotonMostrarMas";
 
 const CANTIDAD_CATEGORIAS_INICIALES = 3;
 
-// Trae la portada de UN producto de la categoría (size=1 para no bajar todos los productos).
-// Si la categoría no tiene productos, el backend responde { message: "..." } sin "content".
-const obtenerPortada = (categoriaId) =>
-  getProductsByCategory(categoriaId, { page: 0, size: 1 })
-    .then((data) => base64ToImageSrc(data?.content?.[0]?.portadaBase64))
-    .catch(() => null);
-
 export const CategoryExplorerMainpage = () => {
+  const { categoryProducts } = useSelector((state) => state.products);
+  const dispatch = useDispatch();
   const [categorias, setCategorias] = useState([]);
   const [estado, setEstado] = useState("cargando"); // "cargando" | "listo" | "error"
 
   useEffect(() => {
-    // Indica si el componente sigue montado; evita actualizar el estado después de desmontarse.
     let activo = true;
 
-    getCategories()
-      .then((data) => {
+    getCategories().then(
+      (data) => {
         if (!activo) return;
 
-      const lista = data.map((categoria) => ({
-        id: categoria.id,
-        nombre: categoria.name,
-        imagen: null,
-      }));
+        const lista = data.map((categoria) => ({
+          id: categoria.id,
+          nombre: categoria.name,
+        }));
 
-        // Primero se muestran las tarjetas y después cada imagen aparece cuando llega.
         setCategorias(lista);
         setEstado("listo");
 
         lista.forEach((categoria) => {
-          obtenerPortada(categoria.id).then((imagen) => {
-            if (!activo) return;
-            setCategorias((actuales) =>
-              actuales.map((c) =>
-                c.id === categoria.id ? { ...c, imagen } : c
-              )
-            );
-          });
+          dispatch(
+            fetchProductsByCategory({
+              categoryId: categoria.id,
+              page: 0,
+              size: 1,
+            })
+          );
         });
-      })
-      .catch((error) => {
+      },
+      () => {
         if (!activo) return;
-        console.error("No se pudieron cargar las categorías:", error);
         setEstado("error");
-      });
+      }
+    );
 
     return () => {
       activo = false;
     };
-  }, []);
+  }, [dispatch]);
 
   const [mostrarMas, setMostrarMas] = useState(false);
   const categoriasVisibles = mostrarMas
@@ -96,7 +88,9 @@ export const CategoryExplorerMainpage = () => {
               key={categoria.id}
               categoryId={categoria.id}
               nombre={categoria.nombre}
-              imagen={categoria.imagen}
+              imagen={base64ToImageSrc(
+                categoryProducts[categoria.id]?.[0]?.portadaBase64
+              )}
             />
           ))}
         </div>

@@ -1,5 +1,6 @@
 import "./Products.css";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { useSelector, useDispatch } from "react-redux";
 import { toast } from "sonner";
 import { Plus } from "lucide-react";
 import Alert from "../../../components/common/Alert/Alert";
@@ -13,10 +14,10 @@ import useModal from "../../../hooks/useModal";
 import RefreshButton from "../../../components/common/RefreshButton/RefreshButton";
 import { getPageCount } from "../../../utils/pagination";
 import {
-  getProducts,
-  getProduct,
+  fetchProducts,
+  fetchProductById,
   deleteProduct,
-} from "../../../services/productsService";
+} from "../../../redux/productsSlice";
 import { getCategories } from "../../../services/categoriesService";
 import ProductTable from "../../../components/admin/products/ProductTable/ProductTable";
 import ProductForm from "../../../components/admin/products/ProductForm/ProductForm";
@@ -24,6 +25,8 @@ import DeleteConfirmation from "../../../components/common/DeleteConfirmation/De
 import Modal from "../../../components/common/Modal/Modal";
 
 export default function Products() {
+  const { items, loading, error } = useSelector((state) => state.products);
+  const dispatch = useDispatch();
   const [isLoadingDetail, setIsLoadingDetail] = useState(false);
   const { isOpen, selected, isSaving, setIsSaving, open, close } = useModal();
   const { filters, page, setPage, changeFilter } = useFilters({
@@ -33,9 +36,16 @@ export default function Products() {
   });
   const { search, discount, sort } = filters;
   const deletion = useModal();
-  const { data, loading, error, reload } = useFetch(getProducts);
 
-  const products = data || [];
+  useEffect(() => {
+    dispatch(fetchProducts());
+  }, [dispatch]);
+
+  function reload() {
+    dispatch(fetchProducts());
+  }
+
+  const products = items || [];
   const {
     data: categories,
     loading: categoriesLoading,
@@ -67,15 +77,10 @@ export default function Products() {
     if (isLoadingDetail) return;
     setIsLoadingDetail(true);
     open(product);
-    getProduct(product.id)
+    dispatch(fetchProductById(product.id))
+      .unwrap()
       .then((detail) => {
         open(detail);
-      })
-      .catch((error) => {
-        close();
-        toast.error(error.message);
-      })
-      .finally(() => {
         setIsLoadingDetail(false);
       });
   }
@@ -83,17 +88,12 @@ export default function Products() {
   function remove() {
     if (deletion.isSaving) return;
     deletion.setIsSaving(true);
-    deleteProduct(deletion.selected.id)
+    dispatch(deleteProduct(deletion.selected.id))
+      .unwrap()
       .then(() => {
         deletion.close();
-        toast.success("Producto eliminado correctamente.");
-        reload();
-      })
-      .catch((error) => {
-        toast.error(error.message);
-      })
-      .finally(() => {
         deletion.setIsSaving(false);
+        toast.success("Producto eliminado correctamente.");
       });
   }
 

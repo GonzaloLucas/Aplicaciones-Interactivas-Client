@@ -1,9 +1,11 @@
 import "./Dashboard.css";
+import { useEffect } from "react";
+import { useSelector, useDispatch } from "react-redux";
 import { Link } from "react-router-dom";
 import Alert from "../../../components/common/Alert/Alert";
 import Loader from "../../../components/common/Loader/Loader";
 import useFetch from "../../../hooks/useFetch";
-import { getProducts } from "../../../services/productsService";
+import { fetchProducts } from "../../../redux/productsSlice";
 import { getCategories } from "../../../services/categoriesService";
 import { getOrders } from "../../../services/ordersService";
 import Stats from "../../../components/admin/Stats/Stats";
@@ -11,11 +13,16 @@ import { adminNavigation } from "../../../config/adminNavigation";
 
 export default function Dashboard() {
   const {
-    data: productsData,
+    items: productsData,
     loading: productsLoading,
     error: productsError,
-    reload: reloadProducts,
-  } = useFetch(getProducts);
+  } = useSelector((state) => state.products);
+  const dispatch = useDispatch();
+
+  useEffect(() => {
+    dispatch(fetchProducts());
+  }, [dispatch]);
+
   const {
     data: orders,
     loading: ordersLoading,
@@ -32,7 +39,7 @@ export default function Dashboard() {
   const error = productsError || ordersError || categoriesError;
 
   function reload() {
-    reloadProducts();
+    dispatch(fetchProducts());
     reloadOrders();
     reloadCategories();
   }

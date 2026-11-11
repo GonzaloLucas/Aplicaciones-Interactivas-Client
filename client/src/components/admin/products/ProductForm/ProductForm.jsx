@@ -1,6 +1,6 @@
 import "./ProductForm.css";
 import { useEffect, useRef, useState } from "react";
-import { toast } from "sonner";
+import { useDispatch } from "react-redux";
 import { Leaf, Save, X } from "lucide-react";
 import Input from "../../../common/Input/Input";
 import Textarea from "../../../common/Textarea/Textarea";
@@ -11,10 +11,11 @@ import { MAX_UPLOAD_BYTES } from "../../../../config/constants";
 import { base64ToImageSrc } from "../../../../utils/imagen";
 import { money } from "../../../../utils/formatters";
 import {
-  saveProduct,
-  applyDiscount,
+  createProduct,
+  updateProduct,
+  applyProductDiscount,
   deleteProductImage,
-} from "../../../../services/productsService";
+} from "../../../../redux/productsSlice";
 
 function validateImage(file) {
   if (!["image/png", "image/jpeg", "image/webp"].includes(file.type))
@@ -32,8 +33,10 @@ function validateImage(file) {
 
   return image
     .decode()
-    .then(() => "")
-    .catch(() => `${file.name}: la imagen está dañada o no es válida.`)
+    .then(
+      () => "",
+      () => `${file.name}: la imagen está dañada o no es válida.`
+    )
     .finally(() => URL.revokeObjectURL(url));
 }
 
@@ -82,6 +85,7 @@ export default function ProductForm({
   isSaving,
   onSavingChange,
 }) {
+  const dispatch = useDispatch();
   const [form, setForm] = useState({
     name: product?.name || "",
     description: product?.description || "",
@@ -137,56 +141,46 @@ export default function ProductForm({
     setErrors((current) => ({ ...current, files: "" }));
   }
 
-  function save(event) {
+  async function save(event) {
     event.preventDefault();
     if (isSaving || isValidatingFiles) return;
     const fieldErrors = validateProduct(form);
     setErrors({ ...fieldErrors, files: errors.files });
     if (Object.keys(fieldErrors).length > 0) return;
     onSavingChange(true);
-    let saved;
-    saveProduct(
-      product?.id,
-      {
-        ...form,
-        name: form.name.trim(),
-        description: form.description.trim(),
-      },
-      files
-    )
-      .then((result) => {
-        saved = result;
-        const removedImages = (product?.images || []).filter(
-          (image) => !existingImages.some((current) => current.id === image.id)
-        );
-        let deletion = Promise.resolve();
-        for (const image of removedImages) {
-          deletion = deletion.then(() =>
-            deleteProductImage(product.id, image.id)
-          );
-        }
-        return deletion;
-      })
-      .then(() => {
-        if (Number(form.discount) !== Number(product?.discountPercentage || 0))
-          return applyDiscount(saved.id, form.discount);
-      })
-      .then(() => {
-        onSaved("Producto guardado correctamente.");
-      })
-      .catch((err) => {
-        if (saved) {
-          onSaved(
-            `El producto se guardó, pero no se pudieron completar todos los cambios: ${err.message}`,
-            "warning"
-          );
-        } else {
-          toast.error(err.message);
-        }
-      })
-      .finally(() => {
-        onSavingChange(false);
-      });
+
+    const fields = {
+      ...form,
+      name: form.name.trim(),
+      description: form.description.trim(),
+    };
+
+    const action = product?.id
+      ? updateProduct({ id: product.id, fields, files })
+      : createProduct({ fields, files });
+
+    const saved = await dispatch(action).unwrap();
+
+    const removedImages = (product?.images || []).filter(
+      (image) => !existingImages.some((current) => current.id === image.id)
+    );
+    for (const image of removedImages) {
+      await dispatch(
+        deleteProductImage({ productId: product.id, imageId: image.id })
+      ).unwrap();
+    }
+
+    if (Number(form.discount) !== Number(product?.discountPercentage || 0)) {
+      await dispatch(
+        applyProductDiscount({
+          id: saved.id,
+          discountPercentage: form.discount,
+        })
+      ).unwrap();
+    }
+
+    onSavingChange(false);
+    onSaved("Producto guardado correctamente.");
   }
 
   const finalPrice = Number(form.price) * (1 - Number(form.discount) / 100);
