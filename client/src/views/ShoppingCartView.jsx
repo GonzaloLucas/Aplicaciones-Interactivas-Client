@@ -16,11 +16,6 @@ const ShoppingCartView = () => {
     navigate("/payment");
   };
 
-  React.useEffect(() => {
-        dispatch(fetchCartItems());
-    }, [dispatch]);
-
-
   if (error) {
     return (
       <main className="shopping-cart-container">
