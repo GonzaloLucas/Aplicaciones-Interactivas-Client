@@ -1,46 +1,172 @@
-.shopping-cart-container {
-  max-width: 1100px;
+.payment-view {
+  width: min(1160px, 100%);
   margin: 0 auto;
-  padding: 30px 20px;
-  font-family: system-ui, -apple-system, sans-serif;
+  padding: 36px 28px 72px;
 }
-
-.shopping-cart-container h2 {
-  margin: 0 0 24px 0;
-  color: #2f4f2f;
+.payment-view__back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #64745b;
+  font-size: 12px;
+  text-decoration: none;
 }
-
-.cart-grid {
+.payment-view__back:hover {
+  color: #244727;
+}
+.payment-view__heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  margin: 30px 0;
+}
+.payment-view__eyebrow {
+  color: #748468;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1.8px;
+}
+.payment-view h1 {
+  margin: 10px 0 12px;
+  color: #183d20;
+  font-size: clamp(30px, 3.4vw, 40px);
+  font-weight: 400;
+  letter-spacing: -1px;
+}
+.payment-view__heading p {
+  margin: 0;
+  color: #77816f;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.payment-view__steps {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-shrink: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.payment-view__steps li {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #929a88;
+  font-size: 11px;
+}
+.payment-view__steps li > span {
   display: grid;
-  grid-template-columns: 2fr 1fr;
-  gap: 30px;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border: 1px solid #dce5d6;
+  border-radius: 50%;
+  background: #f7faf3;
+  font-size: 10px;
+}
+.payment-view__steps .payment-view__step--complete {
+  color: #54724a;
+}
+.payment-view__steps .payment-view__step--complete > span {
+  background: #e4eedc;
+  border-color: #e4eedc;
+}
+.payment-view__steps .payment-view__step--current {
+  color: #244727;
+  font-weight: 600;
+}
+.payment-view__steps .payment-view__step--current > span {
+  background: #244727;
+  border-color: #244727;
+  color: white;
+}
+.payment-view__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(300px, 1fr);
   align-items: start;
+  gap: 28px;
 }
-
-.cart-empty-message {
+.payment-view__alert {
+  margin-bottom: 24px;
+}
+.payment-view__empty {
+  display: grid;
+  justify-items: center;
+  padding: 64px 24px;
+  border: 1px solid #e1e9da;
+  border-radius: 16px;
+  background: white;
   text-align: center;
-  padding: 50px 20px;
-  background-color: #FFFFFF;
-  border-radius: 8px;
-  border: 1px dashed #AFB89E;
-  color: #7a957a;
-  font-size: 1.1rem;
 }
-
-/* Celular: una sola columna */
-@media (max-width: 768px) {
-  .cart-grid {
-    grid-template-columns: 1fr;
+.payment-view__empty-icon {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: #edf5e7;
+  color: #55734b;
+}
+.payment-view__empty h2 {
+  margin: 22px 0 8px;
+  font-size: 20px;
+  font-weight: 500;
+  color: #244727;
+}
+.payment-view__empty p {
+  max-width: 420px;
+  color: #77816f;
+  font-size: 13px;
+  line-height: 1.7;
+}
+.payment-view__empty a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 16px;
+  padding: 13px 20px;
+  border-radius: 8px;
+  background: #244727;
+  color: white;
+  text-decoration: none;
+  font-size: 13px;
+}
+.payment-view__empty a svg {
+  transform: rotate(180deg);
+}
+@media (max-width: 900px) {
+  .payment-view__heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 22px;
+  }
+  .payment-view__grid {
+    gap: 20px;
+    grid-template-columns: minmax(0, 1.25fr) minmax(270px, 1fr);
   }
 }
-
-/* Mensaje de error (sin stock, sin sesión, backend apagado...) */
-.cart-error {
-  margin: 0 0 20px 0;
-  padding: 12px 16px;
-  background-color: #fff5f5;
-  border: 1px solid #feb2b2;
-  border-radius: 8px;
-  color: #c53030;
-  font-size: 0.95rem;
+@media (max-width: 700px) {
+  .payment-view {
+    padding: 24px 16px 40px;
+  }
+  .payment-view__heading {
+    margin: 24px 0;
+  }
+  .payment-view__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .payment-view__steps {
+    width: 100%;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .payment-view__steps li {
+    font-size: 10px;
+    gap: 6px;
+  }
+  .payment-view__back {
+    min-height: 32px;
+  }
 }

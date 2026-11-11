@@ -40,6 +40,7 @@ Dentro de `src`:
 - `components/store`: componentes de la tienda.
 - `layouts`: estructura del panel, con sidebar y topbar.
 - `hooks`: lógica compartida de consultas, filtros, modales y sesión.
+- `redux`: store y slice de autenticación.
 - `services`: funciones que consultan o guardan datos en la API.
 - `config`: constantes y navegación del admin.
 - `utils`: funciones para mostrar precios, fechas y paginación.
@@ -56,11 +57,19 @@ Los imports van juntos, en este orden: CSS, dependencias y archivos locales.
 ## Librerías
 
 - React Router: navegación entre vistas.
+- Redux Toolkit y React Redux: estado compartido del usuario autenticado.
+- Axios: consultas de autenticación a la API.
 - Lucide React: iconos.
 - Sonner: notificaciones temporales.
 - clsx: clases CSS condicionales.
 
 ## Sesión
+
+`redux/authSlice.js` contiene `fetchUser`, un `createAsyncThunk` que consulta `/me` con Axios. El slice guarda `user`, `loading` y `error`, usando los casos `pending`, `fulfilled` y `rejected`.
+
+`redux/store.js` configura el store y el estado inicial de `authSlice` recupera el usuario guardado al recargar. `main.jsx` conecta Redux a React con `Provider`. `App` y los formularios usan `useSelector` y `useDispatch` directamente.
+
+Login y registro hacen sus POST con Axios desde `authSlice`. Después de obtener el token, cada formulario despacha `fetchUser(token)` para completar la sesión. `loading` cubre ambos pasos y los formularios lo leen desde Redux; los errores se guardan en `error` y se muestran mediante los toast existentes. `getUser` y `logout` también están en el slice y se encargan de leer y eliminar los datos guardados. `.unwrap()` permite que los formularios reciban los errores y mantengan sus mensajes y redirecciones.
 
 El formulario de `/login` envía el correo y la contraseña a `/api/v1/auth/authenticate`. No guarda la contraseña.
 

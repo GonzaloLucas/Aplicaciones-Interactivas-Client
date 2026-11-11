@@ -1,13 +1,14 @@
 import "./Register.css";
 import { useState } from "react";
+import { useDispatch, useSelector } from "react-redux";
 import { toast } from "sonner";
 import { Mail, LockKeyhole, ArrowRight, UserRound } from "lucide-react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate, useLocation } from "react-router-dom";
 import AuthLayout from "../../components/auth/AuthLayout/AuthLayout";
 import AuthInput from "../../components/auth/AuthInput/AuthInput";
 import Button from "../../components/common/Button/Button";
 import FormField from "../../components/common/FormField/FormField";
-import { useLocation } from "react-router-dom";
+import { register, fetchUser } from "../../redux/authSlice";
 
 function validate(form) {
   const errors = {};
@@ -22,7 +23,7 @@ function validate(form) {
   return errors;
 }
 
-export default function Register({ onRegister }) {
+export default function Register() {
   const navigate = useNavigate();
   const [form, setForm] = useState({
     firstname: "",
@@ -32,7 +33,8 @@ export default function Register({ onRegister }) {
     confirmPassword: "",
   });
   const [errors, setErrors] = useState({});
-  const [isSubmitting, setIsSubmitting] = useState(false);
+  const loading = useSelector((state) => state.auth.loading);
+  const dispatch = useDispatch();
   const location = useLocation();
   const from = location.state?.from;
 
@@ -48,21 +50,19 @@ export default function Register({ onRegister }) {
 
   function submit(event) {
     event.preventDefault();
-    if (isSubmitting) return;
+    if (loading) return;
     const fieldErrors = validate(form);
     setErrors(fieldErrors);
     if (Object.keys(fieldErrors).length) return;
-    setIsSubmitting(true);
-    onRegister(form)
+    dispatch(register(form))
+      .unwrap()
+      .then((token) => dispatch(fetchUser(token)).unwrap())
       .then(() => {
         const destination = from ? from.pathname + (from.search ?? "") : "/";
         navigate(destination, { replace: true });
       })
       .catch((err) => {
         toast.error(err.message);
-      })
-      .finally(() => {
-        setIsSubmitting(false);
       });
   }
 
@@ -85,7 +85,7 @@ export default function Register({ onRegister }) {
             autoComplete="given-name"
             value={form.firstname}
             onChange={change}
-            disabled={isSubmitting}
+            disabled={loading}
           />
         </FormField>
         <FormField label="Apellido" error={errors.lastname}>
@@ -96,7 +96,7 @@ export default function Register({ onRegister }) {
             autoComplete="family-name"
             value={form.lastname}
             onChange={change}
-            disabled={isSubmitting}
+            disabled={loading}
           />
         </FormField>
         <FormField label="Correo electrónico" error={errors.email}>
@@ -108,7 +108,7 @@ export default function Register({ onRegister }) {
             autoComplete="email"
             value={form.email}
             onChange={change}
-            disabled={isSubmitting}
+            disabled={loading}
           />
         </FormField>
         <FormField label="Contraseña" error={errors.password}>
@@ -120,7 +120,7 @@ export default function Register({ onRegister }) {
             autoComplete="new-password"
             value={form.password}
             onChange={change}
-            disabled={isSubmitting}
+            disabled={loading}
           />
         </FormField>
         <FormField label="Confirmar contraseña" error={errors.confirmPassword}>
@@ -132,11 +132,11 @@ export default function Register({ onRegister }) {
             autoComplete="new-password"
             value={form.confirmPassword}
             onChange={change}
-            disabled={isSubmitting}
+            disabled={loading}
           />
         </FormField>
-        <Button type="submit" disabled={isSubmitting}>
-          {isSubmitting ? "Creando cuenta…" : "Crear Cuenta"}
+        <Button type="submit" disabled={loading}>
+          {loading ? "Creando cuenta…" : "Crear Cuenta"}
           <ArrowRight size={17} />
         </Button>
       </form>
