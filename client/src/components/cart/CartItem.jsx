@@ -5,13 +5,15 @@
 import './CartItem.css';
 import { formatearPrecio } from '../../utils/cart';
 import { PLACEHOLDER, imagenDesdeBase64 } from '../../utils/imagenes';
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { removeItem, updateItemQuantity } from '../../redux/cartSlice';
 import { useNavigate } from 'react-router-dom';
 
 const CartItem = ({ item }) => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
+  const {items} = useSelector((state) => state.products);
+  const producto = items.find((p) => p.id === item.productId);
 
   return (
     <div className="cart-item">
@@ -47,6 +49,7 @@ const CartItem = ({ item }) => {
         <span>{item.quantity}</span>
         <button
           onClick={() => dispatch(updateItemQuantity({ id: item.productId, quantity: item.quantity + 1 }))}
+          disabled={item.quantity >= producto.stock}
           aria-label="Sumar uno"
         >
           +

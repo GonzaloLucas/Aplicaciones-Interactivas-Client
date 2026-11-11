@@ -1,16 +1,14 @@
 import CartItem from "../components/cart/CartItem";
 import CartSummary from "../components/cart/CartSummary";
 import "./ShoppingCartView.css";
-import { useSelector, useDispatch } from 'react-redux';
-import { fetchCartItems } from '../redux/cartSlice';
-import React from "react";
+import { useSelector } from 'react-redux';
 import { useNavigate } from "react-router-dom";
 
 
 const ShoppingCartView = () => {
   const {items, loading, error} = useSelector((state) => state.cart);
-  const dispatch = useDispatch();
   const navigate = useNavigate();
+  
 
   const handleCheckout = () => {
     navigate("/payment");
