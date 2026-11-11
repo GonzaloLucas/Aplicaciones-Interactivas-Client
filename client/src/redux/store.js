@@ -11,5 +11,6 @@ export const store = configureStore({
     auth: authReducer,
     categories: categoriesReducer,
     products: productsReducer,
+    orders: ordersReducer,
   },
 });
