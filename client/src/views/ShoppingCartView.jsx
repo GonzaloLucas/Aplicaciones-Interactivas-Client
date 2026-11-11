@@ -20,14 +20,6 @@ const ShoppingCartView = () => {
         dispatch(fetchCartItems());
     }, [dispatch]);
 
-  // mientras esperamos la respuesta del back
-  if (loading) {
-    return (
-      <main className="shopping-cart-container">
-        <p className="cart-empty-message">Cargando tu carrito...</p>
-      </main>
-    );
-  }
 
   if (error) {
     return (
