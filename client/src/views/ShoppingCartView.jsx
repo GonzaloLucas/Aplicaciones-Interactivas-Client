@@ -1,29 +1,35 @@
-// La vista solo dibuja,no sabe cómo se suma ni cómo se calcula nada: eso lo hace useCart().
-
 import CartItem from "../components/cart/CartItem";
 import CartSummary from "../components/cart/CartSummary";
-import { useCart } from "../hooks/useCart";
-import { useNavigate } from "react-router-dom";
 import "./ShoppingCartView.css";
+import { useSelector, useDispatch } from 'react-redux';
+import { fetchCartItems } from '../redux/cartSlice';
+import React from "react";
+import { useNavigate } from "react-router-dom";
 
 
 const ShoppingCartView = () => {
-  // Desempaquetamos lo que devuelve el hook
-  const { items, cargando, error, subtotal, subtotalOriginal, ahorro, sumar, restar, eliminar } = useCart();
+  const {items, loading, error} = useSelector((state) => state.cart);
+  const dispatch = useDispatch();
   const navigate = useNavigate();
 
   const handleCheckout = () => {
-    navigate('/payment');
+    navigate("/payment");
   };
 
-  // mientras esperamos la respuesta del back
-  if (cargando) {
+  React.useEffect(() => {
+        dispatch(fetchCartItems());
+    }, [dispatch]);
+
+
+  if (error) {
     return (
       <main className="shopping-cart-container">
-        <p className="cart-empty-message">Cargando tu carrito...</p>
+        <p className="cart-error">Error al cargar el carrito: {error}</p>
       </main>
     );
   }
+
+  
 
   return (
     <main className="shopping-cart-container">
@@ -40,19 +46,11 @@ const ShoppingCartView = () => {
               <CartItem
                 key={producto.productId}
                 item={producto}
-                sumar={sumar}
-                restar={restar}
-                eliminar={eliminar}
               />
             ))}
           </div>
 
-          <CartSummary
-            subtotal={subtotal}
-            subtotalOriginal={subtotalOriginal}
-            ahorro={ahorro}
-            onCheckout={handleCheckout}
-          />
+          <CartSummary items={items} onClick={handleCheckout} />
         </div>
       )}
     </main>

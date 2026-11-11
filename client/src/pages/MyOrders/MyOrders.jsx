@@ -1,17 +1,24 @@
 import "./MyOrders.css";
 import { Link } from "react-router-dom";
-import useFetch from "../../hooks/useFetch";
-import { getMyOrders } from "../../services/ordersService";
 import { money } from "../../utils/formatters";
 import { orderDate, orderStatus } from "../../utils/orderFormat";
 import Loader from "../../components/common/Loader/Loader";
 import Alert from "../../components/common/Alert/Alert";
 import RefreshButton from "../../components/common/RefreshButton/RefreshButton";
 import Table from "../../components/common/Table/Table";
+import { useEffect } from "react";
+import { useDispatch, useSelector } from "react-redux";
+import { fetchMyOrders } from "../../redux/ordersSlice";
 
 export default function MyOrders() {
-  const { data, loading, error, reload } = useFetch(getMyOrders);
-  const orders = data || [];
+  const dispatch = useDispatch();
+  const { myItems: orders, loading, error } = useSelector((state) => state.orders);
+
+  const reload = () => dispatch(fetchMyOrders());
+
+  useEffect(() => {
+    dispatch(fetchMyOrders());
+  }, [dispatch]);
 
   return (
     <main className="my-orders">

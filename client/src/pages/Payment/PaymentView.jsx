@@ -1,33 +1,43 @@
 import "./PaymentView.css";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { useDispatch, useSelector } from "react-redux";
 import { Link, useNavigate } from "react-router-dom";
 import { ArrowLeft, Check, ShoppingBag } from "lucide-react";
-import { useCart } from "../../hooks/useCart";
+import { toast } from "sonner";
+import { fetchCartItems, checkout } from "../../redux/cartSlice";
+import {
+  calcularSubtotal,
+  calcularSubtotalOriginal,
+  calcularAhorro,
+} from "../../utils/cart";
 import Payment from "../../components/payment/Payment";
 import PaymentSummary from "../../components/payment/PaymentSummary";
 import Alert from "../../components/common/Alert/Alert";
 import Loader from "../../components/common/Loader/Loader";
 
 export default function PaymentView() {
-  const {
-    items,
-    cargando,
-    error,
-    subtotal,
-    subtotalOriginal,
-    ahorro,
-    finalizarCompra,
-  } = useCart();
+  const { items, loading, error } = useSelector((state) => state.cart);
+  const dispatch = useDispatch();
+  const subtotal = calcularSubtotal(items);
+  const subtotalOriginal = calcularSubtotalOriginal(items);
+  const ahorro = calcularAhorro(items);
   const [isPaying, setIsPaying] = useState(false);
   const navigate = useNavigate();
 
+  useEffect(() => {
+    dispatch(fetchCartItems());
+  }, [dispatch]);
+
   function handleCheckout() {
-    if (isPaying) return;
+    if (isPaying || loading) return;
     setIsPaying(true);
-    finalizarCompra()
+    dispatch(checkout())
+      .unwrap()
       .then((orden) => {
-        if (orden)
-          navigate(`/orden-confirmada/${orden.id}`, { state: { orden } });
+        navigate(`/orden-confirmada/${orden.id}`);
+      })
+      .catch((error) => {
+        toast.error(error.message);
       })
       .finally(() => setIsPaying(false));
   }
@@ -63,7 +73,7 @@ export default function PaymentView() {
           <Alert>{error}</Alert>
         </div>
       )}
-      {cargando ? (
+      {loading && !isPaying ? (
         <Loader text="Preparando tu compra…" />
       ) : items.length ? (
         <div className="payment-view__grid">

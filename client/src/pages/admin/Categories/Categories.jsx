@@ -1,34 +1,54 @@
 import "./Categories.css";
+
+import { useDispatch, useSelector } from "react-redux";
+import { useEffect } from "react";
+
+import {
+  fetchCategories,
+  deleteCategory
+} from "../../../redux/categoriesSlice";
+
 import { toast } from "sonner";
 import { Plus } from "lucide-react";
+
 import Alert from "../../../components/common/Alert/Alert";
 import Loader from "../../../components/common/Loader/Loader";
 import Button from "../../../components/common/Button/Button";
 import SearchInput from "../../../components/common/SearchInput/SearchInput";
-import useFetch from "../../../hooks/useFetch";
+
 import useFilters from "../../../hooks/useFilters";
 import useModal from "../../../hooks/useModal";
+
 import RefreshButton from "../../../components/common/RefreshButton/RefreshButton";
 import { getPageCount } from "../../../utils/pagination";
-import {
-  getCategories,
-  deleteCategory,
-} from "../../../services/categoriesService";
+
 import CategoryTable from "../../../components/admin/categories/CategoryTable/CategoryTable";
 import CategoryForm from "../../../components/admin/categories/CategoryForm/CategoryForm";
 import DeleteConfirmation from "../../../components/common/DeleteConfirmation/DeleteConfirmation";
 import Modal from "../../../components/common/Modal/Modal";
 
 export default function Categories() {
+
+  const dispatch = useDispatch();
+
+  const categories = useSelector(
+    (state) => state.categories.categories
+  );
+
+  const loading = useSelector(
+    (state) => state.categories.loading
+  );
+
+  const error = useSelector(
+    (state) => state.categories.error
+  );
+
   const { filters, page, setPage, changeFilter } = useFilters({
     search: "",
   });
-  const { search } = filters;
-  const { isOpen, selected, isSaving, setIsSaving, open, close } = useModal();
-  const deletion = useModal();
-  const { data, loading, error, reload } = useFetch(getCategories);
 
-  const categories = data || [];
+  const { search } = filters;
+
   const filtered = categories.filter((category) =>
     `${category.name} ${category.description || ""} ${category.id}`
       .toLowerCase()
@@ -37,27 +57,44 @@ export default function Categories() {
 
   const currentPage = Math.min(page, getPageCount(filtered.length));
 
-  function remove() {
-    if (deletion.isSaving) return;
-    deletion.setIsSaving(true);
-    deleteCategory(deletion.selected.id)
-      .then(() => {
-        deletion.close();
-        toast.success("Categoría eliminada correctamente.");
-        reload();
-      })
-      .catch((error) => {
-        toast.error(error.message);
-      })
-      .finally(() => {
-        deletion.setIsSaving(false);
-      });
+  const { isOpen, selected, isSaving, setIsSaving, open, close } = useModal();
+
+  const deletion = useModal();
+
+  useEffect(() => {
+    dispatch(fetchCategories());
+  }, [dispatch]);
+
+  function reload() {
+    dispatch(fetchCategories());
   }
+
+
+  function remove() {
+
+  if (deletion.isSaving) return;
+
+  deletion.setIsSaving(true);
+
+  dispatch(deleteCategory(deletion.selected.id))
+    .unwrap()
+    .then(() => {
+      deletion.close();
+      toast.success("Categoría eliminada correctamente.");
+    })
+    .catch((error) => {
+      toast.error(error.message);
+    })
+    .finally(() => {
+      deletion.setIsSaving(false);
+    });
+  }
+
 
   function saved(message) {
     close();
     toast.success(message);
-    reload();
+  
   }
 
   return (

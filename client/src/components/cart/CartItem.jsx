@@ -5,14 +5,21 @@
 import './CartItem.css';
 import { formatearPrecio } from '../../utils/cart';
 import { PLACEHOLDER, imagenDesdeBase64 } from '../../utils/imagenes';
+import { useDispatch } from 'react-redux';
+import { removeItem, updateItemQuantity } from '../../redux/cartSlice';
+import { useNavigate } from 'react-router-dom';
 
-const CartItem = ({ item, sumar, restar, eliminar }) => {
+const CartItem = ({ item }) => {
+  const dispatch = useDispatch();
+  const navigate = useNavigate();
+
   return (
     <div className="cart-item">
       {/* Si la foto falla al cargar, se muestra el placeholder */}
       <img
         src={imagenDesdeBase64(item.portadaBase64)}
         onError={(e) => { e.target.src = PLACEHOLDER; }}
+        onClick={() => {navigate(`/product-detail/${item.productId}`);}}
         alt={item.name}
         className="cart-item-image"
       />
@@ -30,16 +37,27 @@ const CartItem = ({ item, sumar, restar, eliminar }) => {
       </div>
 
       <div className="cart-item-actions">
-        <button onClick={() => restar(item.productId)} aria-label="Restar uno">-</button>
+        <button
+          onClick={() => dispatch(updateItemQuantity({ id: item.productId, quantity: item.quantity - 1 }))}
+          disabled={item.quantity <= 1}
+          aria-label="Restar uno"
+        >
+          -
+        </button>
         <span>{item.quantity}</span>
-        <button onClick={() => sumar(item.productId)} aria-label="Sumar uno">+</button>
+        <button
+          onClick={() => dispatch(updateItemQuantity({ id: item.productId, quantity: item.quantity + 1 }))}
+          aria-label="Sumar uno"
+        >
+          +
+        </button>
       </div>
 
       <p className="cart-item-subtotal">
         ${formatearPrecio(item.price * item.quantity)}
       </p>
 
-      <button className="delete-btn" onClick={() => eliminar(item.productId)}>
+      <button className="delete-btn" onClick={() => dispatch(removeItem(item.productId))}>
         Eliminar
       </button>
     </div>
