@@ -5,7 +5,12 @@ import Input from "../../../common/Input/Input";
 import Textarea from "../../../common/Textarea/Textarea";
 import Button from "../../../common/Button/Button";
 import FormField from "../../../common/FormField/FormField";
-import { saveCategory } from "../../../../services/categoriesService";
+import { useDispatch } from "react-redux";
+import {
+  createCategory,
+  updateCategory,
+} from "../../../../redux/categoriesSlice";
+
 
 function validateCategory(form) {
   const fieldErrors = {};
@@ -22,6 +27,7 @@ export default function CategoryForm({
   isSaving,
   onSavingChange,
 }) {
+  const dispatch = useDispatch();
   const [form, setForm] = useState({
     name: category?.name || "",
     description: category?.description || "",
@@ -40,11 +46,18 @@ export default function CategoryForm({
     setErrors(fieldErrors);
     if (Object.keys(fieldErrors).length > 0) return;
     onSavingChange(true);
-    saveCategory(category?.id, {
-      ...form,
-      name: form.name.trim(),
-      description: form.description.trim(),
-    })
+    const fields = {
+    ...form,
+    name: form.name.trim(),
+    description: form.description.trim(),
+  };
+
+    const request = category
+      ? dispatch(updateCategory({ id: category.id, ...fields }))
+      : dispatch(createCategory(fields));
+
+    request
+      .unwrap()
       .then(() => {
         onSaved(
           category
@@ -58,8 +71,12 @@ export default function CategoryForm({
       .finally(() => {
         onSavingChange(false);
       });
-  }
+        
+      }
 
+
+
+      
   return (
     <section className="category-form">
       <h2>{category ? "Editar categoría" : "Nueva categoría"}</h2>
