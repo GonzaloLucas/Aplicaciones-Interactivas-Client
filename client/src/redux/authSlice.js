@@ -1,43 +1,20 @@
 import axios from "axios";
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
-import { API_URL, TOKEN_KEY, USER_KEY } from "../config/constants";
-
-export function logout() {
-  localStorage.removeItem(TOKEN_KEY);
-  localStorage.removeItem(USER_KEY);
-}
-
-export function getUser() {
-  if (!localStorage.getItem(TOKEN_KEY)) {
-    localStorage.removeItem(USER_KEY);
-    return null;
-  }
-  try {
-    const user = JSON.parse(localStorage.getItem(USER_KEY));
-    if (user?.email) return user;
-  } catch {}
-  logout();
-  return null;
-}
+import { API_URL } from "../config/constants";
 
 export const fetchUser = createAsyncThunk(
   "auth/fetchUser",
-  async (token, { dispatch }) => {
+  async (token, { dispatch, getState }) => {
     try {
       const { data } = await axios.get(`${API_URL}/api/v1/auth/me`, {
         headers: { Authorization: `Bearer ${token}` },
       });
 
-      localStorage.setItem(TOKEN_KEY, token);
-      localStorage.setItem(USER_KEY, JSON.stringify(data));
       return data;
     } catch (error) {
       if (!error.response) throw new Error("No se pudo conectar con la API.");
       if (error.response.status === 401) {
-        if (localStorage.getItem(TOKEN_KEY) === token) {
-          logout();
-          dispatch(clearUser());
-        }
+        if (getState().auth.token === token) dispatch(clearUser());
         throw new Error("La sesión no es válida. Volvé a iniciar sesión.");
       }
       throw new Error("No se pudieron obtener los datos de la cuenta.");
@@ -84,10 +61,11 @@ export const register = createAsyncThunk("auth/register", async (form) => {
 
 const authSlice = createSlice({
   name: "auth",
-  initialState: { user: getUser(), loading: false, error: null },
+  initialState: { user: null, token: null, loading: false, error: null },
   reducers: {
     clearUser(state) {
       state.user = null;
+      state.token = null;
       state.loading = false;
       state.error = null;
     },
@@ -110,7 +88,9 @@ const authSlice = createSlice({
         state.loading = true;
         state.error = null;
       })
-      .addCase(login.fulfilled, (state) => {
+      .addCase(login.fulfilled, (state, action) => {
+        state.token = action.payload;
+        state.user = null;
         // La carga termina cuando responde /me.
         state.loading = true;
       })
@@ -122,7 +102,9 @@ const authSlice = createSlice({
         state.loading = true;
         state.error = null;
       })
-      .addCase(register.fulfilled, (state) => {
+      .addCase(register.fulfilled, (state, action) => {
+        state.token = action.payload;
+        state.user = null;
         // La carga termina cuando responde /me.
         state.loading = true;
       })

@@ -1,4 +1,6 @@
 import "./MyOrders.css";
+import { useEffect } from "react";
+import { useDispatch, useSelector } from "react-redux";
 import { Link } from "react-router-dom";
 import { money } from "../../utils/formatters";
 import { orderDate, orderStatus } from "../../utils/orderFormat";
@@ -6,13 +8,15 @@ import Loader from "../../components/common/Loader/Loader";
 import Alert from "../../components/common/Alert/Alert";
 import RefreshButton from "../../components/common/RefreshButton/RefreshButton";
 import Table from "../../components/common/Table/Table";
-import { useEffect } from "react";
-import { useDispatch, useSelector } from "react-redux";
 import { fetchMyOrders } from "../../redux/ordersSlice";
 
 export default function MyOrders() {
   const dispatch = useDispatch();
-  const { myItems: orders, loading, error } = useSelector((state) => state.orders);
+  const {
+    myItems: orders,
+    loading,
+    error,
+  } = useSelector((state) => state.orders);
 
   const reload = () => dispatch(fetchMyOrders());
 
@@ -56,7 +60,9 @@ export default function MyOrders() {
                   <tr>
                     <th>PRODUCTO</th>
                     <th>CANTIDAD</th>
-                    <th>PRECIO</th>
+                    <th>PRECIO ORIGINAL</th>
+                    <th>DESCUENTO</th>
+                    <th>PRECIO DE COMPRA</th>
                     <th>SUBTOTAL</th>
                   </tr>
                 </thead>
@@ -65,12 +71,27 @@ export default function MyOrders() {
                     <tr key={index}>
                       <td>{item.productName}</td>
                       <td>{item.quantity}</td>
+                      <td>
+                        {item.originalUnitPrice == null
+                          ? "—"
+                          : money(item.originalUnitPrice)}
+                      </td>
+                      <td>
+                        {item.discountPercentage == null
+                          ? "—"
+                          : `${item.discountPercentage}%`}
+                      </td>
                       <td>{money(item.unitPrice)}</td>
                       <td>{money(item.subtotal)}</td>
                     </tr>
                   ))}
                 </tbody>
               </Table>
+              {(order.details || []).some(
+                (item) =>
+                  item.originalUnitPrice == null ||
+                  item.discountPercentage == null
+              ) && <p>—: dato no registrado en esta orden.</p>}
               {!order.details?.length && (
                 <p>Esta orden no tiene artículos registrados.</p>
               )}

@@ -21,7 +21,9 @@ export default function OrderDetail({ order, onClose }) {
           <tr>
             <th>PRODUCTO</th>
             <th>CANTIDAD</th>
-            <th>PRECIO</th>
+            <th>PRECIO ORIGINAL</th>
+            <th>DESCUENTO</th>
+            <th>PRECIO DE COMPRA</th>
             <th>SUBTOTAL</th>
           </tr>
         </thead>
@@ -30,12 +32,30 @@ export default function OrderDetail({ order, onClose }) {
             <tr key={index}>
               <td>{item.productName}</td>
               <td>{item.quantity}</td>
+              <td>
+                {item.originalUnitPrice == null
+                  ? "—"
+                  : money(item.originalUnitPrice)}
+              </td>
+              <td>
+                {item.discountPercentage == null
+                  ? "—"
+                  : `${item.discountPercentage}%`}
+              </td>
               <td>{money(item.unitPrice)}</td>
               <td>{money(item.subtotal)}</td>
             </tr>
           ))}
         </tbody>
       </Table>
+      {(order.details || []).some(
+        (item) =>
+          item.originalUnitPrice == null || item.discountPercentage == null
+      ) && (
+        <p className="order-detail__muted">
+          —: dato no registrado en esta orden.
+        </p>
+      )}
       {!order.details?.length && (
         <p className="order-detail__muted">
           Este pedido no tiene artículos registrados.

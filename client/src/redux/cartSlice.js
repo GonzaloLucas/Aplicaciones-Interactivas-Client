@@ -1,14 +1,13 @@
 import axios from "axios";
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
-import { TOKEN_KEY } from "../config/constants";
 
 
 export const fetchCart = createAsyncThunk(
   "cart/fetchCart",
-    async () => {
+    async (_, { getState }) => {
       const {data} = await axios.get("http://localhost:4002/cart", {
         headers: {
-          "Authorization": "Bearer " + localStorage.getItem(TOKEN_KEY),
+          "Authorization": "Bearer " + getState().auth.token,
         },
       });
       return data;
@@ -17,10 +16,10 @@ export const fetchCart = createAsyncThunk(
 
 export const fetchCartItems = createAsyncThunk(
   "cart/fetchCartItems",
-    async () => {
+    async (_, { getState }) => {
       const {data} = await axios.get("http://localhost:4002/cart/items", {
         headers: {
-          "Authorization": "Bearer " + localStorage.getItem(TOKEN_KEY),
+          "Authorization": "Bearer " + getState().auth.token,
         },
       });
       return data;
@@ -29,10 +28,10 @@ export const fetchCartItems = createAsyncThunk(
 
 export const addItem = createAsyncThunk(
   "cart/addItem",
-    async (newItem) => {
+    async (newItem, { getState }) => {
       const {data} = await axios.post("http://localhost:4002/cart/items", newItem, {
         headers: {
-          "Authorization": "Bearer " + localStorage.getItem(TOKEN_KEY),
+          "Authorization": "Bearer " + getState().auth.token,
         },
       });
       return data;
@@ -41,10 +40,10 @@ export const addItem = createAsyncThunk(
 
 export const removeItem = createAsyncThunk(
   "cart/removeItem",
-    async (productId) => {
+    async (productId, { getState }) => {
       const {data} = await axios.delete(`http://localhost:4002/cart/items/${productId}`, {
         headers: {
-          "Authorization": "Bearer " + localStorage.getItem(TOKEN_KEY),
+          "Authorization": "Bearer " + getState().auth.token,
         },
       });
       return data;
@@ -53,11 +52,11 @@ export const removeItem = createAsyncThunk(
 
 export const updateItemQuantity = createAsyncThunk(
   "cart/updateItemQuantity",
-    async (updatedItem) => {
+    async (updatedItem, { getState }) => {
       const {id, quantity} = updatedItem;
       const {data} = await axios.put(`http://localhost:4002/cart/items/${id}`, { quantity }, {
         headers: {
-          "Authorization": "Bearer " + localStorage.getItem(TOKEN_KEY),
+          "Authorization": "Bearer " + getState().auth.token,
         },
       });
       return data;
@@ -66,13 +65,13 @@ export const updateItemQuantity = createAsyncThunk(
 
 export const checkout = createAsyncThunk(
   "cart/checkout",
-    async () => {
+    async (_, { getState }) => {
       const {data} = await axios.post(
         "http://localhost:4002/orders/checkout",
         null,
         {
           headers: {
-            "Authorization": "Bearer " + localStorage.getItem(TOKEN_KEY),
+            "Authorization": "Bearer " + getState().auth.token,
           },
         }
       );

@@ -26,9 +26,7 @@ La API debe estar funcionando en `http://localhost:4002`, con su base de datos c
 - `/admin/categorias`: búsqueda, creación y edición de categorías.
 - `/admin/pedidos`: consulta de pedidos, filtros por cliente, número, estado y fecha, y detalle de sus artículos.
 
-Los formularios se abren en modales. Los errores de validación aparecen debajo de cada campo. Los avisos de guardado se muestran con Sonner.
-
-La lista de productos usa una sola consulta. El detalle se pide al editar un producto y las categorías se cargan al abrir su formulario. La búsqueda y la paginación se hacen con los datos cargados en el navegador.
+Los formularios del admin se abren en modales. Los errores de validación aparecen debajo de cada campo y los avisos se muestran con Sonner.
 
 ## Organización
 
@@ -38,10 +36,9 @@ Dentro de `src`:
 - `components/common`: botones, campos, tablas, modales, avisos y otros componentes reutilizables.
 - `components/admin`: componentes propios del panel.
 - `components/store`: componentes de la tienda.
-- `layouts`: estructura del panel, con sidebar y topbar.
-- `hooks`: lógica compartida de consultas, filtros, modales y sesión.
-- `redux`: store y slice de autenticación.
-- `services`: funciones que consultan o guardan datos en la API.
+- `layouts`: estructura de la tienda y del panel de administración.
+- `hooks`: lógica compartida de filtros y modales.
+- `redux`: store y slices de autenticación, carrito, productos, categorías y pedidos.
 - `config`: constantes y navegación del admin.
 - `utils`: funciones para mostrar precios, fechas y paginación.
 - `styles/global.css`: estilos base de la página.
@@ -57,40 +54,24 @@ Los imports van juntos, en este orden: CSS, dependencias y archivos locales.
 ## Librerías
 
 - React Router: navegación entre vistas.
-- Redux Toolkit y React Redux: estado compartido del usuario autenticado.
-- Axios: consultas de autenticación a la API.
+- Redux Toolkit y React Redux: estado compartido de la aplicación.
+- Redux Persist: conserva el usuario y el token al recargar.
+- Axios: peticiones a la API desde los slices.
 - Lucide React: iconos.
 - Sonner: notificaciones temporales.
 - clsx: clases CSS condicionales.
 
-## Sesión
+## Autenticación
 
-`redux/authSlice.js` contiene `fetchUser`, un `createAsyncThunk` que consulta `/me` con Axios. El slice guarda `user`, `loading` y `error`, usando los casos `pending`, `fulfilled` y `rejected`.
+Login y registro usan Axios y guardan el token recibido en Redux. Después, `fetchUser` consulta `/me` con ese token y guarda los datos del usuario. Los formularios usan `loading` para esperar y muestran los errores con Sonner.
 
-`redux/store.js` configura el store y el estado inicial de `authSlice` recupera el usuario guardado al recargar. `main.jsx` conecta Redux a React con `Provider`. `App` y los formularios usan `useSelector` y `useDispatch` directamente.
+Redux Persist conserva únicamente `user` y `token` en `localStorage`, bajo la clave `persist:auth`, y los recupera al recargar. Al cerrar sesión, `clearUser()` limpia ambos valores.
 
-Login y registro hacen sus POST con Axios desde `authSlice`. Después de obtener el token, cada formulario despacha `fetchUser(token)` para completar la sesión. `loading` cubre ambos pasos y los formularios lo leen desde Redux; los errores se guardan en `error` y se muestran mediante los toast existentes. `getUser` y `logout` también están en el slice y se encargan de leer y eliminar los datos guardados. `.unwrap()` permite que los formularios reciban los errores y mantengan sus mensajes y redirecciones.
-
-El formulario de `/login` envía el correo y la contraseña a `/api/v1/auth/authenticate`. No guarda la contraseña.
-
-- Una cuenta ADMIN entra al panel.
-- Una cuenta USER entra a la tienda.
-- Sin sesión, entrar a `/admin` lleva al login.
-- Cerrar sesión elimina los datos guardados y vuelve a la tienda.
-
-El token y el usuario se guardan en `localStorage` con las claves `bambu-token` y `bambu-user`. El usuario completo se obtiene desde `/api/v1/auth/me` después del login o registro y se restaura al recargar. Sus claves están en `config/constants.js`. La API sigue validando el token y los permisos en cada operación.
-
-El login y el registro devuelven solo `access_token`. Después se consulta `GET /api/v1/auth/me` con el token para obtener el rol de la cuenta autenticada. Este endpoint requiere sesión y devuelve `id`, `email`, `firstName`, `lastName` y `role`, sin contraseña ni hash. El frontend usa el rol para navegar; el backend controla los permisos reales.
-
-El registro usa `/api/v1/auth/register` con nombre, apellido, correo y contraseña. La API crea cuentas USER y devuelve un token para iniciar la sesión automáticamente. El formulario comprueba que la contraseña tenga al menos 8 caracteres y coincida con su confirmación.
-
-Las cuentas ADMIN deben estar configuradas en el backend; el registro público no permite elegir ese rol. La recuperación de contraseña todavía no está implementada.
+El backend valida el token y los permisos. Las cuentas ADMIN pueden acceder al panel; el registro crea cuentas USER.
 
 ## Carrito
 
-La vista de carrito consulta `GET /cart`, permite cambiar cantidades con `PUT /cart/items/{productId}`, eliminar productos con `DELETE /cart/items/{productId}` y cerrar la compra con `POST /orders/checkout` y `POST /orders/pay/{id}`.
-
-Si querés probarla sin flujo completo desde el front, podés iniciar sesión por API y guardar manualmente el token en `localStorage` con la clave `bambu-token`, luego abrir `http://localhost:5173/cart`.
+El carrito carga los artículos con `GET /cart/items`. Permite cambiar cantidades y eliminar productos. Desde `/payment`, confirmar la compra crea una orden con `POST /orders/checkout` y muestra su confirmación.
 
 ## Comprobar el proyecto
 

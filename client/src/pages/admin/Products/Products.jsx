@@ -8,7 +8,6 @@ import Loader from "../../../components/common/Loader/Loader";
 import Button from "../../../components/common/Button/Button";
 import Select from "../../../components/common/Select/Select";
 import SearchInput from "../../../components/common/SearchInput/SearchInput";
-import useFetch from "../../../hooks/useFetch";
 import useFilters from "../../../hooks/useFilters";
 import useModal from "../../../hooks/useModal";
 import RefreshButton from "../../../components/common/RefreshButton/RefreshButton";
@@ -18,7 +17,7 @@ import {
   fetchProductById,
   deleteProduct,
 } from "../../../redux/productsSlice";
-import { getCategories } from "../../../services/categoriesService";
+import { fetchCategories } from "../../../redux/categoriesSlice";
 import ProductTable from "../../../components/admin/products/ProductTable/ProductTable";
 import ProductForm from "../../../components/admin/products/ProductForm/ProductForm";
 import DeleteConfirmation from "../../../components/common/DeleteConfirmation/DeleteConfirmation";
@@ -47,11 +46,19 @@ export default function Products() {
 
   const products = items || [];
   const {
-    data: categories,
+    categories,
     loading: categoriesLoading,
     error: categoriesError,
-    reload: reloadCategories,
-  } = useFetch(isOpen ? getCategories : null);
+  } = useSelector((state) => state.categories);
+
+  function reloadCategories() {
+    dispatch(fetchCategories());
+  }
+
+  function openProduct(product) {
+    reloadCategories();
+    open(product);
+  }
 
   const filtered = products.filter((product) => {
     const matchesSearch = `${product.name} ${product.id}`
@@ -76,7 +83,7 @@ export default function Products() {
   function edit(product) {
     if (isLoadingDetail) return;
     setIsLoadingDetail(true);
-    open(product);
+    openProduct(product);
     dispatch(fetchProductById(product.id))
       .unwrap()
       .then((detail) => {
@@ -120,7 +127,7 @@ export default function Products() {
           <Button
             variant="primary"
             disabled={isLoadingDetail}
-            onClick={() => open()}
+            onClick={() => openProduct()}
           >
             <Plus size={17} />
             Nuevo producto

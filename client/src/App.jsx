@@ -1,7 +1,7 @@
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { Toaster } from "sonner";
 import { useDispatch, useSelector } from "react-redux";
-import { clearUser, logout as clearSession } from "./redux/authSlice";
+import { clearUser } from "./redux/authSlice";
 import StoreLayout from "./layouts/StoreLayout/StoreLayout";
 import AdminLayout from "./layouts/AdminLayout/AdminLayout";
 import Dashboard from "./pages/admin/Dashboard/Dashboard";
@@ -25,7 +25,6 @@ export default function App() {
   const dispatch = useDispatch();
 
   function logout() {
-    clearSession();
     dispatch(clearUser());
   }
 

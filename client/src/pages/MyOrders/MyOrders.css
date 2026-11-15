@@ -44,7 +44,7 @@
   content: "−";
 }
 .my-orders__order table {
-  min-width: 500px;
+  min-width: 700px;
 }
 .my-orders__order > p,
 .my-orders__empty {
