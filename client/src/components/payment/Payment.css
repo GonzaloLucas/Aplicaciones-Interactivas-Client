@@ -1,0 +1,39 @@
+.payment {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 1px solid #e1e9da;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 4px 18px #233b1c03;
+  overflow: hidden;
+}
+.payment__wallet {
+  display: grid;
+  justify-items: center;
+  padding: 42px 32px 50px;
+  text-align: center;
+  border-top: 1px solid #edf1e8;
+}
+.payment__wallet > span {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  background: #edf5e7;
+  color: #355c2d;
+  border-radius: 50%;
+}
+.payment__wallet h3 {
+  margin: 20px 0 8px;
+  font-size: 18px;
+  font-weight: 500;
+  color: #244727;
+}
+.payment__wallet p {
+  max-width: 320px;
+  margin: 0;
+  color: #77816f;
+  line-height: 1.8;
+  font-size: 13px;
+}
