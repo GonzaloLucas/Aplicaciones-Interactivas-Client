@@ -1,36 +1,29 @@
 import React, { useState, useEffect } from 'react';
+import { useSelector, useDispatch } from 'react-redux';
 import { ProductGrid } from '../ProductGrid/ProductGrid';
 import { SearchPagination } from '../SearchPagination/SearchPagination';
 import { SortDropdown } from '../SortDropdown/SortDropdown';
-import { fetchAdvancedProducts } from '../../../services/productService';
+import { fetchAdvancedProducts } from '../../../redux/productsSlice';
 import './ProductCatalog.css';
 
 export const ProductCatalog = ({ selectedCategory, priceRange, currentPage, setCurrentPage, searchTerm }) => {
-    const [products, setProducts] = useState([]);
-    const [totalPages, setTotalPages] = useState(1);
+    const { catalog, loading } = useSelector((state) => state.products);
+    const dispatch = useDispatch();
     const [currentSort, setCurrentSort] = useState('');
-    const [isLoading, setIsLoading] = useState(false);
     const itemsPerPage = 9;
 
     useEffect(() => {
-        setIsLoading(true);
-
-        fetchAdvancedProducts({
-            page: currentPage,
-            size: itemsPerPage,
-            searchTerm,
-            categoryId: selectedCategory,
-            priceRange,
-            sortType: currentSort,
-        })
-            .then((data) => {
-                setProducts(data.content || []);
-                setTotalPages(data.totalPages || 1);
+        dispatch(
+            fetchAdvancedProducts({
+                page: currentPage,
+                size: itemsPerPage,
+                searchTerm,
+                categoryId: selectedCategory,
+                priceRange,
+                sortType: currentSort,
             })
-            .catch((error) => console.error('Error al cargar productos', error))
-            .finally(() => setIsLoading(false));
-
-    }, [selectedCategory, priceRange, currentPage, currentSort, searchTerm]);
+        );
+    }, [dispatch, selectedCategory, priceRange, currentPage, currentSort, searchTerm]);
 
     const handleSortChange = (sortId) => {
         setCurrentSort(sortId);
@@ -44,12 +37,12 @@ export const ProductCatalog = ({ selectedCategory, priceRange, currentPage, setC
                 onSortChange={handleSortChange}
             />
 
-            <ProductGrid products={products} isLoading={isLoading} />
+            <ProductGrid products={catalog.items} isLoading={loading} />
 
-            {totalPages > 1 && (
+            {catalog.totalPages > 1 && (
                 <SearchPagination
                     currentPage={currentPage}
-                    totalPages={totalPages}
+                    totalPages={catalog.totalPages}
                     onPageChange={setCurrentPage}
                 />
             )}

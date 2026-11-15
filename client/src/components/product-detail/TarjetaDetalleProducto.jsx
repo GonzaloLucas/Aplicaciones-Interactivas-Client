@@ -1,7 +1,8 @@
 import "./TarjetaDetalleProducto.css";
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
-import { getProduct } from "../../services/productsService";
+import { useSelector, useDispatch } from "react-redux";
+import { fetchProductById } from "../../redux/productsSlice";
 import GaleriaDetalle from "./GaleriaDetalle";
 import DescripcionProducto from "./DescripcionProducto";
 import PrecioProducto from "./PrecioProducto";
@@ -12,26 +13,20 @@ import Beneficios from "./Beneficios";
 import Cantidad from "./Cantidad";
 export default function TarjetaDetalleProducto() {
   const { id } = useParams();
-  const [productoSeleccionado, setProductoSeleccionado] = useState(null);
+  const { selectedProduct, loading } = useSelector((state) => state.products);
+  const dispatch = useDispatch();
   const [cantidad, setCantidad] = useState(1);
 
   useEffect(() => {
-    let activo = true;
+    dispatch(fetchProductById(id));
+  }, [dispatch, id]);
 
-    getProduct(id)
-      .then((data) => {
-        if (activo) setProductoSeleccionado(data);
-      })
-      .catch((error) => {
-        console.error("Error al cargar el producto:", error);
-      });
+  const productoSeleccionado =
+    selectedProduct && String(selectedProduct.id) === String(id)
+      ? selectedProduct
+      : null;
 
-    return () => {
-      activo = false;
-    };
-  }, [id]);
-
-  if (!productoSeleccionado) {
+  if (loading || !productoSeleccionado) {
     return <p className="product-detail-card-message">Cargando producto...</p>;
   }
 
