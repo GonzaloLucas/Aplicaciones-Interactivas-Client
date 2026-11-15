@@ -1,12 +1,31 @@
-import React from 'react'
-import PaymentMethod from './PaymentMethod';
+import "./PaymentMethodList.css";
+import { CreditCard, Wallet } from "lucide-react";
+import PaymentMethod from "./PaymentMethod";
+import PaymentSection from "./PaymentSection";
 
-export default function PaymentMethodList({ onClick }) {
+export default function PaymentMethodList({ selectedMethod, onClick }) {
   return (
-    <div>
-        <h2>Añade tu información de pago</h2>
-      <PaymentMethod method="Tarjeta de Crédito" icon="💳" onClick={() => onClick('card')} />
-      <PaymentMethod method="Mercado Pago" icon="🏦" onClick={() => onClick('mp')} />
-    </div>
-  )
+    <PaymentSection
+      number="01"
+      title="Elegí cómo pagar"
+      description="Seleccioná el método de pago que prefieras."
+    >
+      <div className="payment-method-list__options">
+        <PaymentMethod
+          method="Tarjeta"
+          description="Crédito o débito"
+          icon={CreditCard}
+          selected={selectedMethod === "card"}
+          onClick={() => onClick("card")}
+        />
+        <PaymentMethod
+          method="Mercado Pago"
+          description="Billetera digital"
+          icon={Wallet}
+          selected={selectedMethod === "mp"}
+          onClick={() => onClick("mp")}
+        />
+      </div>
+    </PaymentSection>
+  );
 }
