@@ -1,12 +1,11 @@
 import axios from "axios";
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
-import { API_URL, TOKEN_KEY } from "../config/constants";
+import { API_URL } from "../config/constants";
 
-const authHeaders = () => ({
-  headers: { Authorization: "Bearer " + localStorage.getItem(TOKEN_KEY) },
+const authHeaders = (token) => ({
+  headers: { Authorization: "Bearer " + token },
 });
 
-// Mismos mensajes que mostraba request() antes de pasar a axios
 const getErrorMessage = (error) => {
   if (!error.response) return "No se pudo conectar con la API.";
   if (error.response.status === 401)
@@ -17,21 +16,26 @@ const getErrorMessage = (error) => {
 };
 
 // GET /orders (administrador: todas las órdenes)
-export const fetchOrders = createAsyncThunk("orders/fetchOrders", async () => {
-  const { data } = await axios
-    .get(`${API_URL}/orders`, authHeaders())
-    .catch((error) => {
-      throw new Error(getErrorMessage(error));
-    });
-  return data.content || [];
-});
+export const fetchOrders = createAsyncThunk(
+  "orders/fetchOrders",
+  async (_, { getState }) => {
+    const token = getState().auth.token;
+    const { data } = await axios
+      .get(`${API_URL}/orders`, authHeaders(token))
+      .catch((error) => {
+        throw new Error(getErrorMessage(error));
+      });
+    return data.content || [];
+  }
+);
 
 // GET /orders/my-orders (las órdenes del usuario logueado)
 export const fetchMyOrders = createAsyncThunk(
   "orders/fetchMyOrders",
-  async () => {
+  async (_, { getState }) => {
+    const token = getState().auth.token;
     const { data } = await axios
-      .get(`${API_URL}/orders/my-orders`, authHeaders())
+      .get(`${API_URL}/orders/my-orders`, authHeaders(token))
       .catch((error) => {
         throw new Error(getErrorMessage(error));
       });

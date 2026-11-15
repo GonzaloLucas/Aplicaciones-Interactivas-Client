@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { useSelector, useDispatch } from "react-redux";
 import { SectionHeaderMainpage } from "./section-header-mainpage";
 import { CategorySquare } from "./CategorySquare";
-import { getCategories } from "../services/categoriesService";
+import { fetchCategories } from "../redux/categoriesSlice";
 import { fetchProductsByCategory } from "../redux/productsSlice";
 import { base64ToImageSrc } from "../utils/imagen";
 import { ID_SECCION_CATEGORIAS } from "../utils/navegacion";
@@ -14,25 +14,17 @@ const CANTIDAD_CATEGORIAS_INICIALES = 3;
 export const CategoryExplorerMainpage = () => {
   const { categoryProducts } = useSelector((state) => state.products);
   const dispatch = useDispatch();
-  const [categorias, setCategorias] = useState([]);
-  const [estado, setEstado] = useState("cargando"); // "cargando" | "listo" | "error"
+  const {
+    categories: categorias,
+    loading,
+    error,
+  } = useSelector((state) => state.categories);
 
   useEffect(() => {
-    let activo = true;
-
-    getCategories().then(
-      (data) => {
-        if (!activo) return;
-
-        const lista = data.map((categoria) => ({
-          id: categoria.id,
-          nombre: categoria.name,
-        }));
-
-        setCategorias(lista);
-        setEstado("listo");
-
-        lista.forEach((categoria) => {
+    dispatch(fetchCategories())
+      .unwrap()
+      .then((categorias) => {
+        categorias.forEach((categoria) => {
           dispatch(
             fetchProductsByCategory({
               categoryId: categoria.id,
@@ -41,16 +33,10 @@ export const CategoryExplorerMainpage = () => {
             })
           );
         });
-      },
-      () => {
-        if (!activo) return;
-        setEstado("error");
-      }
-    );
-
-    return () => {
-      activo = false;
-    };
+      })
+      .catch(() => {
+        // El error ya queda guardado en el slice de categorías.
+      });
   }, [dispatch]);
 
   const [mostrarMas, setMostrarMas] = useState(false);
@@ -62,32 +48,32 @@ export const CategoryExplorerMainpage = () => {
     <section id={ID_SECCION_CATEGORIAS} className="category-explorer-mainpage">
       <SectionHeaderMainpage titulo="Explorar por Categoría" />
 
-      {estado === "cargando" && (
+      {loading && (
         <p className="category-explorer-mainpage-mensaje">
           Cargando categorías...
         </p>
       )}
 
-      {estado === "error" && (
+      {error && (
         <p className="category-explorer-mainpage-mensaje">
           No se pudieron cargar las categorías. Verificá que el servidor esté
           activo.
         </p>
       )}
 
-      {estado === "listo" && categorias.length === 0 && (
+      {!loading && !error && categorias.length === 0 && (
         <p className="category-explorer-mainpage-mensaje">
           Todavía no hay categorías.
         </p>
       )}
 
-      {categorias.length > 0 && (
+      {!error && categorias.length > 0 && (
         <div className="category-explorer-mainpage-lista">
           {categoriasVisibles.map((categoria) => (
             <CategorySquare
               key={categoria.id}
               categoryId={categoria.id}
-              nombre={categoria.nombre}
+              nombre={categoria.name}
               imagen={base64ToImageSrc(
                 categoryProducts[categoria.id]?.[0]?.portadaBase64
               )}
@@ -95,8 +81,11 @@ export const CategoryExplorerMainpage = () => {
           ))}
         </div>
       )}
-      {categorias.length > CANTIDAD_CATEGORIAS_INICIALES && (
-        <BotonMostrarMas mostrarMas={mostrarMas} setMostrarMas={() => setMostrarMas(!mostrarMas)} />
+      {!error && categorias.length > CANTIDAD_CATEGORIAS_INICIALES && (
+        <BotonMostrarMas
+          mostrarMas={mostrarMas}
+          setMostrarMas={() => setMostrarMas(!mostrarMas)}
+        />
       )}
     </section>
   );

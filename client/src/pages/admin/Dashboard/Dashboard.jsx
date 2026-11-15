@@ -4,10 +4,9 @@ import { useSelector, useDispatch } from "react-redux";
 import { Link } from "react-router-dom";
 import Alert from "../../../components/common/Alert/Alert";
 import Loader from "../../../components/common/Loader/Loader";
-import useFetch from "../../../hooks/useFetch";
 import { fetchProducts } from "../../../redux/productsSlice";
-import { getCategories } from "../../../services/categoriesService";
-import { getOrders } from "../../../services/ordersService";
+import { fetchCategories } from "../../../redux/categoriesSlice";
+import { fetchOrders } from "../../../redux/ordersSlice";
 import Stats from "../../../components/admin/Stats/Stats";
 import { adminNavigation } from "../../../config/adminNavigation";
 
@@ -17,31 +16,31 @@ export default function Dashboard() {
     loading: productsLoading,
     error: productsError,
   } = useSelector((state) => state.products);
+  const {
+    items: orders,
+    loading: ordersLoading,
+    error: ordersError,
+  } = useSelector((state) => state.orders);
+  const {
+    categories: categoriesData,
+    loading: categoriesLoading,
+    error: categoriesError,
+  } = useSelector((state) => state.categories);
   const dispatch = useDispatch();
 
   useEffect(() => {
     dispatch(fetchProducts());
+    dispatch(fetchOrders());
+    dispatch(fetchCategories());
   }, [dispatch]);
 
-  const {
-    data: orders,
-    loading: ordersLoading,
-    error: ordersError,
-    reload: reloadOrders,
-  } = useFetch(getOrders);
-  const {
-    data: categoriesData,
-    loading: categoriesLoading,
-    error: categoriesError,
-    reload: reloadCategories,
-  } = useFetch(getCategories);
   const loading = productsLoading || ordersLoading || categoriesLoading;
   const error = productsError || ordersError || categoriesError;
 
   function reload() {
     dispatch(fetchProducts());
-    reloadOrders();
-    reloadCategories();
+    dispatch(fetchOrders());
+    dispatch(fetchCategories());
   }
   const products = productsData || [];
   const categories = categoriesData || [];
@@ -65,7 +64,9 @@ export default function Dashboard() {
       {loading ? (
         <Loader text="Cargando resumen…" />
       ) : (
-        !error && <Stats products={products} categories={categories} sales={sales} />
+        !error && (
+          <Stats products={products} categories={categories} sales={sales} />
+        )
       )}
       <section className="admin-summary__links">
         {adminNavigation

@@ -1,28 +1,26 @@
-import React, { useState, useEffect } from 'react';
-import { CategoryList } from './CategoryList';
-import { getCategories } from '../../../services/categoriesService';
-import './CategoryFilter.css';
+import "./CategoryFilter.css";
+import { useEffect } from "react";
+import { useDispatch, useSelector } from "react-redux";
+import { CategoryList } from "./CategoryList";
+import { fetchCategories } from "../../../redux/categoriesSlice";
 
 export const CategoryFilter = ({ selectedCategory, setSelectedCategory }) => {
-    const [categories, setCategories] = useState([]);
-    const [isLoading, setIsLoading] = useState(true);
+  const { categories, loading } = useSelector(
+    (state) => state.categories
+  );
+  const dispatch = useDispatch();
 
-    useEffect(() => {
-    getCategories()
-        .then(setCategories)
-        .catch((error) => console.error('Error al cargar categorías', error))
-        .finally(() => setIsLoading(false));
-    }, []);
+  useEffect(() => {
+    dispatch(fetchCategories());
+  }, [dispatch]);
 
-    if (isLoading) {
-        return <p className="category-name">Cargando categorías...</p>;
-    }
+  if (loading) return <p className="category-name">Cargando categorías...</p>;
 
-    return (
-        <CategoryList
-            categories={categories}
-            selectedCategory={selectedCategory}
-            onCategoryChange={setSelectedCategory}
-        />
-    );
+  return (
+    <CategoryList
+      categories={categories}
+      selectedCategory={selectedCategory}
+      onCategoryChange={setSelectedCategory}
+    />
+  );
 };

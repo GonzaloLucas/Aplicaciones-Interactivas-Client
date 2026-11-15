@@ -1,6 +1,6 @@
 import axios from "axios";
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
-import { API_URL, TOKEN_KEY } from "../config/constants";
+import { API_URL } from "../config/constants";
 
 
 export const fetchProducts = createAsyncThunk(
@@ -63,7 +63,7 @@ export const fetchProductsByCategory = createAsyncThunk(
 
 export const createProduct = createAsyncThunk(
   "products/createProduct",
-  async ({ fields, files = [] }) => {
+  async ({ fields, files = [] }, { getState }) => {
     const body = new FormData();
     ["name", "description", "price", "stock", "categoryId"].forEach((key) =>
       body.append(key, fields[key])
@@ -72,7 +72,7 @@ export const createProduct = createAsyncThunk(
 
     const { data } = await axios.post(`${API_URL}/products`, body, {
       headers: {
-        "Authorization": "Bearer " + localStorage.getItem(TOKEN_KEY),
+        "Authorization": "Bearer " + getState().auth.token,
       },
     });
     return data;
@@ -81,7 +81,7 @@ export const createProduct = createAsyncThunk(
 
 export const updateProduct = createAsyncThunk(
   "products/updateProduct",
-  async ({ id, fields, files = [] }) => {
+  async ({ id, fields, files = [] }, { getState }) => {
     const body = new FormData();
     ["name", "description", "price", "stock", "categoryId"].forEach((key) =>
       body.append(key, fields[key])
@@ -90,7 +90,7 @@ export const updateProduct = createAsyncThunk(
 
     const { data } = await axios.put(`${API_URL}/products/${id}`, body, {
       headers: {
-        "Authorization": "Bearer " + localStorage.getItem(TOKEN_KEY),
+        "Authorization": "Bearer " + getState().auth.token,
       },
     });
     return data;
@@ -99,13 +99,13 @@ export const updateProduct = createAsyncThunk(
 
 export const applyProductDiscount = createAsyncThunk(
   "products/applyProductDiscount",
-  async ({ id, discountPercentage }) => {
+  async ({ id, discountPercentage }, { getState }) => {
     const { data } = await axios.put(
       `${API_URL}/products/${id}/discount`,
       { discountPercentage: Number(discountPercentage) },
       {
         headers: {
-          "Authorization": "Bearer " + localStorage.getItem(TOKEN_KEY),
+          "Authorization": "Bearer " + getState().auth.token,
         },
       }
     );
@@ -115,10 +115,10 @@ export const applyProductDiscount = createAsyncThunk(
 
 export const deleteProduct = createAsyncThunk(
   "products/deleteProduct",
-  async (id) => {
+  async (id, { getState }) => {
     const { data } = await axios.delete(`${API_URL}/products/${id}`, {
       headers: {
-        "Authorization": "Bearer " + localStorage.getItem(TOKEN_KEY),
+        "Authorization": "Bearer " + getState().auth.token,
       },
     });
     return data;
@@ -127,12 +127,12 @@ export const deleteProduct = createAsyncThunk(
 
 export const deleteProductImage = createAsyncThunk(
   "products/deleteProductImage",
-  async ({ productId, imageId }) => {
+  async ({ productId, imageId }, { getState }) => {
     const { data } = await axios.delete(
       `${API_URL}/products/${productId}/images/${imageId}`,
       {
         headers: {
-          "Authorization": "Bearer " + localStorage.getItem(TOKEN_KEY),
+          "Authorization": "Bearer " + getState().auth.token,
         },
       }
     );
