@@ -7,3 +7,11 @@
   color: #6d7467;
   overflow-wrap: anywhere;
 }
+
+.category-table__thumb {
+  display: block;
+  width: 48px;
+  height: 48px;
+  border-radius: 6px;
+  object-fit: cover;
+}

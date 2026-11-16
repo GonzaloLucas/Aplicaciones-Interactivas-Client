@@ -4,6 +4,7 @@ import Button from "../../../common/Button/Button";
 import Table from "../../../common/Table/Table";
 import Pagination from "../../../common/Pagination/Pagination";
 import { PAGE_SIZE } from "../../../../config/constants";
+import { base64ToImageSrc } from "../../../../utils/imagen";
 
 export default function CategoryTable({
   categories,
@@ -38,6 +39,7 @@ export default function CategoryTable({
       <thead>
         <tr>
           <th>ID</th>
+          <th>IMAGEN</th>
           <th>CATEGORÍA</th>
           <th>DESCRIPCIÓN</th>
           <th>ACCIONES</th>
@@ -47,6 +49,17 @@ export default function CategoryTable({
         {rows.map((category) => (
           <tr key={category.id}>
             <td>#{category.id}</td>
+            <td>
+              {category.imageBase64 ? (
+                <img
+                  className="category-table__thumb"
+                  src={base64ToImageSrc(category.imageBase64)}
+                  alt={category.name}
+                />
+              ) : (
+                "—"
+              )}
+            </td>
             <td>
               <button
                 className="table__item-link"

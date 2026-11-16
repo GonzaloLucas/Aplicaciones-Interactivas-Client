@@ -33,11 +33,11 @@ export const createCategory = createAsyncThunk(
 export const updateCategory = createAsyncThunk(
   "categories/updateCategory",
   async (updatedCategory, { getState }) => {
-    const { id, name, description } = updatedCategory;
+    const { id, name, description, imageBase64 } = updatedCategory;
 
     const { data } = await axios.put(
       `${API_URL}/categories/${id}`,
-      { name, description },
+      { name, description, imageBase64 },
       {
         headers: {
           Authorization: "Bearer " + getState().auth.token,
