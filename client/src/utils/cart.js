@@ -10,9 +10,6 @@ export const calcularSubtotal = (items) =>
 export const calcularSubtotalOriginal = (items) =>
   items.reduce((acumulado, item) => acumulado + item.originalPrice * item.quantity, 0);
 
-// cambia formato de num a moneda 
-export const formatearPrecio = (numero) => numero.toLocaleString('es-AR');
-
 export const calcularAhorro = (items) => {
   const subtotal = calcularSubtotal(items);
   const subtotalOriginal = calcularSubtotalOriginal(items);

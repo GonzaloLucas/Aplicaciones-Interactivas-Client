@@ -3,7 +3,7 @@
 // "item" tiene los mismos campos que manda el backend:
 //   productId, name, price (ya con descuento), originalPrice, discountPercentage, quantity, portadaBase64
 import './CartItem.css';
-import { formatearPrecio } from '../../utils/cart';
+import { formatearPrecio } from '../../utils/precio';
 import { PLACEHOLDER, imagenDesdeBase64 } from '../../utils/imagenes';
 import { useDispatch, useSelector } from 'react-redux';
 import { removeItem, updateItemQuantity } from '../../redux/cartSlice';
@@ -31,11 +31,11 @@ const CartItem = ({ item }) => {
         {/* Solo se muestra si el producto tiene descuento */}
         {item.discountPercentage > 0 && (
           <p className="cart-item-discount">
-            <s>${formatearPrecio(item.originalPrice)}</s>
+            <s>{formatearPrecio(item.originalPrice)}</s>
             <span className="discount-tag">-{item.discountPercentage}%</span>
           </p>
         )}
-        <p>Precio: ${formatearPrecio(item.price)}</p>
+        <p>Precio: {formatearPrecio(item.price)}</p>
       </div>
 
       <div className="cart-item-actions">
@@ -57,7 +57,7 @@ const CartItem = ({ item }) => {
       </div>
 
       <p className="cart-item-subtotal">
-        ${formatearPrecio(item.price * item.quantity)}
+        {formatearPrecio(item.price * item.quantity)}
       </p>
 
       <button className="delete-btn" onClick={() => dispatch(removeItem(item.productId))}>
