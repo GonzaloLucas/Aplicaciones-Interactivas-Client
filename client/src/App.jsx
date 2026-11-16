@@ -15,8 +15,8 @@ import ProductDetailView from "./pages/ProductDetail/ProductDetailView";
 import { MainPageView } from "./pages/Home/Home";
 import { ProductSearchView } from "./pages/ProductSearch/ProductSearchView";
 import MyOrders from "./pages/MyOrders/MyOrders";
-import ShoppingCartView from "./views/ShoppingCartView";
-import OrderConfirmation from "./views/OrderConfirmation";
+import ShoppingCartView from "./pages/ShoppingCartView/ShoppingCartView";
+import OrderConfirmation from "./pages/OrderConfirmation/OrderConfirmation";
 import PaymentView from "./pages/Payment/PaymentView";
 
 export default function App() {

@@ -1,5 +1,5 @@
-import CartItem from "../components/cart/CartItem";
-import CartSummary from "../components/cart/CartSummary";
+import CartItem from "../../components/cart/CartItem";
+import CartSummary from "../../components/cart/CartSummary";
 import "./ShoppingCartView.css";
 import { useSelector } from 'react-redux';
 import { useNavigate } from "react-router-dom";
