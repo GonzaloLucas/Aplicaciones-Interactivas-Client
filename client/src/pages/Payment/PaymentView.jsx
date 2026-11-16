@@ -24,10 +24,6 @@ export default function PaymentView() {
   const [isPaying, setIsPaying] = useState(false);
   const navigate = useNavigate();
 
-  useEffect(() => {
-    dispatch(fetchCartItems());
-  }, [dispatch]);
-
   function handleCheckout() {
     if (isPaying || loading) return;
     setIsPaying(true);
