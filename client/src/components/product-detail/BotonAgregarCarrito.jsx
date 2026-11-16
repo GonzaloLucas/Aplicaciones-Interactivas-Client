@@ -2,9 +2,9 @@ import "./BotonAgregarCarrito.css";
 import { useSelector } from "react-redux";
 import { useNavigate, useLocation } from "react-router-dom";
 import {useDispatch} from 'react-redux';
-import {addItem} from '../../redux/cartSlice';
+import {addItem, updateItemQuantity} from '../../redux/cartSlice';
 
-export default function BotonAgregarCarrito({ productId, quantity, stock }) {
+export default function BotonAgregarCarrito({ productId, quantity, stock, itemEnCarrito }) {
   const user = useSelector((state) => state.auth.user);
   const navigate = useNavigate();
   const location = useLocation();
@@ -16,7 +16,12 @@ export default function BotonAgregarCarrito({ productId, quantity, stock }) {
       return;
     }
 
-    dispatch(addItem({ productId, quantity }));
+    if (itemEnCarrito) {
+      dispatch(updateItemQuantity({ id: productId, quantity: quantity }));
+    }
+    else{
+      dispatch(addItem({ productId, quantity }));
+    }
     navigate("/cart");
   };
 

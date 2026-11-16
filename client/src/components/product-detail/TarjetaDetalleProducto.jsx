@@ -14,12 +14,19 @@ import Cantidad from "./Cantidad";
 export default function TarjetaDetalleProducto() {
   const { id } = useParams();
   const { selectedProduct, loading } = useSelector((state) => state.products);
+  const { items } = useSelector((state) => state.cart);
   const dispatch = useDispatch();
-  const [cantidad, setCantidad] = useState(1);
-
+  const itemEnCarrito = items.find(
+    (item) => String(item.productId) === String(selectedProduct.id));
+    
+    const [cantidad, setCantidad] = useState(itemEnCarrito ? itemEnCarrito.quantity : 1);
   useEffect(() => {
     dispatch(fetchProductById(id));
   }, [dispatch, id]);
+
+  useEffect(() => {
+    setCantidad(itemEnCarrito ? itemEnCarrito.quantity : 1);
+  }, [itemEnCarrito]);
 
   const productoSeleccionado =
     selectedProduct && String(selectedProduct.id) === String(id)
@@ -57,6 +64,7 @@ export default function TarjetaDetalleProducto() {
               productId={productoSeleccionado.id}
               quantity={cantidad}
               stock={productoSeleccionado.stock}
+              itemEnCarrito={itemEnCarrito}
             />
           </div>
           <Beneficios />
