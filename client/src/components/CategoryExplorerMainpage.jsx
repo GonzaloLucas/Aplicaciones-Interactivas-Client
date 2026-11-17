@@ -4,7 +4,6 @@ import { useSelector, useDispatch } from "react-redux";
 import { SectionHeaderMainpage } from "./section-header-mainpage";
 import { CategorySquare } from "./CategorySquare";
 import { fetchCategories } from "../redux/categoriesSlice";
-import { fetchProductsByCategory } from "../redux/productsSlice";
 import { base64ToImageSrc } from "../utils/imagen";
 import { ID_SECCION_CATEGORIAS } from "../utils/navegacion";
 import BotonMostrarMas from "./store/BotonMostrarMas/BotonMostrarMas";
@@ -12,7 +11,6 @@ import BotonMostrarMas from "./store/BotonMostrarMas/BotonMostrarMas";
 const CANTIDAD_CATEGORIAS_INICIALES = 3;
 
 export const CategoryExplorerMainpage = () => {
-  const { categoryProducts } = useSelector((state) => state.products);
   const dispatch = useDispatch();
   const {
     categories: categorias,
@@ -20,23 +18,9 @@ export const CategoryExplorerMainpage = () => {
     error,
   } = useSelector((state) => state.categories);
 
+  // Un solo pedido: el backend ya trae la imagen de cada categoría.
   useEffect(() => {
-    dispatch(fetchCategories())
-      .unwrap()
-      .then((categorias) => {
-        categorias.forEach((categoria) => {
-          dispatch(
-            fetchProductsByCategory({
-              categoryId: categoria.id,
-              page: 0,
-              size: 1,
-            })
-          );
-        });
-      })
-      .catch(() => {
-        // El error ya queda guardado en el slice de categorías.
-      });
+    dispatch(fetchCategories());
   }, [dispatch]);
 
   const [mostrarMas, setMostrarMas] = useState(false);
@@ -74,9 +58,7 @@ export const CategoryExplorerMainpage = () => {
               key={categoria.id}
               categoryId={categoria.id}
               nombre={categoria.name}
-              imagen={base64ToImageSrc(
-                categoryProducts[categoria.id]?.[0]?.portadaBase64
-              )}
+              imagen={base64ToImageSrc(categoria.imageBase64)}
             />
           ))}
         </div>

@@ -10,7 +10,9 @@ import {
   createCategory,
   updateCategory,
 } from "../../../../redux/categoriesSlice";
+import { base64ToImageSrc } from "../../../../utils/imagen";
 
+const MAX_IMAGE_BYTES = 1024 * 1024; // 1 MB
 
 function validateCategory(form) {
   const fieldErrors = {};
@@ -31,12 +33,35 @@ export default function CategoryForm({
   const [form, setForm] = useState({
     name: category?.name || "",
     description: category?.description || "",
+    imageBase64: category?.imageBase64 || "",
   });
   const [errors, setErrors] = useState({});
 
   function change(event) {
     setForm({ ...form, [event.target.name]: event.target.value });
     setErrors((current) => ({ ...current, [event.target.name]: "" }));
+  }
+
+  function changeImage(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+    if (!file.type.startsWith("image/")) {
+      toast.error("El archivo tiene que ser una imagen.");
+      return;
+    }
+    if (file.size > MAX_IMAGE_BYTES) {
+      toast.error("La imagen no puede pesar más de 1 MB.");
+      return;
+    }
+    const reader = new FileReader();
+    reader.onloadend = () => {
+      // readAsDataURL devuelve "data:image/png;base64,XXXX": guardamos solo XXXX
+      setForm((current) => ({
+        ...current,
+        imageBase64: reader.result.split(",")[1],
+      }));
+    };
+    reader.readAsDataURL(file);
   }
 
   function save(event) {
@@ -46,11 +71,13 @@ export default function CategoryForm({
     setErrors(fieldErrors);
     if (Object.keys(fieldErrors).length > 0) return;
     onSavingChange(true);
+
+    // "" en imageBase64 le indica al backend que quite la imagen.
     const fields = {
-    ...form,
-    name: form.name.trim(),
-    description: form.description.trim(),
-  };
+      ...form,
+      name: form.name.trim(),
+      description: form.description.trim(),
+    };
 
     const request = category
       ? dispatch(updateCategory({ id: category.id, ...fields }))
@@ -71,12 +98,8 @@ export default function CategoryForm({
       .finally(() => {
         onSavingChange(false);
       });
-        
-      }
+  }
 
-
-
-      
   return (
     <section className="category-form">
       <h2>{category ? "Editar categoría" : "Nueva categoría"}</h2>
@@ -92,6 +115,27 @@ export default function CategoryForm({
             onChange={change}
             required
           />
+        </FormField>
+        <FormField label="Imagen (opcional)">
+          <input type="file" accept="image/*" onChange={changeImage} />
+          {form.imageBase64 && (
+            <>
+              <img
+                className="category-form__preview"
+                src={base64ToImageSrc(form.imageBase64)}
+                alt="Vista previa de la categoría"
+              />
+              <Button
+                type="button"
+                variant="ghost-danger"
+                onClick={() =>
+                  setForm((current) => ({ ...current, imageBase64: "" }))
+                }
+              >
+                Quitar imagen
+              </Button>
+            </>
+          )}
         </FormField>
         <div className="category-form__actions">
           <Button
