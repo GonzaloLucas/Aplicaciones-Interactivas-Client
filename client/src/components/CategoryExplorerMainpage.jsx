@@ -19,12 +19,8 @@ export const CategoryExplorerMainpage = () => {
 
   const [indiceActual, setIndiceActual] = useState(0);
 
-  // Solo consulta al backend si las categorías aún no están cargadas en el store global.
   useEffect(() => {
-    if (categorias.length === 0) {
-      dispatch(fetchCategories());
-    }
-  }, [dispatch, categorias.length]);
+      dispatch(fetchCategories())}, [dispatch]);
 
   const indiceMaximo = Math.max(
     0,
