@@ -1,18 +1,19 @@
 import "./CategoryForm.css";
 import { useState } from "react";
+import { useDispatch } from "react-redux";
+import { Leaf, X } from "lucide-react";
 import { toast } from "sonner";
 import Input from "../../../common/Input/Input";
 import Textarea from "../../../common/Textarea/Textarea";
 import Button from "../../../common/Button/Button";
 import FormField from "../../../common/FormField/FormField";
-import { useDispatch } from "react-redux";
 import {
   createCategory,
   updateCategory,
 } from "../../../../redux/categoriesSlice";
 import { base64ToImageSrc } from "../../../../utils/imagen";
 
-const MAX_IMAGE_BYTES = 1024 * 1024; // 1 MB
+const MAX_IMAGE_BYTES = 50 * 1024 * 1024; // 50 MB
 
 function validateCategory(form) {
   const fieldErrors = {};
@@ -36,6 +37,7 @@ export default function CategoryForm({
     imageBase64: category?.imageBase64 || "",
   });
   const [errors, setErrors] = useState({});
+  const [isReadingImage, setIsReadingImage] = useState(false);
 
   function change(event) {
     setForm({ ...form, [event.target.name]: event.target.value });
@@ -44,29 +46,33 @@ export default function CategoryForm({
 
   function changeImage(event) {
     const file = event.target.files[0];
+    event.target.value = "";
     if (!file) return;
     if (!file.type.startsWith("image/")) {
       toast.error("El archivo tiene que ser una imagen.");
       return;
     }
     if (file.size > MAX_IMAGE_BYTES) {
-      toast.error("La imagen no puede pesar más de 1 MB.");
+      toast.error("La imagen no puede pesar más de 50 MB.");
       return;
     }
     const reader = new FileReader();
-    reader.onloadend = () => {
+    setIsReadingImage(true);
+    reader.onload = () => {
       // readAsDataURL devuelve "data:image/png;base64,XXXX": guardamos solo XXXX
       setForm((current) => ({
         ...current,
         imageBase64: reader.result.split(",")[1],
       }));
     };
+    reader.onerror = () => toast.error("No se pudo leer la imagen.");
+    reader.onloadend = () => setIsReadingImage(false);
     reader.readAsDataURL(file);
   }
 
   function save(event) {
     event.preventDefault();
-    if (isSaving) return;
+    if (isSaving || isReadingImage) return;
     const fieldErrors = validateCategory(form);
     setErrors(fieldErrors);
     if (Object.keys(fieldErrors).length > 0) return;
@@ -117,26 +123,43 @@ export default function CategoryForm({
           />
         </FormField>
         <FormField label="Imagen (opcional)">
-          <input type="file" accept="image/*" onChange={changeImage} />
-          {form.imageBase64 && (
-            <>
-              <img
-                className="category-form__preview"
-                src={base64ToImageSrc(form.imageBase64)}
-                alt="Vista previa de la categoría"
-              />
-              <Button
-                type="button"
-                variant="ghost-danger"
-                onClick={() =>
-                  setForm((current) => ({ ...current, imageBase64: "" }))
-                }
-              >
-                Quitar imagen
-              </Button>
-            </>
-          )}
+          <span className="category-form__upload-box">
+            <Leaf size={25} />
+            <span>
+              {isReadingImage
+                ? "Cargando imagen…"
+                : form.imageBase64
+                ? "Elegí otra imagen para reemplazarla"
+                : "Elegí una imagen de la categoría"}
+            </span>
+            <small>Una imagen · Hasta 50 MB</small>
+            <input
+              type="file"
+              accept="image/*"
+              disabled={isSaving || isReadingImage}
+              onChange={changeImage}
+            />
+          </span>
         </FormField>
+        {form.imageBase64 && (
+          <div className="category-form__thumbnail">
+            <img
+              src={base64ToImageSrc(form.imageBase64)}
+              alt="Vista previa de la categoría"
+            />
+            <Button
+              type="button"
+              variant="ghost-danger"
+              className="category-form__remove-image"
+              disabled={isSaving || isReadingImage}
+              onClick={() =>
+                setForm((current) => ({ ...current, imageBase64: "" }))
+              }
+            >
+              <X size={16} />
+            </Button>
+          </div>
+        )}
         <div className="category-form__actions">
           <Button
             type="button"
@@ -146,7 +169,11 @@ export default function CategoryForm({
           >
             Cancelar
           </Button>
-          <Button variant="primary" disabled={isSaving} type="submit">
+          <Button
+            variant="primary"
+            disabled={isSaving || isReadingImage}
+            type="submit"
+          >
             {isSaving
               ? "Guardando…"
               : category

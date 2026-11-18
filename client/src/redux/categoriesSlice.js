@@ -5,8 +5,8 @@ import { API_URL } from "../config/constants";
 export const fetchCategories = createAsyncThunk(
   // obtenemos todas las categorias
   "categories/fetchCategories",
-  async (_, { getState }) => {
-    const { data } = await axios.get(`${API_URL}/categories`, {});
+  async () => {
+    const { data } = await axios.get(`${API_URL}/categories`);
 
     return data.content; // devuelve objeto paginado del back, por eso accedemos a data.content, al finalizar , se recibe el array mediante action.payload
   },

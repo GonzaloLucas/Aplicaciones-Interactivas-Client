@@ -2,6 +2,7 @@ import "./ProductForm.css";
 import { useEffect, useRef, useState } from "react";
 import { useDispatch } from "react-redux";
 import { Leaf, Save, X } from "lucide-react";
+import { toast } from "sonner";
 import Input from "../../../common/Input/Input";
 import Textarea from "../../../common/Textarea/Textarea";
 import Button from "../../../common/Button/Button";
@@ -159,28 +160,33 @@ export default function ProductForm({
       ? updateProduct({ id: product.id, fields, files })
       : createProduct({ fields, files });
 
-    const saved = await dispatch(action).unwrap();
+    try {
+      const saved = await dispatch(action).unwrap();
 
-    const removedImages = (product?.images || []).filter(
-      (image) => !existingImages.some((current) => current.id === image.id)
-    );
-    for (const image of removedImages) {
-      await dispatch(
-        deleteProductImage({ productId: product.id, imageId: image.id })
-      ).unwrap();
+      const removedImages = (product?.images || []).filter(
+        (image) => !existingImages.some((current) => current.id === image.id)
+      );
+      for (const image of removedImages) {
+        await dispatch(
+          deleteProductImage({ productId: product.id, imageId: image.id })
+        ).unwrap();
+      }
+
+      if (Number(form.discount) !== Number(product?.discountPercentage || 0)) {
+        await dispatch(
+          applyProductDiscount({
+            id: saved.id,
+            discountPercentage: form.discount,
+          })
+        ).unwrap();
+      }
+
+      onSaved("Producto guardado correctamente.");
+    } catch (error) {
+      toast.error(error.message);
+    } finally {
+      onSavingChange(false);
     }
-
-    if (Number(form.discount) !== Number(product?.discountPercentage || 0)) {
-      await dispatch(
-        applyProductDiscount({
-          id: saved.id,
-          discountPercentage: form.discount,
-        })
-      ).unwrap();
-    }
-
-    onSavingChange(false);
-    onSaved("Producto guardado correctamente.");
   }
 
   const finalPrice = Number(form.price) * (1 - Number(form.discount) / 100);

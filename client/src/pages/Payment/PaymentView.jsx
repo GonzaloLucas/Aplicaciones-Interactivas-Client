@@ -45,7 +45,6 @@ export default function PaymentView() {
       </Link>
       <div className="payment-view__heading">
         <div>
-          <span className="payment-view__eyebrow">YA CASI ES TUYO</span>
           <h1>Finalizá tu compra</h1>
           <p>Un último paso para recibir tus productos de bambú.</p>
         </div>

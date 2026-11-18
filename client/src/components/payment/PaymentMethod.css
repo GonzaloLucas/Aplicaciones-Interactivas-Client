@@ -27,12 +27,12 @@
 }
 .payment-method__text strong {
   color: #3a4933;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 600;
 }
 .payment-method__text small {
-  color: #85917b;
-  font-size: 10px;
+  color: #6d7467;
+  font-size: 12px;
 }
 .payment-method__indicator {
   display: grid;
@@ -44,14 +44,13 @@
   border-radius: 50%;
 }
 .payment-method--selected {
-  border-color: #628554;
-  background: #f1f7ec;
+  border-color: #385c30;
+  background: #edf5e7;
   color: #365c2e;
-  box-shadow: 0 0 0 1px #62855414;
 }
 .payment-method--selected .payment-method__indicator {
-  border-color: #355c2d;
-  background: #355c2d;
+  border-color: #244727;
+  background: #244727;
   color: white;
 }
 @media (max-width: 380px) {

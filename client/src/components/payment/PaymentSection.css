@@ -1,8 +1,8 @@
 .payment-section {
-  padding: 28px;
+  padding: 22px 26px;
 }
 .payment-section + .payment-section {
-  border-top: 1px solid #edf1e8;
+  border-top: 1px solid #e4e9df;
 }
 .payment-section__header {
   margin-bottom: 22px;
@@ -13,24 +13,24 @@
   gap: 10px;
 }
 .payment-section__heading > span {
-  color: #8d9a80;
+  color: #6d7467;
   font-size: 11px;
 }
 .payment-section__heading h2 {
   flex: 1;
   margin: 0;
-  color: #2c4428;
-  font-size: 16px;
-  font-weight: 500;
+  color: #254825;
+  font-size: 18px;
+  font-weight: 700;
 }
 .payment-section__heading > svg {
   flex-shrink: 0;
-  color: #a2b197;
+  color: #6d7467;
 }
 .payment-section__header > p {
   margin: 10px 0 0;
-  color: #849079;
-  font-size: 12px;
+  color: #6d7467;
+  font-size: 13px;
   line-height: 1.6;
 }
 .payment-section__content {
@@ -39,6 +39,6 @@
 }
 @media (max-width: 700px) {
   .payment-section {
-    padding: 24px 20px;
+    padding: 16px;
   }
 }

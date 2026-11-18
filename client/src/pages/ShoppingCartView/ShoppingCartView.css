@@ -2,12 +2,12 @@
   max-width: 1100px;
   margin: 0 auto;
   padding: 30px 20px;
-  font-family: system-ui, -apple-system, sans-serif;
 }
 
 .shopping-cart-container h2 {
   margin: 0 0 24px 0;
-  color: #2f4f2f;
+  color: #254825;
+  font-size: 28px;
 }
 
 .cart-grid {
@@ -21,10 +21,10 @@
   text-align: center;
   padding: 50px 20px;
   background-color: #FFFFFF;
-  border-radius: 8px;
-  border: 1px dashed #AFB89E;
-  color: #7a957a;
-  font-size: 1.1rem;
+  border-radius: 10px;
+  border: 1px solid #e4e9df;
+  color: #6d7467;
+  font-size: 14px;
 }
 
 /* Celular: una sola columna */
@@ -39,8 +39,8 @@
   margin: 0 0 20px 0;
   padding: 12px 16px;
   background-color: #fff5f5;
-  border: 1px solid #feb2b2;
-  border-radius: 8px;
-  color: #c53030;
-  font-size: 0.95rem;
+  border: 1px solid #f0d5d5;
+  border-radius: 10px;
+  color: #a32f2f;
+  font-size: 14px;
 }
