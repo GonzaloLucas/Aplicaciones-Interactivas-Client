@@ -1,8 +1,9 @@
 .search-pagination {
     display: flex;
+    flex-wrap: wrap;
     justify-content: center;
     align-items: center;
-    gap: 1.25em;
+    gap: 0.75em 1.25em;
     /* Antes 20px */
     font-family: "Plus Jakarta Sans", Arial, sans-serif;
     margin-top: 1.25em;
