@@ -145,13 +145,7 @@ const cartSlice = createSlice({
       .addCase(addItem.fulfilled, (state, action) => {
         state.loading = false;
         state.error = null;
-        const index = state.items.findIndex(item => item.productId === action.meta.arg.productId);
-        if (index !== -1) { // si ya esta en el carrito
-          state.items[index].quantity = action.payload.quantity; // ACTUALIZAMOS EL ITEM EN EL ESTADO
-        }
-        else{
-          state.items = [...state.items, action.payload]; // AGREGAMOS EL NUEVO ITEM AL ESTADO SIN SOBREESCRIBIR EL RESTO
-        }
+        state.items = [...state.items, action.payload]; // AGREGAMOS EL NUEVO ITEM AL ESTADO SIN SOBREESCRIBIR EL RESTO
       })
       .addCase(addItem.rejected, (state, action) => {
         state.loading = false;
