@@ -38,6 +38,7 @@ export default function Products() {
 
   useEffect(() => {
     dispatch(fetchProducts());
+    dispatch(fetchCategories());
   }, [dispatch]);
 
   function reload() {
@@ -56,7 +57,6 @@ export default function Products() {
   }
 
   function openProduct(product) {
-    reloadCategories();
     open(product);
   }
 
@@ -82,14 +82,22 @@ export default function Products() {
 
   function edit(product) {
     if (isLoadingDetail) return;
+    if (product.images) {
+      openProduct(product);
+      return;
+    }
     setIsLoadingDetail(true);
     openProduct(product);
     dispatch(fetchProductById(product.id))
       .unwrap()
       .then((detail) => {
         open(detail);
-        setIsLoadingDetail(false);
-      });
+      })
+      .catch((error) => {
+        toast.error(error.message);
+        close();
+      })
+      .finally(() => setIsLoadingDetail(false));
   }
 
   function remove() {
@@ -99,15 +107,15 @@ export default function Products() {
       .unwrap()
       .then(() => {
         deletion.close();
-        deletion.setIsSaving(false);
         toast.success("Producto eliminado correctamente.");
-      });
+      })
+      .catch((error) => toast.error(error.message))
+      .finally(() => deletion.setIsSaving(false));
   }
 
   function saved(message, type = "success") {
     close();
     toast[type](message);
-    reload();
   }
 
   return (

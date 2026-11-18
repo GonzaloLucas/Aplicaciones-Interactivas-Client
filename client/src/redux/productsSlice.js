@@ -1,6 +1,7 @@
 import axios from "axios";
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 import { API_URL } from "../config/constants";
+import { updateCategory } from "./categoriesSlice";
 
 
 export const fetchProducts = createAsyncThunk(
@@ -140,6 +141,33 @@ export const deleteProductImage = createAsyncThunk(
   }
 );
 
+// Las escrituras devuelven el detalle; los listados necesitan además la portada.
+function productWithCover(product) {
+  if (!product.images) return product;
+  const cover = product.images.find((image) => image.esPortada) || product.images[0];
+  return { ...product, categoryId: product.category?.id ?? product.categoryId, portadaBase64: cover?.file || null };
+}
+
+function updateStoredProduct(state, product) {
+  const updated = productWithCover(product);
+  const lists = [state.items, state.catalog.items, ...Object.values(state.categoryProducts)];
+  lists.forEach((list) => {
+    const index = list.findIndex((item) => item.id === updated.id);
+    if (index !== -1) list[index] = { ...list[index], ...updated };
+  });
+  if (state.selectedProduct?.id === updated.id) {
+    state.selectedProduct = { ...state.selectedProduct, ...updated };
+  }
+  // Si cambió de categoría, no debe seguir en el listado de la anterior.
+  if (updated.category) {
+    Object.keys(state.categoryProducts).forEach((id) => {
+      if (String(updated.category.id) !== id) {
+        state.categoryProducts[id] = state.categoryProducts[id].filter((item) => item.id !== updated.id);
+      }
+    });
+  }
+}
+
 const productsSlice = createSlice({
   name: "products",
   initialState: { // ESTADO INICIAL
@@ -193,6 +221,7 @@ const productsSlice = createSlice({
         state.loading = false;
         state.error = null;
         state.selectedProduct = action.payload;
+        updateStoredProduct(state, action.payload);
       })
 
       // CASO REJECTED: CUANDO LA PETICION FALLA
@@ -256,7 +285,7 @@ const productsSlice = createSlice({
       .addCase(createProduct.fulfilled, (state, action) => {
         state.loading = false;
         state.error = null;
-        state.items = [...state.items, action.payload]; // AGREGAMOS EL NUEVO PRODUCTO AL ESTADO SIN SOBREESCRIBIR EL RESTO
+        state.items = [...state.items, productWithCover(action.payload)]; // AGREGAMOS EL NUEVO PRODUCTO AL ESTADO SIN SOBREESCRIBIR EL RESTO
       })
 
       // CASO REJECTED: CUANDO LA PETICION FALLA
@@ -277,15 +306,7 @@ const productsSlice = createSlice({
       .addCase(updateProduct.fulfilled, (state, action) => {
         state.loading = false;
         state.error = null;
-        const index = state.items.findIndex(
-          (item) => item.id === action.payload.id
-        );
-        if (index !== -1) {
-          state.items[index] = action.payload; // ACTUALIZAMOS EL PRODUCTO EN EL ESTADO
-        }
-        if (state.selectedProduct?.id === action.payload.id) {
-          state.selectedProduct = action.payload;
-        }
+        updateStoredProduct(state, action.payload);
       })
 
       // CASO REJECTED: CUANDO LA PETICION FALLA
@@ -306,14 +327,7 @@ const productsSlice = createSlice({
       .addCase(applyProductDiscount.fulfilled, (state, action) => {
         state.loading = false;
         state.error = null;
-        const updatedId = action.payload?.id ?? action.meta.arg.id;
-        const index = state.items.findIndex((item) => item.id === updatedId);
-        if (index !== -1) {
-          state.items[index] = action.payload || {
-            ...state.items[index],
-            discountPercentage: Number(action.meta.arg.discountPercentage),
-          };
-        }
+        updateStoredProduct(state, action.payload);
       })
 
       // CASO REJECTED: CUANDO LA PETICION FALLA
@@ -334,7 +348,13 @@ const productsSlice = createSlice({
       .addCase(deleteProduct.fulfilled, (state, action) => {
         state.loading = false;
         state.error = null;
-        state.items = state.items.filter((item) => item.id !== action.meta.arg); // FILTRAMOS EL PRODUCTO ELIMINADO DEL ESTADO
+        const id = action.meta.arg;
+        state.items = state.items.filter((item) => item.id !== id);
+        state.catalog.items = state.catalog.items.filter((item) => item.id !== id);
+        Object.keys(state.categoryProducts).forEach((categoryId) => {
+          state.categoryProducts[categoryId] = state.categoryProducts[categoryId].filter((item) => item.id !== id);
+        });
+        if (state.selectedProduct?.id === id) state.selectedProduct = null;
       })
 
       // CASO REJECTED: CUANDO LA PETICION FALLA
@@ -355,13 +375,16 @@ const productsSlice = createSlice({
       .addCase(deleteProductImage.fulfilled, (state, action) => {
         state.loading = false;
         state.error = null;
-        if (
-          state.selectedProduct &&
-          state.selectedProduct.id === action.meta.arg.productId
-        ) {
-          state.selectedProduct.images = (
-            state.selectedProduct.images || []
-          ).filter((image) => image.id !== action.meta.arg.imageId);
+        const { productId, imageId } = action.meta.arg;
+        const product = state.selectedProduct?.id === productId
+          ? state.selectedProduct
+          : state.items.find((item) => item.id === productId);
+        if (product?.id === productId && product.images) {
+          const images = product.images.filter((image) => image.id !== imageId);
+          if (images.length && !images.some((image) => image.esPortada)) {
+            images[0].esPortada = true;
+          }
+          updateStoredProduct(state, { ...product, images });
         }
       })
 
@@ -369,6 +392,19 @@ const productsSlice = createSlice({
       .addCase(deleteProductImage.rejected, (state, action) => {
         state.loading = false;
         state.error = action.error.message;
+      })
+      .addCase(updateCategory.fulfilled, (state, action) => {
+        const { id, name, description } = action.payload;
+        const category = { id, name, description };
+        const lists = [state.items, state.catalog.items, ...Object.values(state.categoryProducts)];
+        lists.forEach((list) => {
+          list.forEach((product) => {
+            if (product.category?.id === category.id) product.category = category;
+          });
+        });
+        if (state.selectedProduct?.category?.id === category.id) {
+          state.selectedProduct.category = category;
+        }
       });
   },
 });
