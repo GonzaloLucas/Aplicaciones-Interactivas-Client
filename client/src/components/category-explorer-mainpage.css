@@ -22,12 +22,13 @@
   flex: 1;
   min-width: 0;
   overflow: hidden;
-  padding: 0.25em 0; /* evita recortar la sombra superior/inferior de las tarjetas */
+  padding: 0.35rem 0.25rem; /* espacio para que no se recorte la sombra ni el marco derecho */
+  margin: -0.35rem -0.25rem;
 }
 
 /* Pista deslizable de tarjetas: muestra exactamente 3 en el ancho visible */
 .category-explorer-mainpage-lista {
-  --gap: 1em;
+  --gap: 1rem;
   display: flex;
   gap: var(--gap);
   width: 100%;
@@ -39,6 +40,9 @@
 
 .category-explorer-mainpage-lista > * {
   flex: 0 0 calc((100% - 2 * var(--gap)) / 3);
+  width: calc((100% - 2 * var(--gap)) / 3);
+  max-width: calc((100% - 2 * var(--gap)) / 3);
+  box-sizing: border-box;
   min-width: 0;
 }
 
@@ -103,7 +107,7 @@
   }
 
   .category-explorer-mainpage-lista {
-    --gap: 0.5em;
+    --gap: 0.5rem;
   }
 
   .category-explorer-mainpage-flecha {
