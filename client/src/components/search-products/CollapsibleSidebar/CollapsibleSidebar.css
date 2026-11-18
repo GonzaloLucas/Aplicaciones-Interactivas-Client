@@ -4,10 +4,11 @@
     transition: all 0.4s ease;
     position: relative;
     z-index: 10;
+    flex-shrink: 0;
 }
 
 .sidebar-container {
-    width: 20em;
+    width: clamp(15rem, 22vw, 20rem);
     opacity: 1;
     overflow: hidden;
     transition: width 0.4s ease, opacity 0.3s ease, margin-right 0.4s ease;
@@ -16,7 +17,23 @@
 .sidebar-wrapper.closed .sidebar-container {
     width: 0;
     opacity: 0;
-    margin-right: -3.125em;
+    margin-right: -1.5em;
+}
+
+@media (max-width: 48em) {
+    .sidebar-wrapper {
+        width: 100%;
+    }
+
+    .sidebar-container {
+        width: 100%;
+    }
+
+    .sidebar-wrapper.closed .sidebar-container {
+        width: 0;
+        max-height: 0;
+        margin-right: 0;
+    }
 }
 
 .toggle-sidebar-btn {

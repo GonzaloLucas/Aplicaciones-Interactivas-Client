@@ -18,6 +18,7 @@ import MyOrders from "./pages/MyOrders/MyOrders";
 import ShoppingCartView from "./pages/ShoppingCartView/ShoppingCartView";
 import OrderConfirmation from "./pages/OrderConfirmation/OrderConfirmation";
 import PaymentView from "./pages/Payment/PaymentView";
+import { ScrollToTop } from "./utils/navegacion";
 
 export default function App() {
   const user = useSelector((state) => state.auth.user);
@@ -30,6 +31,7 @@ export default function App() {
 
   return (
     <BrowserRouter>
+      <ScrollToTop />
       <Toaster position="top-right" duration={3000} richColors closeButton />
       <Routes>
         <Route element={<StoreLayout user={user} onLogout={logout} />}>

@@ -9,11 +9,85 @@
   scroll-margin-top: 5em; /* deja lugar al navbar cuando se baja hasta esta sección */
 }
 
-/* Tres columnas exactamente iguales (minmax(0, 1fr) evita que una imagen estire su columna) */
+/* Contenedor horizontal del carrusel: flecha izquierda + 3 tarjetas + flecha derecha */
+.category-explorer-mainpage-carrusel {
+  display: flex;
+  align-items: center;
+  gap: 0.75em;
+  width: 100%;
+}
+
+/* Ventana visible que recorta las tarjetas que quedan fuera */
+.category-explorer-mainpage-ventana {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  padding: 0.25em 0; /* evita recortar la sombra superior/inferior de las tarjetas */
+}
+
+/* Pista deslizable de tarjetas: muestra exactamente 3 en el ancho visible */
 .category-explorer-mainpage-lista {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1em;
+  --gap: 1em;
+  display: flex;
+  gap: var(--gap);
+  width: 100%;
+  transform: translateX(
+    calc(-1 * var(--indice-carrusel, 0) * ((100% + var(--gap)) / 3))
+  );
+  transition: transform 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.category-explorer-mainpage-lista > * {
+  flex: 0 0 calc((100% - 2 * var(--gap)) / 3);
+  min-width: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .category-explorer-mainpage-lista {
+    transition: none;
+  }
+}
+
+/* Botones de desplazamiento a izquierda y derecha */
+.category-explorer-mainpage-flecha {
+  flex-shrink: 0;
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: 50%;
+  border: 2px solid #14341a;
+  background-color: #fae4af;
+  color: #14341a;
+  font-size: 1.8rem;
+  font-weight: 700;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(20, 52, 26, 0.25);
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease,
+    opacity 0.2s ease;
+}
+
+.category-explorer-mainpage-flecha:hover:not(:disabled) {
+  background-color: #1f4d2b;
+  color: #fae4af;
+  transform: scale(1.06);
+}
+
+.category-explorer-mainpage-flecha:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+.category-explorer-mainpage-flecha:focus-visible {
+  outline: 3px solid #14341a;
+  outline-offset: 2px;
+}
+
+.category-explorer-mainpage-flecha:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  box-shadow: none;
 }
 
 .category-explorer-mainpage-mensaje {
@@ -22,9 +96,19 @@
   font-weight: 600;
 }
 
-/* Celular: una categoría por fila */
+/* Celular: mantiene el carrusel compacto */
 @media (max-width: 40em) {
+  .category-explorer-mainpage-carrusel {
+    gap: 0.4em;
+  }
+
   .category-explorer-mainpage-lista {
-    grid-template-columns: minmax(0, 1fr);
+    --gap: 0.5em;
+  }
+
+  .category-explorer-mainpage-flecha {
+    width: 2.1rem;
+    height: 2.1rem;
+    font-size: 1.4rem;
   }
 }
